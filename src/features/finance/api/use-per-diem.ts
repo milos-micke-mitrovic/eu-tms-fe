@@ -3,7 +3,10 @@ import { useQuery } from '@apollo/client/react'
 import { useMutation } from '@tanstack/react-query'
 import { httpClient } from '@/shared/api/http-client'
 import { useApiMutation } from '@/shared/api/mutations'
-import type { GetPerDiemRatesQuery } from '@/generated/graphql'
+import type {
+  GetPerDiemRatesQuery,
+  GetPerDiemRatesQueryVariables,
+} from '@/generated/graphql'
 import type {
   PerDiemCalculationRequest,
   PerDiemCalculationResponse,
@@ -21,7 +24,9 @@ export const GET_PER_DIEM_RATES = gql`
 `
 
 export function usePerDiemRates() {
-  return useQuery<GetPerDiemRatesQuery>(GET_PER_DIEM_RATES)
+  return useQuery<GetPerDiemRatesQuery, GetPerDiemRatesQueryVariables>(
+    GET_PER_DIEM_RATES
+  )
 }
 
 export function useCalculatePerDiem() {

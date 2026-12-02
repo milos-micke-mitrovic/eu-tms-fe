@@ -13,6 +13,19 @@ import type {
   RouteCountByPartner,
   DriverProductivity,
 } from '../types'
+import type {
+  AgingAnalysisQueryVariables,
+  CostPerKmQueryVariables,
+  DriverFuelComparisonQueryVariables,
+  DriverProductivityQueryVariables,
+  FuelConsumptionAllVehiclesQueryVariables,
+  FuelConsumptionTrendQueryVariables,
+  MonthlyPnlQueryVariables,
+  RouteCountByPartnerQueryVariables,
+  TopDebtorsQueryVariables,
+  TopProfitableRoutesQueryVariables,
+  VehicleUtilizationQueryVariables,
+} from '@/generated/graphql'
 
 // Queries
 export const FUEL_CONSUMPTION_TREND = gql`
@@ -153,33 +166,48 @@ export function useFuelConsumptionTrend(
   from: string,
   to: string
 ) {
-  return useQuery<{
-    fuelConsumptionTrend: FuelConsumptionTrend[]
-  }>(FUEL_CONSUMPTION_TREND, { variables: { vehicleId, from, to } })
+  return useQuery<
+    {
+      fuelConsumptionTrend: FuelConsumptionTrend[]
+    },
+    FuelConsumptionTrendQueryVariables
+  >(FUEL_CONSUMPTION_TREND, { variables: { vehicleId, from, to } })
 }
 
 export function useFuelConsumptionAllVehicles(from: string, to: string) {
-  return useQuery<{
-    fuelConsumptionAllVehicles: FuelConsumptionTrend[]
-  }>(FUEL_CONSUMPTION_ALL_VEHICLES, { variables: { from, to } })
+  return useQuery<
+    {
+      fuelConsumptionAllVehicles: FuelConsumptionTrend[]
+    },
+    FuelConsumptionAllVehiclesQueryVariables
+  >(FUEL_CONSUMPTION_ALL_VEHICLES, { variables: { from, to } })
 }
 
 export function useDriverFuelComparison(from: string, to: string) {
-  return useQuery<{
-    driverFuelComparison: DriverFuelComparison[]
-  }>(DRIVER_FUEL_COMPARISON, { variables: { from, to } })
+  return useQuery<
+    {
+      driverFuelComparison: DriverFuelComparison[]
+    },
+    DriverFuelComparisonQueryVariables
+  >(DRIVER_FUEL_COMPARISON, { variables: { from, to } })
 }
 
 export function useCostPerKm(from: string, to: string) {
-  return useQuery<{
-    costPerKm: CostPerKm[]
-  }>(COST_PER_KM, { variables: { from, to } })
+  return useQuery<
+    {
+      costPerKm: CostPerKm[]
+    },
+    CostPerKmQueryVariables
+  >(COST_PER_KM, { variables: { from, to } })
 }
 
 export function useVehicleUtilization(from: string, to: string) {
-  return useQuery<{
-    vehicleUtilization: VehicleUtilization[]
-  }>(VEHICLE_UTILIZATION, { variables: { from, to } })
+  return useQuery<
+    {
+      vehicleUtilization: VehicleUtilization[]
+    },
+    VehicleUtilizationQueryVariables
+  >(VEHICLE_UTILIZATION, { variables: { from, to } })
 }
 
 export function useTopProfitableRoutes(
@@ -187,37 +215,55 @@ export function useTopProfitableRoutes(
   to: string,
   limit?: number
 ) {
-  return useQuery<{
-    topProfitableRoutes: TopRoute[]
-  }>(TOP_PROFITABLE_ROUTES, { variables: { from, to, limit } })
+  return useQuery<
+    {
+      topProfitableRoutes: TopRoute[]
+    },
+    TopProfitableRoutesQueryVariables
+  >(TOP_PROFITABLE_ROUTES, { variables: { from, to, limit } })
 }
 
 export function useMonthlyPnl(from: string, to: string) {
-  return useQuery<{
-    monthlyPnl: MonthlyPnl[]
-  }>(MONTHLY_PNL, { variables: { from, to } })
+  return useQuery<
+    {
+      monthlyPnl: MonthlyPnl[]
+    },
+    MonthlyPnlQueryVariables
+  >(MONTHLY_PNL, { variables: { from, to } })
 }
 
 export function useAgingAnalysis() {
-  return useQuery<{
-    agingAnalysis: AgingBucket[]
-  }>(AGING_ANALYSIS)
+  return useQuery<
+    {
+      agingAnalysis: AgingBucket[]
+    },
+    AgingAnalysisQueryVariables
+  >(AGING_ANALYSIS)
 }
 
 export function useTopDebtors(limit?: number) {
-  return useQuery<{
-    topDebtors: TopDebtor[]
-  }>(TOP_DEBTORS, { variables: { limit } })
+  return useQuery<
+    {
+      topDebtors: TopDebtor[]
+    },
+    TopDebtorsQueryVariables
+  >(TOP_DEBTORS, { variables: { limit } })
 }
 
 export function useRouteCountByPartner(from: string, to: string) {
-  return useQuery<{
-    routeCountByPartner: RouteCountByPartner[]
-  }>(ROUTE_COUNT_BY_PARTNER, { variables: { from, to } })
+  return useQuery<
+    {
+      routeCountByPartner: RouteCountByPartner[]
+    },
+    RouteCountByPartnerQueryVariables
+  >(ROUTE_COUNT_BY_PARTNER, { variables: { from, to } })
 }
 
 export function useDriverProductivity(from: string, to: string) {
-  return useQuery<{
-    driverProductivity: DriverProductivity[]
-  }>(DRIVER_PRODUCTIVITY, { variables: { from, to } })
+  return useQuery<
+    {
+      driverProductivity: DriverProductivity[]
+    },
+    DriverProductivityQueryVariables
+  >(DRIVER_PRODUCTIVITY, { variables: { from, to } })
 }

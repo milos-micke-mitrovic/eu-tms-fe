@@ -10,6 +10,10 @@ import type {
   GetPayrollSummaryQuery,
   GetPayrollHistoryQuery,
   GetDriverAdvancesQuery,
+  GetDriverAdvancesQueryVariables,
+  GetPayrollHistoryQueryVariables,
+  GetPayrollSummaryQueryVariables,
+  GetPayrollsByMonthQueryVariables,
 } from '@/generated/graphql'
 import type {
   DriverSalaryConfig,
@@ -28,24 +32,33 @@ import {
 // ── GraphQL reads ──────────────────────────
 
 export function usePayrollsByMonth(monthYear: string) {
-  return useQuery<GetPayrollsByMonthQuery>(GET_PAYROLLS_BY_MONTH, {
-    variables: { monthYear },
-    skip: !monthYear,
-  })
+  return useQuery<GetPayrollsByMonthQuery, GetPayrollsByMonthQueryVariables>(
+    GET_PAYROLLS_BY_MONTH,
+    {
+      variables: { monthYear },
+      skip: !monthYear,
+    }
+  )
 }
 
 export function usePayrollSummary(monthYear: string) {
-  return useQuery<GetPayrollSummaryQuery>(GET_PAYROLL_SUMMARY, {
-    variables: { monthYear },
-    skip: !monthYear,
-  })
+  return useQuery<GetPayrollSummaryQuery, GetPayrollSummaryQueryVariables>(
+    GET_PAYROLL_SUMMARY,
+    {
+      variables: { monthYear },
+      skip: !monthYear,
+    }
+  )
 }
 
 export function usePayrollHistory(driverId: string | number | null) {
-  return useQuery<GetPayrollHistoryQuery>(GET_PAYROLL_HISTORY, {
-    variables: { driverId: String(driverId) },
-    skip: !driverId,
-  })
+  return useQuery<GetPayrollHistoryQuery, GetPayrollHistoryQueryVariables>(
+    GET_PAYROLL_HISTORY,
+    {
+      variables: { driverId: String(driverId) },
+      skip: !driverId,
+    }
+  )
 }
 
 export function useDriverAdvancesGql(
@@ -53,10 +66,13 @@ export function useDriverAdvancesGql(
   from: string,
   to: string
 ) {
-  return useQuery<GetDriverAdvancesQuery>(GET_DRIVER_ADVANCES, {
-    variables: { driverId: String(driverId), from, to },
-    skip: !driverId,
-  })
+  return useQuery<GetDriverAdvancesQuery, GetDriverAdvancesQueryVariables>(
+    GET_DRIVER_ADVANCES,
+    {
+      variables: { driverId: String(driverId), from, to },
+      skip: !driverId,
+    }
+  )
 }
 
 // ── REST reads (TanStack Query) ────────────

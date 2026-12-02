@@ -12,6 +12,13 @@ import type {
   GetTachographComplianceQuery,
   GetTachographTopViolatorsQuery,
   TachographEntry,
+  GetTachographComplianceQueryVariables,
+  GetTachographDriverStatusesQueryVariables,
+  GetTachographEntriesQueryVariables,
+  GetTachographMonthlySummaryQueryVariables,
+  GetTachographTopViolatorsQueryVariables,
+  GetTachographViolationsQueryVariables,
+  GetTachographWeeklySummaryQueryVariables,
 } from '@/generated/graphql'
 import type {
   TachographEntryRequest,
@@ -46,7 +53,10 @@ export function useTachographEntries(
   from: string,
   to: string
 ) {
-  return useQuery<GetTachographEntriesQuery>(GET_TACHOGRAPH_ENTRIES, {
+  return useQuery<
+    GetTachographEntriesQuery,
+    GetTachographEntriesQueryVariables
+  >(GET_TACHOGRAPH_ENTRIES, {
     variables: { driverId: String(driverId), from, to },
     skip: !driverId,
   })
@@ -56,19 +66,20 @@ export function useTachographWeeklySummary(
   driverId: string | number | null,
   weekStart: string
 ) {
-  return useQuery<GetTachographWeeklySummaryQuery>(
-    GET_TACHOGRAPH_WEEKLY_SUMMARY,
-    {
-      variables: { driverId: String(driverId), weekStart },
-      skip: !driverId || !weekStart,
-    }
-  )
+  return useQuery<
+    GetTachographWeeklySummaryQuery,
+    GetTachographWeeklySummaryQueryVariables
+  >(GET_TACHOGRAPH_WEEKLY_SUMMARY, {
+    variables: { driverId: String(driverId), weekStart },
+    skip: !driverId || !weekStart,
+  })
 }
 
 export function useTachographDriverStatuses() {
-  return useQuery<GetTachographDriverStatusesQuery>(
-    GET_TACHOGRAPH_DRIVER_STATUSES
-  )
+  return useQuery<
+    GetTachographDriverStatusesQuery,
+    GetTachographDriverStatusesQueryVariables
+  >(GET_TACHOGRAPH_DRIVER_STATUSES)
 }
 
 export function useTachographViolations(
@@ -76,7 +87,10 @@ export function useTachographViolations(
   from: string,
   to: string
 ) {
-  return useQuery<GetTachographViolationsQuery>(GET_TACHOGRAPH_VIOLATIONS, {
+  return useQuery<
+    GetTachographViolationsQuery,
+    GetTachographViolationsQueryVariables
+  >(GET_TACHOGRAPH_VIOLATIONS, {
     variables: { driverId: String(driverId), from, to },
     skip: !driverId,
   })
@@ -115,24 +129,33 @@ export function useConfirmTachographEntry() {
 // ── Sprint 7: Dashboard GraphQL reads ──────────────────
 
 export function useTachographMonthlySummary(from: string, to: string) {
-  return useQuery<GetTachographMonthlySummaryQuery>(
-    GET_TACHOGRAPH_MONTHLY_SUMMARY,
-    { variables: { from, to }, skip: !from || !to }
-  )
+  return useQuery<
+    GetTachographMonthlySummaryQuery,
+    GetTachographMonthlySummaryQueryVariables
+  >(GET_TACHOGRAPH_MONTHLY_SUMMARY, {
+    variables: { from, to },
+    skip: !from || !to,
+  })
 }
 
 export function useTachographCompliance(from: string, to: string) {
-  return useQuery<GetTachographComplianceQuery>(GET_TACHOGRAPH_COMPLIANCE, {
+  return useQuery<
+    GetTachographComplianceQuery,
+    GetTachographComplianceQueryVariables
+  >(GET_TACHOGRAPH_COMPLIANCE, {
     variables: { from, to },
     skip: !from || !to,
   })
 }
 
 export function useTachographTopViolators(from: string, to: string, limit = 5) {
-  return useQuery<GetTachographTopViolatorsQuery>(
-    GET_TACHOGRAPH_TOP_VIOLATORS,
-    { variables: { from, to, limit }, skip: !from || !to }
-  )
+  return useQuery<
+    GetTachographTopViolatorsQuery,
+    GetTachographTopViolatorsQueryVariables
+  >(GET_TACHOGRAPH_TOP_VIOLATORS, {
+    variables: { from, to, limit },
+    skip: !from || !to,
+  })
 }
 
 // ── Sprint 7: DDD file operations ─────────────────────

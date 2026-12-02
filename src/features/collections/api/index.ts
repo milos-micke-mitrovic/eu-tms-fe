@@ -8,6 +8,11 @@ import type {
   GetInvoicePaymentsQuery,
   GetInvoiceRemindersQuery,
   GetPartnerRemindersQuery,
+  GetCollectionDashboardQueryVariables,
+  GetDebtorsSummaryQueryVariables,
+  GetInvoicePaymentsQueryVariables,
+  GetInvoiceRemindersQueryVariables,
+  GetPartnerRemindersQueryVariables,
 } from '@/generated/graphql'
 import type {
   InvoicePayment,
@@ -27,34 +32,49 @@ import {
 // ── GraphQL reads ──────────────────────────
 
 export function useCollectionDashboard() {
-  return useQuery<GetCollectionDashboardQuery>(GET_COLLECTION_DASHBOARD)
+  return useQuery<
+    GetCollectionDashboardQuery,
+    GetCollectionDashboardQueryVariables
+  >(GET_COLLECTION_DASHBOARD)
 }
 
 export function useDebtorsSummary(limit = 10) {
-  return useQuery<GetDebtorsSummaryQuery>(GET_DEBTORS_SUMMARY, {
-    variables: { limit },
-  })
+  return useQuery<GetDebtorsSummaryQuery, GetDebtorsSummaryQueryVariables>(
+    GET_DEBTORS_SUMMARY,
+    {
+      variables: { limit },
+    }
+  )
 }
 
 export function useInvoicePayments(invoiceId: string | null) {
-  return useQuery<GetInvoicePaymentsQuery>(GET_INVOICE_PAYMENTS, {
-    variables: { invoiceId: String(invoiceId) },
-    skip: !invoiceId,
-  })
+  return useQuery<GetInvoicePaymentsQuery, GetInvoicePaymentsQueryVariables>(
+    GET_INVOICE_PAYMENTS,
+    {
+      variables: { invoiceId: String(invoiceId) },
+      skip: !invoiceId,
+    }
+  )
 }
 
 export function useInvoiceReminders(invoiceId: string | null) {
-  return useQuery<GetInvoiceRemindersQuery>(GET_INVOICE_REMINDERS, {
-    variables: { invoiceId: String(invoiceId) },
-    skip: !invoiceId,
-  })
+  return useQuery<GetInvoiceRemindersQuery, GetInvoiceRemindersQueryVariables>(
+    GET_INVOICE_REMINDERS,
+    {
+      variables: { invoiceId: String(invoiceId) },
+      skip: !invoiceId,
+    }
+  )
 }
 
 export function usePartnerReminders(partnerId: string | null) {
-  return useQuery<GetPartnerRemindersQuery>(GET_PARTNER_REMINDERS, {
-    variables: { partnerId: String(partnerId) },
-    skip: !partnerId,
-  })
+  return useQuery<GetPartnerRemindersQuery, GetPartnerRemindersQueryVariables>(
+    GET_PARTNER_REMINDERS,
+    {
+      variables: { partnerId: String(partnerId) },
+      skip: !partnerId,
+    }
+  )
 }
 
 // ── REST reads (TanStack Query) ────────────

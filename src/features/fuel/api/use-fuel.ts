@@ -3,7 +3,10 @@ import { useQuery as useApolloQuery } from '@apollo/client/react'
 import { useQuery } from '@tanstack/react-query'
 import { httpClient } from '@/shared/api/http-client'
 import { useApiMutation } from '@/shared/api/mutations'
-import type { GetFuelTanksQuery } from '@/generated/graphql'
+import type {
+  GetFuelTanksQuery,
+  GetFuelTanksQueryVariables,
+} from '@/generated/graphql'
 import type {
   FuelTank,
   FuelTankRequest,
@@ -27,7 +30,9 @@ export const GET_FUEL_TANKS = gql`
 `
 
 export function useFuelTanks() {
-  return useApolloQuery<GetFuelTanksQuery>(GET_FUEL_TANKS)
+  return useApolloQuery<GetFuelTanksQuery, GetFuelTanksQueryVariables>(
+    GET_FUEL_TANKS
+  )
 }
 
 // REST for transactions (simple list, no GraphQL needed)

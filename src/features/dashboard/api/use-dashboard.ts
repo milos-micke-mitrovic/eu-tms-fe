@@ -1,5 +1,6 @@
 import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
+import type { DashboardQueryVariables } from '@/generated/graphql'
 
 export const GET_DASHBOARD = gql`
   query Dashboard {
@@ -140,7 +141,10 @@ export type DashboardData = {
 }
 
 export function useDashboard() {
-  return useQuery<{ dashboard: DashboardData }>(GET_DASHBOARD, {
-    pollInterval: 60000,
-  })
+  return useQuery<{ dashboard: DashboardData }, DashboardQueryVariables>(
+    GET_DASHBOARD,
+    {
+      pollInterval: 60000,
+    }
+  )
 }

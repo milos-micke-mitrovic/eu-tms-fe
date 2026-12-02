@@ -1,5 +1,11 @@
 import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
+import type {
+  InvoiceCollectionStatsQueryVariables,
+  ProfitabilityByPartnerQueryVariables,
+  ProfitabilityByRouteQueryVariables,
+  ProfitabilityByVehicleQueryVariables,
+} from '@/generated/graphql'
 
 // Types
 export type RouteProfitability = {
@@ -108,29 +114,41 @@ export function useProfitabilityByRoute(
   page = 0,
   size = 20
 ) {
-  return useQuery<{
-    profitabilityByRoute: {
-      content: RouteProfitability[]
-      totalPages: number
-      totalElements: number
-    }
-  }>(PROFITABILITY_BY_ROUTE, { variables: { from, to, page, size } })
+  return useQuery<
+    {
+      profitabilityByRoute: {
+        content: RouteProfitability[]
+        totalPages: number
+        totalElements: number
+      }
+    },
+    ProfitabilityByRouteQueryVariables
+  >(PROFITABILITY_BY_ROUTE, { variables: { from, to, page, size } })
 }
 
 export function useProfitabilityByVehicle(from: string, to: string) {
-  return useQuery<{
-    profitabilityByVehicle: VehicleProfitability[]
-  }>(PROFITABILITY_BY_VEHICLE, { variables: { from, to } })
+  return useQuery<
+    {
+      profitabilityByVehicle: VehicleProfitability[]
+    },
+    ProfitabilityByVehicleQueryVariables
+  >(PROFITABILITY_BY_VEHICLE, { variables: { from, to } })
 }
 
 export function useProfitabilityByPartner(from: string, to: string) {
-  return useQuery<{
-    profitabilityByPartner: PartnerProfitability[]
-  }>(PROFITABILITY_BY_PARTNER, { variables: { from, to } })
+  return useQuery<
+    {
+      profitabilityByPartner: PartnerProfitability[]
+    },
+    ProfitabilityByPartnerQueryVariables
+  >(PROFITABILITY_BY_PARTNER, { variables: { from, to } })
 }
 
 export function useInvoiceCollectionStats(from: string, to: string) {
-  return useQuery<{
-    invoiceCollectionStats: CollectionStats
-  }>(INVOICE_COLLECTION_STATS, { variables: { from, to } })
+  return useQuery<
+    {
+      invoiceCollectionStats: CollectionStats
+    },
+    InvoiceCollectionStatsQueryVariables
+  >(INVOICE_COLLECTION_STATS, { variables: { from, to } })
 }

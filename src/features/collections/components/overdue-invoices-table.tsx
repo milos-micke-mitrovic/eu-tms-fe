@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { CreditCard, Bell } from 'lucide-react'
 import type { ColumnDef } from '@tanstack/react-table'
 import { useQuery } from '@apollo/client/react'
+import type { QueryInvoicesArgs } from '@/generated/graphql'
 import { gql } from '@apollo/client'
 import { DataTable } from '@/shared/ui/data-table'
 import { Button } from '@/shared/ui/button'
@@ -72,18 +73,18 @@ export function OverdueInvoicesTable() {
   const [page, setPage] = useState(0)
   const [pageSize, setPageSize] = useState(20)
 
-  const { data, loading, error, refetch } = useQuery<InvoicesQueryResult>(
-    GET_OVERDUE_INVOICES,
-    {
-      variables: {
-        status: 'UNPAID',
-        page,
-        size: pageSize,
-        sortBy: 'dueDate',
-        sortDir: 'asc',
-      },
-    }
-  )
+  const { data, loading, error, refetch } = useQuery<
+    InvoicesQueryResult,
+    QueryInvoicesArgs
+  >(GET_OVERDUE_INVOICES, {
+    variables: {
+      status: 'UNPAID',
+      page,
+      size: pageSize,
+      sortBy: 'dueDate',
+      sortDir: 'asc',
+    },
+  })
 
   const invoices = data?.invoices?.content ?? []
   const totalElements = data?.invoices?.totalElements ?? 0
