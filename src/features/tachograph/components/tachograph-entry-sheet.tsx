@@ -1,3 +1,5 @@
+import { EntitySelect } from '@/shared/components'
+import { driverOptions } from '@/features/fleet/api/entity-options'
 import { useEffect, useCallback, useRef } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -13,7 +15,6 @@ import {
 import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { NumberInput } from '@/shared/ui/number-input'
-import { Select } from '@/shared/ui/select'
 import { DatePicker } from '@/shared/ui/date-time/date-picker'
 import { ConfirmDialog } from '@/shared/ui/overlay/confirm-dialog'
 import {
@@ -28,7 +29,6 @@ import { SectionDivider } from '@/shared/components'
 import { Caption } from '@/shared/ui/typography'
 import { toast } from 'sonner'
 import { useState } from 'react'
-import { useDrivers } from '@/features/fleet/api/use-drivers'
 import {
   useCreateTachographEntry,
   useUpdateTachographEntry,
@@ -166,7 +166,6 @@ export function TachographEntrySheet({
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false)
   const autoFilledFieldRef = useRef<string | null>(null)
 
-  const { data: driversData } = useDrivers({ status: 'ACTIVE', size: 100 })
   const createMutation = useCreateTachographEntry()
   const updateMutation = useUpdateTachographEntry()
   const deleteMutation = useDeleteTachographEntry()
@@ -321,11 +320,6 @@ export function TachographEntrySheet({
     }
   }
 
-  const driverOptions = (driversData?.drivers?.content ?? []).map((d) => ({
-    value: String(d.id),
-    label: `${d.firstName} ${d.lastName}`,
-  }))
-
   const distance =
     startKm != null && endKm != null && endKm > startKm ? endKm - startKm : null
 
@@ -385,8 +379,8 @@ export function TachographEntrySheet({
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel required>{t('entry.driver')}</FormLabel>
-                      <Select
-                        options={driverOptions}
+                      <EntitySelect
+                        source={driverOptions}
                         value={String(field.value)}
                         onChange={(v) => field.onChange(Number(v))}
                         placeholder={t('entry.selectDriver')}

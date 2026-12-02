@@ -1,3 +1,5 @@
+import { EntitySelect } from '@/shared/components'
+import { driverOptions } from '@/features/fleet/api/entity-options'
 import { useState, useMemo, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { format, startOfWeek, addWeeks, subWeeks, subMonths } from 'date-fns'
@@ -7,12 +9,10 @@ import { usePageTitle } from '@/shared/hooks'
 import { PageHeader } from '@/shared/components'
 import { DataTable } from '@/shared/ui/data-table'
 import { Button } from '@/shared/ui/button'
-import { Select } from '@/shared/ui/select'
 import { DatePicker } from '@/shared/ui/date-time/date-picker'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/shared/ui/tabs'
 import { Caption, H4 } from '@/shared/ui/typography'
 import { formatDate } from '@/shared/utils'
-import { useDrivers } from '@/features/fleet/api/use-drivers'
 import { useTachographDriverStatuses, useTachographPdfDownload } from '../api'
 import { DriverStatusBadge } from '../components/driver-status-badge'
 import { WeeklySummaryCard } from '../components/weekly-summary-card'
@@ -64,12 +64,6 @@ export function TachographPage() {
     format(subMonths(new Date(), 3), 'yyyy-MM-dd')
   )
   const [dashTo, setDashTo] = useState(() => format(new Date(), 'yyyy-MM-dd'))
-
-  const { data: driversData } = useDrivers({ status: 'ACTIVE', size: 100 })
-  const driverOptions = (driversData?.drivers?.content ?? []).map((d) => ({
-    value: String(d.id),
-    label: `${d.firstName} ${d.lastName}`,
-  }))
 
   const downloadPdf = useTachographPdfDownload()
 
@@ -267,8 +261,8 @@ export function TachographPage() {
                 <Caption className="text-muted-foreground mb-1">
                   {t('entry.driver')}
                 </Caption>
-                <Select
-                  options={driverOptions}
+                <EntitySelect
+                  source={driverOptions}
                   value={
                     selectedDriverId ? String(selectedDriverId) : undefined
                   }

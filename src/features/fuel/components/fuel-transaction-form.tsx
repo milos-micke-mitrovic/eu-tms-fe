@@ -1,3 +1,8 @@
+import { EntitySelect } from '@/shared/components'
+import {
+  vehicleRegOptions,
+  driverOptions,
+} from '@/features/fleet/api/entity-options'
 import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
@@ -13,7 +18,6 @@ import { Button } from '@/shared/ui/button'
 import { Input } from '@/shared/ui/input'
 import { NumberInput } from '@/shared/ui/number-input'
 import { Badge } from '@/shared/ui/badge'
-import { Select } from '@/shared/ui/select'
 import { DatePicker } from '@/shared/ui/date-time/date-picker'
 import {
   Form,
@@ -24,8 +28,6 @@ import {
   FormMessage,
 } from '@/shared/ui/form'
 import { Caption } from '@/shared/ui/typography'
-import { useVehicles } from '@/features/fleet/api/use-vehicles'
-import { useDrivers } from '@/features/fleet/api/use-drivers'
 import { useCreateFuelTransaction } from '../api/use-fuel'
 import type { FuelTransactionRequest } from '../types'
 import { transactionSchema, type TransactionFormData } from '../schemas'
@@ -46,17 +48,6 @@ export function FuelTransactionForm({
   const { t } = useTranslation('fuel')
   const createMutation = useCreateFuelTransaction()
   const isDispense = transactionType === 'DISPENSE'
-
-  const { data: vehiclesData } = useVehicles({ status: 'ACTIVE', size: 100 })
-  const { data: driversData } = useDrivers({ status: 'ACTIVE', size: 100 })
-  const vehicleOptions = (vehiclesData?.vehicles?.content ?? []).map((v) => ({
-    value: String(v.id),
-    label: v.regNumber,
-  }))
-  const driverOptions = (driversData?.drivers?.content ?? []).map((d) => ({
-    value: String(d.id),
-    label: `${d.firstName} ${d.lastName}`,
-  }))
 
   const form = useForm<TransactionFormData>({
     resolver: zodResolver(transactionSchema),
@@ -161,8 +152,8 @@ export function FuelTransactionForm({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('vehicle')}</FormLabel>
-                    <Select
-                      options={vehicleOptions}
+                    <EntitySelect
+                      source={vehicleRegOptions}
                       value={field.value ? String(field.value) : undefined}
                       onChange={(v) => field.onChange(v ? Number(v) : null)}
                       clearable
@@ -179,8 +170,8 @@ export function FuelTransactionForm({
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>{t('driver')}</FormLabel>
-                    <Select
-                      options={driverOptions}
+                    <EntitySelect
+                      source={driverOptions}
                       value={field.value ? String(field.value) : undefined}
                       onChange={(v) => field.onChange(v ? Number(v) : null)}
                       clearable

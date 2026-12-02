@@ -1,3 +1,5 @@
+import { EntitySelect } from '@/shared/components'
+import { driverOptions } from '../api/entity-options'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -22,7 +24,6 @@ import {
   FormMessage,
 } from '@/shared/ui/form'
 import type { VehicleRequest } from '../types'
-import { useDrivers } from '../api/use-drivers'
 import { useVehicle } from '../api/use-vehicles'
 import {
   useCreateVehicle,
@@ -58,7 +59,6 @@ export function VehicleForm({ open, onClose, vehicleId }: VehicleFormProps) {
 
   const { data: vehicleData } = useVehicle(vehicleId ?? null)
   const vehicle = vehicleData?.vehicle
-  const { data: driversData } = useDrivers({ status: 'ACTIVE', size: 100 })
   const createMutation = useCreateVehicle()
   const updateMutation = useUpdateVehicle()
   const isPending = createMutation.isPending || updateMutation.isPending
@@ -133,11 +133,6 @@ export function VehicleForm({ open, onClose, vehicleId }: VehicleFormProps) {
   const ownershipOptions = (['OWNED', 'LEASED', 'RENTED'] as const).map(
     (v) => ({ value: v, label: t(`vehicles.ownershipTypes.${v}`) })
   )
-
-  const driverOptions = (driversData?.drivers?.content ?? []).map((d) => ({
-    value: String(d.id),
-    label: `${d.firstName} ${d.lastName}`,
-  }))
 
   return (
     <Sheet open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
@@ -293,8 +288,8 @@ export function VehicleForm({ open, onClose, vehicleId }: VehicleFormProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>{t('vehicles.driver')}</FormLabel>
-                  <Select
-                    options={driverOptions}
+                  <EntitySelect
+                    source={driverOptions}
                     value={field.value ? String(field.value) : undefined}
                     onChange={(v) => field.onChange(v ? Number(v) : null)}
                     clearable

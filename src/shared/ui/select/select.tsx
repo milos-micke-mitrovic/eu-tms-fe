@@ -34,6 +34,10 @@ type SelectProps = {
   options: Option[]
   value?: string
   onChange?: (value: string) => void
+  /**
+   * Server-side search: called with the typed text. When set, options are
+   * shown as given (no client-side filtering) — the caller fetches matches.
+   */
   onSearchChange?: (value: string) => void
   disabled?: boolean
   searchable?: boolean
@@ -90,12 +94,19 @@ function Select({
   const showCreateValueOption =
     isCreating && searchValue.trim() && !searchMatchesOption
 
+  // With onSearchChange the caller searches server-side; don't filter again.
+  const serverSearch = !!onSearchChange
+  const resetSearch = () => {
+    setSearchValue('')
+    onSearchChange?.('')
+  }
+
   // Reset creating mode when popover closes
   const handleOpenChange = (isOpen: boolean) => {
     setOpen(isOpen)
     if (!isOpen) {
       setIsCreating(false)
-      setSearchValue('')
+      resetSearch()
     }
   }
 
@@ -152,7 +163,7 @@ function Select({
         align="start"
         className="!w-[var(--radix-popover-trigger-width)] p-0"
       >
-        <Command shouldFilter={!isCreating}>
+        <Command shouldFilter={!isCreating && !serverSearch}>
           {(searchable || isCreating) && (
             <CommandInput
               placeholder={
@@ -198,6 +209,7 @@ function Select({
                 options
                   .filter(
                     (option) =>
+                      serverSearch ||
                       !searchable ||
                       !searchValue ||
                       option.label
@@ -211,7 +223,7 @@ function Select({
                       disabled={option.disabled}
                       onSelect={() => {
                         onChange?.(option.value)
-                        setSearchValue('')
+                        resetSearch()
                         setOpen(false)
                       }}
                       title={option.label}

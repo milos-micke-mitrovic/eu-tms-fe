@@ -1,3 +1,5 @@
+import { EntitySelect } from '@/shared/components'
+import { vehicleOptions } from '@/features/fleet/api/entity-options'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
@@ -9,7 +11,6 @@ import {
   DialogFooter,
 } from '@/shared/ui/overlay/dialog'
 import { Button } from '@/shared/ui/button'
-import { Select } from '@/shared/ui/select'
 import {
   Form,
   FormField,
@@ -17,7 +18,6 @@ import {
   FormLabel,
   FormMessage,
 } from '@/shared/ui/form'
-import { useVehicles } from '@/features/fleet/api/use-vehicles'
 import { useAssignPermit } from '../api/use-permit-mutations'
 import { permitAssignSchema, type PermitAssignFormData } from '../schemas'
 
@@ -35,17 +35,10 @@ export function PermitAssignDialog({
   const { t } = useTranslation('permits')
   const assignMutation = useAssignPermit()
 
-  const { data: vehiclesData } = useVehicles({ status: 'ACTIVE', size: 100 })
-
   const form = useForm<PermitAssignFormData>({
     resolver: zodResolver(permitAssignSchema),
     defaultValues: { vehicleId: 0, routeId: null },
   })
-
-  const vehicleOptions = (vehiclesData?.vehicles?.content ?? []).map((v) => ({
-    value: String(v.id),
-    label: `${v.regNumber} — ${v.make ?? ''} ${v.model ?? ''}`.trim(),
-  }))
 
   const onSubmit = async (data: PermitAssignFormData) => {
     await assignMutation.mutateAsync({
@@ -73,8 +66,8 @@ export function PermitAssignDialog({
               render={({ field }) => (
                 <FormItem>
                   <FormLabel required>{t('vehicle')}</FormLabel>
-                  <Select
-                    options={vehicleOptions}
+                  <EntitySelect
+                    source={vehicleOptions}
                     value={field.value ? String(field.value) : undefined}
                     onChange={(v) => field.onChange(v ? Number(v) : 0)}
                     searchable

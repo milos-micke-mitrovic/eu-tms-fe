@@ -1,3 +1,5 @@
+import { EntitySelect } from '@/shared/components'
+import { vehicleOptions } from '../api/entity-options'
 import { useEffect, useCallback } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -21,10 +23,8 @@ import {
   FormLabel,
   FormMessage,
 } from '@/shared/ui/form'
-import { Select } from '@/shared/ui/select'
 import type { DriverDetail, DriverListItem, DriverRequest } from '../types'
 import { useDriver } from '../api/use-drivers'
-import { useVehicles } from '../api/use-vehicles'
 import { useCreateDriver, useUpdateDriver } from '../api/use-driver-mutations'
 import { driverSchema, type DriverFormData } from '../schemas'
 
@@ -56,11 +56,6 @@ export function DriverForm({ open, onClose, driver }: DriverFormProps) {
 
   const { data: detailData } = useDriver(isEditing ? String(driver.id) : null)
   const fullDriver = detailData?.driver
-  const { data: vehiclesData } = useVehicles({ status: 'ACTIVE', size: 100 })
-  const vehicleOptions = (vehiclesData?.vehicles?.content ?? []).map((v) => ({
-    value: String(v.id),
-    label: `${v.regNumber} — ${v.make} ${v.model}`,
-  }))
 
   const createMutation = useCreateDriver()
   const updateMutation = useUpdateDriver()
@@ -335,8 +330,8 @@ export function DriverForm({ open, onClose, driver }: DriverFormProps) {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>{t('drivers.vehicle')}</FormLabel>
-                  <Select
-                    options={vehicleOptions}
+                  <EntitySelect
+                    source={vehicleOptions}
                     value={field.value ? String(field.value) : undefined}
                     onChange={(v) => field.onChange(v ? Number(v) : null)}
                     clearable

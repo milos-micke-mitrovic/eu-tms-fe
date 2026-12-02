@@ -1,3 +1,8 @@
+import { EntitySelect } from '@/shared/components'
+import {
+  vehicleOptions,
+  driverOptions,
+} from '@/features/fleet/api/entity-options'
 import { useEffect, useState, useCallback } from 'react'
 import { useForm, useFieldArray } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -28,8 +33,6 @@ import {
 } from '@/shared/ui/form'
 
 import { usePartners } from '@/features/partners/api/use-partners'
-import { useVehicles } from '@/features/fleet/api/use-vehicles'
-import { useDrivers } from '@/features/fleet/api/use-drivers'
 import { useTrailers } from '@/features/fleet/api/use-trailers'
 import { CURRENCIES, COUNTRY_CODES } from '../constants'
 import type { RouteDetail, RouteListItem, RouteRequest } from '../types'
@@ -84,21 +87,11 @@ export function RouteForm({ open, onClose, route }: RouteFormProps) {
     search: partnerSearch,
     size: 50,
   })
-  const { data: vehiclesData } = useVehicles({ status: 'ACTIVE', size: 100 })
-  const { data: driversData } = useDrivers({ status: 'ACTIVE', size: 100 })
   const { data: trailersData } = useTrailers({ page: 0, size: 100 })
 
   const partnerOptions = (partnersData?.partners?.content ?? []).map((p) => ({
     value: String(p.id),
     label: `${p.name}${p.pib ? ` (PIB: ${p.pib})` : ''}`,
-  }))
-  const vehicleOptions = (vehiclesData?.vehicles?.content ?? []).map((v) => ({
-    value: String(v.id),
-    label: `${v.regNumber} — ${v.make} ${v.model}`,
-  }))
-  const driverOptions = (driversData?.drivers?.content ?? []).map((d) => ({
-    value: String(d.id),
-    label: `${d.firstName} ${d.lastName}`,
   }))
   const trailerOptions = (trailersData?.trailers?.content ?? []).map((tr) => ({
     value: String(tr.id),
@@ -306,8 +299,8 @@ export function RouteForm({ open, onClose, route }: RouteFormProps) {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>{t('routes.vehicle')}</FormLabel>
-                        <Select
-                          options={vehicleOptions}
+                        <EntitySelect
+                          source={vehicleOptions}
                           value={field.value ? String(field.value) : undefined}
                           onChange={(v) => field.onChange(v ? Number(v) : null)}
                           clearable
@@ -324,8 +317,8 @@ export function RouteForm({ open, onClose, route }: RouteFormProps) {
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>{t('routes.driver')}</FormLabel>
-                        <Select
-                          options={driverOptions}
+                        <EntitySelect
+                          source={driverOptions}
                           value={field.value ? String(field.value) : undefined}
                           onChange={(v) => field.onChange(v ? Number(v) : null)}
                           clearable
