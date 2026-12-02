@@ -28,11 +28,3 @@ export type PartnerRequest = {
 }
 
 // ── Filter types ────────────────────────────────────────────
-export type PartnerFilter = {
-  search?: string
-  partnerType?: string
-  sortBy?: string
-  sortDir?: string
-  page?: number
-  size?: number
-}

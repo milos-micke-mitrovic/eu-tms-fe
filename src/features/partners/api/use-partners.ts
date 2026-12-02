@@ -1,7 +1,11 @@
 import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
-import type { GetPartnersQuery } from '@/generated/graphql'
-import type { PartnerFilter } from '../types'
+import { toListResult } from '@/shared/hooks'
+import type {
+  GetPartnersQuery,
+  GetPartnersQueryVariables,
+} from '@/generated/graphql'
+import type { PartnerListItem } from '../types'
 
 export const GET_PARTNERS = gql`
   query GetPartners(
@@ -44,8 +48,14 @@ export const GET_PARTNERS = gql`
   }
 `
 
-export function usePartners(filter: PartnerFilter) {
-  return useQuery<GetPartnersQuery>(GET_PARTNERS, {
+export function usePartners(filter: GetPartnersQueryVariables) {
+  return useQuery<GetPartnersQuery, GetPartnersQueryVariables>(GET_PARTNERS, {
     variables: filter,
   })
+}
+
+/** List-page adapter for `useCrudPage`. */
+export function usePartnerList(filter: GetPartnersQueryVariables) {
+  const query = usePartners(filter)
+  return toListResult<PartnerListItem>(query, query.data?.partners)
 }
