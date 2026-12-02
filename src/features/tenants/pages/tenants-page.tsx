@@ -1,166 +1,106 @@
-import { useState, useCallback, useMemo } from 'react'
+import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Plus } from 'lucide-react'
-import { usePageTitle, useDebounce } from '@/shared/hooks'
-import { PageHeader, SearchInput } from '@/shared/components'
+import { usePageTitle, useCrudPage, urlParam } from '@/shared/hooks'
+import {
+  CreateButton,
+  FilterBar,
+  PageHeader,
+  SearchInput,
+} from '@/shared/components'
 import { ConfirmDialog } from '@/shared/ui/overlay/confirm-dialog'
-import { Button } from '@/shared/ui/button'
+import { DataTable } from '@/shared/ui/data-table'
 import { Switch } from '@/shared/ui/switch'
 import { Label } from '@/shared/ui/label'
-import { useTenants, useSearchTenants } from '../api/use-tenants'
+import { useTenantList } from '../api/use-tenants'
 import {
   useDeleteTenant,
   useToggleTenantStatus,
 } from '../api/use-tenant-mutations'
-import { TenantTable } from '../components/tenant-table'
+import { useTenantColumns } from '../components/tenant-columns'
 import { TenantForm } from '../components/tenant-form'
 import { TenantDetailSheet } from '../components/tenant-detail-sheet'
 import type { Tenant } from '../types'
 
+const filters = {
+  search: urlParam.string(),
+  activeOnly: urlParam.boolean(),
+}
+
 export function TenantsPage() {
   const { t } = useTranslation('tenants')
   usePageTitle(t('title'))
-
-  const [search, setSearch] = useState('')
-  const debouncedSearch = useDebounce(search, 300)
-  const [activeOnly, setActiveOnly] = useState(false)
-
-  const [formOpen, setFormOpen] = useState(false)
-  const [editingTenant, setEditingTenant] = useState<Tenant | null>(null)
-  const [detailTenant, setDetailTenant] = useState<Tenant | null>(null)
-  const [deleteTarget, setDeleteTarget] = useState<Tenant | null>(null)
-
-  const tenantsQuery = useTenants(activeOnly)
-  const searchQuery = useSearchTenants(debouncedSearch)
-
-  const isSearching = debouncedSearch.length > 0
-  const data = isSearching ? searchQuery.data : tenantsQuery.data
-  const activeQuery = isSearching ? searchQuery : tenantsQuery
-  const isLoading = activeQuery.isLoading
-
-  const filteredData = useMemo(() => {
-    if (!data) return []
-    const list =
-      isSearching && activeOnly ? data.filter((t) => t.active) : [...data]
-    return list.sort((a, b) => a.id - b.id)
-  }, [data, isSearching, activeOnly])
-
-  const deleteMutation = useDeleteTenant()
+  const crud = useCrudPage({
+    filters,
+    useList: useTenantList,
+    remove: useDeleteTenant(),
+    // Tenants are a small, unpaged list sorted by id client-side.
+    paginated: false,
+    sortable: false,
+  })
   const toggleMutation = useToggleTenantStatus()
-
-  const handleCreate = () => {
-    setEditingTenant(null)
-    setFormOpen(true)
-  }
-
-  const handleRowClick = useCallback((tenant: Tenant) => {
-    setDetailTenant(tenant)
-  }, [])
-
-  const handleEdit = useCallback((tenant: Tenant) => {
-    setEditingTenant(tenant)
-    setFormOpen(true)
-  }, [])
-
-  const handleDelete = useCallback((tenant: Tenant) => {
-    setDeleteTarget(tenant)
-  }, [])
-
   const handleToggleStatus = useCallback(
-    (tenant: Tenant) => {
-      toggleMutation.mutate(tenant.id)
-    },
+    (tenant: Tenant) => toggleMutation.mutate(tenant.id),
     [toggleMutation]
   )
-
-  const confirmDelete = async () => {
-    if (deleteTarget) {
-      try {
-        await deleteMutation.mutateAsync(deleteTarget.id)
-        setDeleteTarget(null)
-      } catch {
-        // global error handler shows toast
-      }
-    }
-  }
+  const columns = useTenantColumns({
+    onEdit: crud.form.openEdit,
+    onDelete: crud.remove.request,
+    onToggleStatus: handleToggleStatus,
+  })
+  const addLabel = t('addNew')
 
   return (
     <div className="flex max-h-full min-h-0 flex-col gap-6">
       <PageHeader
         title={t('title')}
         action={
-          <Button onClick={handleCreate}>
-            <Plus className="mr-2 size-4" />
-            {t('addNew')}
-          </Button>
+          <CreateButton label={addLabel} onClick={crud.form.openCreate} />
         }
       />
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <FilterBar>
         <SearchInput
-          value={search}
-          onChange={setSearch}
+          value={crud.filters.search}
+          onChange={(v) => crud.setFilter('search', v)}
           placeholder={t('common:actions.search')}
           className="w-full sm:w-64"
         />
         <div className="flex items-center gap-2">
           <Switch
             id="active-only"
-            checked={activeOnly}
-            onCheckedChange={setActiveOnly}
+            checked={crud.filters.activeOnly}
+            onCheckedChange={(v) => crud.setFilter('activeOnly', v)}
           />
           <Label htmlFor="active-only">{t('activeOnly')}</Label>
         </div>
-      </div>
-      <TenantTable
-        data={filteredData}
-        isLoading={isLoading}
-        error={activeQuery.error}
-        onRetry={() => void activeQuery.refetch()}
-        onRowClick={handleRowClick}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-        onToggleStatus={handleToggleStatus}
+      </FilterBar>
+      <DataTable
+        columns={columns}
+        {...crud.tableProps}
+        // Unpaged list: no "filtered" empty state, highlight or clear action.
+        isFiltered={false}
+        pagination={false}
+        emptyText={t('title')}
         emptyAction={
-          <Button size="sm" onClick={handleCreate}>
-            <Plus className="mr-2 size-4" />
-            {t('addNew')}
-          </Button>
+          <CreateButton
+            size="sm"
+            label={addLabel}
+            onClick={crud.form.openCreate}
+          />
         }
       />
 
-      {/* Detail Drawer */}
       <TenantDetailSheet
-        tenant={detailTenant}
-        open={!!detailTenant}
-        onClose={() => setDetailTenant(null)}
-        onEdit={() => {
-          if (detailTenant) {
-            setEditingTenant(detailTenant)
-            setFormOpen(true)
-            setDetailTenant(null)
-          }
-        }}
+        tenant={crud.detail.item}
+        open={!!crud.detail.item}
+        onClose={crud.detail.close}
+        onEdit={crud.detail.edit}
       />
-
-      {/* Edit/Create Form */}
       <TenantForm
-        open={formOpen}
-        onClose={() => {
-          setFormOpen(false)
-          setEditingTenant(null)
-        }}
-        tenant={editingTenant}
+        open={crud.form.open}
+        onClose={crud.form.close}
+        tenant={crud.form.item}
       />
-
-      {/* Delete Confirmation */}
-      <ConfirmDialog
-        open={!!deleteTarget}
-        onOpenChange={(open) => !open && setDeleteTarget(null)}
-        onConfirm={confirmDelete}
-        title={t('common:deleteConfirm.title')}
-        description={t('common:deleteConfirm.description')}
-        loading={deleteMutation.isPending}
-      />
+      <ConfirmDialog {...crud.deleteDialogProps} />
     </div>
   )
 }
