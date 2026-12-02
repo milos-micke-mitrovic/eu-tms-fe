@@ -36,9 +36,21 @@ export function StatisticsPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader title={t('statistics.title')} />
+    <Tabs defaultValue="overview" className="flex flex-col gap-6">
+      <PageHeader
+        title={t('statistics.title')}
+        tabs={
+          <TabsList>
+            <TabsTrigger value="overview">{t('stats.overview')}</TabsTrigger>
+            <TabsTrigger value="fuel">{t('stats.fuel')}</TabsTrigger>
+            <TabsTrigger value="fleet">{t('stats.fleet')}</TabsTrigger>
+            <TabsTrigger value="finances">{t('stats.finances')}</TabsTrigger>
+            <TabsTrigger value="clients">{t('stats.clients')}</TabsTrigger>
+          </TabsList>
+        }
+      />
 
+      {/* Page-level date range — scopes all tabs; lives in the body, not the header */}
       <div className="flex items-end gap-4">
         <DatePicker
           label={t('statistics.dateFrom')}
@@ -56,64 +68,54 @@ export function StatisticsPage() {
         />
       </div>
 
-      <Tabs defaultValue="overview">
-        <TabsList>
-          <TabsTrigger value="overview">{t('stats.overview')}</TabsTrigger>
-          <TabsTrigger value="fuel">{t('stats.fuel')}</TabsTrigger>
-          <TabsTrigger value="fleet">{t('stats.fleet')}</TabsTrigger>
-          <TabsTrigger value="finances">{t('stats.finances')}</TabsTrigger>
-          <TabsTrigger value="clients">{t('stats.clients')}</TabsTrigger>
-        </TabsList>
+      {/* PREGLED */}
+      <TabsContent value="overview">
+        <div className="flex flex-col gap-6">
+          <MonthlyPnlChart from={from} to={to} />
+          <TopRoutesTable from={from} to={to} />
+        </div>
+      </TabsContent>
 
-        {/* PREGLED */}
-        <TabsContent value="overview">
-          <div className="flex flex-col gap-6">
-            <MonthlyPnlChart from={from} to={to} />
-            <TopRoutesTable from={from} to={to} />
-          </div>
-        </TabsContent>
+      {/* GORIVO */}
+      <TabsContent value="fuel">
+        <div className="flex flex-col gap-6">
+          <FuelConsumptionTrendChart from={from} to={to} />
+          <DriverFuelComparisonChart from={from} to={to} />
+        </div>
+      </TabsContent>
 
-        {/* GORIVO */}
-        <TabsContent value="fuel">
-          <div className="flex flex-col gap-6">
-            <FuelConsumptionTrendChart from={from} to={to} />
-            <DriverFuelComparisonChart from={from} to={to} />
+      {/* VOZNI PARK */}
+      <TabsContent value="fleet">
+        <div className="flex flex-col gap-6">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <VehicleUtilizationChart from={from} to={to} />
+            <CostPerKmChart from={from} to={to} />
           </div>
-        </TabsContent>
+          <DriverProductivityTable from={from} to={to} />
+        </div>
+      </TabsContent>
 
-        {/* VOZNI PARK */}
-        <TabsContent value="fleet">
-          <div className="flex flex-col gap-6">
-            <div className="grid gap-6 lg:grid-cols-2">
-              <VehicleUtilizationChart from={from} to={to} />
-              <CostPerKmChart from={from} to={to} />
-            </div>
-            <DriverProductivityTable from={from} to={to} />
+      {/* FINANSIJE */}
+      <TabsContent value="finances">
+        <div className="flex flex-col gap-6">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <AgingAnalysisChart />
+            <TopDebtorsTable />
           </div>
-        </TabsContent>
+          <CollectionStatsCards from={from} to={to} />
+        </div>
+      </TabsContent>
 
-        {/* FINANSIJE */}
-        <TabsContent value="finances">
-          <div className="flex flex-col gap-6">
-            <div className="grid gap-6 lg:grid-cols-2">
-              <AgingAnalysisChart />
-              <TopDebtorsTable />
-            </div>
-            <CollectionStatsCards from={from} to={to} />
+      {/* KLIJENTI */}
+      <TabsContent value="clients">
+        <div className="flex flex-col gap-6">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <RouteCountByPartnerChart from={from} to={to} />
+            <PartnerProfitabilityChart from={from} to={to} />
           </div>
-        </TabsContent>
-
-        {/* KLIJENTI */}
-        <TabsContent value="clients">
-          <div className="flex flex-col gap-6">
-            <div className="grid gap-6 lg:grid-cols-2">
-              <RouteCountByPartnerChart from={from} to={to} />
-              <PartnerProfitabilityChart from={from} to={to} />
-            </div>
-            <ProfitabilityTable from={from} to={to} />
-          </div>
-        </TabsContent>
-      </Tabs>
-    </div>
+          <ProfitabilityTable from={from} to={to} />
+        </div>
+      </TabsContent>
+    </Tabs>
   )
 }
