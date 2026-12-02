@@ -68,11 +68,11 @@ src/
 │       └── schemas.ts  # Zod validation schemas (shared by forms + tests)
 ├── generated/      # GraphQL codegen output (single source of truth for GQL types)
 ├── shared/         # Reusable across features
-│   ├── api/        # httpClient (fetch), apolloClient
-│   ├── components/ # PageHeader, SearchInput, ThemeToggle, LanguageSwitcher, etc.
-│   ├── hooks/      # useDebounce, usePageTitle, useTableSort, useHighlightRow, etc.
+│   ├── api/        # httpClient, apolloClient, sync.ts (RESOURCE_SYNC), mutations.ts (useApiMutation, createCrudMutations)
+│   ├── components/ # PageHeader, FilterBar, CreateButton, SearchInput, EntitySelect, etc.
+│   ├── hooks/      # useCrudPage, useUrlTableState, useDebounce, usePageTitle, etc.
 │   ├── types/      # PageResponse, PageParams
-│   ├── ui/         # shadcn/ui components (data-table, overlay/sheet, overlay/dialog, etc.)
+│   ├── ui/         # shadcn/ui components (data-table + actionsColumn/sortableHeader, overlay/sheet, etc.)
 │   └── utils/      # cn, formatDate, formatCurrency, formatNumber/Decimal/Percent, validation (PIB/JMBG mod11), downloadFile
 ├── i18n/           # Translations (sr + en, 17 namespaces; each language is one lazy chunk)
 ├── styles/         # CSS variables (brand, colors with .dark, layout)
@@ -84,8 +84,9 @@ src/
 - **GraphQL (Apollo)** for all reads — lists, details, dashboard, statistics
 - **REST (TanStack Query)** for all writes — create, update, delete, upload
 - **Exception**: Permits listing uses REST (TanStack useQuery) — no GraphQL query exists in BE
-- After every REST mutation: `apolloClient.refetchQueries({ include: ['QueryName'] })`
-- For permits mutations: also `queryClient.invalidateQueries({ queryKey: ['permits'] })`
+- Writes go through `createCrudMutations({ path, sync })` (create/update/remove) or `useApiMutation({ mutationFn, sync, success })` (`@/shared/api/mutations`). They toast on success and refresh reads via `sync`
+- `RESOURCE_SYNC` in `@/shared/api/sync.ts` is the **only** place that lists which Apollo operations / TanStack keys a resource's writes refresh (only active Apollo queries are refetched). Never call `apolloClient.refetchQueries` / `invalidateQueries` from features
+- Every Apollo `useQuery` passes both generics: `useQuery<GetXQuery, GetXQueryVariables>`
 - Apollo `errorPolicy: 'all'` — partial data renders despite field errors
 - Mutation errors auto-toast via global QueryClient `onError`
 
@@ -99,7 +100,7 @@ src/
 6. Numbers: `formatCurrency()`, `formatNumber()`, `formatDecimal(v, digits)`, `formatPercent(v)` (`sr-Latn-RS`). Never call `toLocaleString('sr-RS')` / `toFixed()` for displayed values
 7. Validation: PIB mod11, JMBG regex (13 digits only, mod11 removed)
 8. Icons: Lucide React only
-9. Empty states: inside table body (Inbox icon + text + action button). Query errors: always pass `error={error}` and `onRetry={() => void refetch()}` to `DataTable` (or through the feature table component) so a failed query shows an error state instead of an empty table
+9. Empty states: inside table body (Inbox icon + text + action button). Query errors: always pass `error={error}` and `onRetry={() => void refetch()}` to `DataTable` (`useCrudPage().tableProps` already does) so a failed query shows an error state instead of an empty table
 10. Forms in Sheets (drawers): save button in SheetHeader `actions` prop — always accessible without scrolling
 11. Forms in Dialogs (modals): save button in DialogFooter at bottom — modals are small, no scroll needed
 12. Apollo v4 imports: `useQuery` from `@apollo/client/react`, `gql` from `@apollo/client`
@@ -107,16 +108,65 @@ src/
 14. Detail sheets: every entity with a table gets a detail drawer on row click + edit button in header
 15. Edit forms fetch full detail data (not just list item fields) to populate all fields
 16. Charts (Recharts): use custom `content` tooltips with `bg-popover` for dark mode, always set `cursor={false}`
-17. Row highlight: `useHighlightRow()` hook — highlights row on dashboard navigation or after closing detail drawer
+17. List state lives in the URL (`useUrlTableState` / `useCrudPage`): `?page&size&sort&dir&<filters>&id=<open drawer>`. Deep-link to a row with `/vehicles?id=<id>` (opens its drawer; closing it highlights the row) or `?highlight=<name>` (name match via `getRowName`). Never pass list state through `location.state`
 18. Number fields: use `<NumberInput value={field.value} onChange={field.onChange} />` (`@/shared/ui/number-input`), never `<Input type="number">`. Default numeric fields to `undefined` (not `0`) so they start empty with a placeholder. NumberInput emits `undefined` when cleared (no "zombie zero") and preserves partially-typed decimals. Exception: specialized clamped steppers (e.g. tachograph h/m duration picker) where `0` is a meaningful state.
 19. Page top section: every page's header is `<PageHeader title={...} action={...} tabs={...} />` (`@/shared/components`). `title` mandatory; `action` (the "+ Add"/primary buttons) always in the title row; `tabs` (a `<TabsList>`) optional. For tabbed pages, make `<Tabs className="flex flex-col gap-6">` the page root and pass its `<TabsList>` to `PageHeader`'s `tabs` prop so title→tabs→content spacing is identical everywhere. Filters (search/select/date) are NOT part of the header — keep them in the page body next to the table/content they filter.
 20. Wide tables: mark low-priority columns with `meta: { hideBelow: 'xl' | '2xl' }` so they hide on narrower screens (DataTable still scrolls horizontally as a fallback)
 21. Enum values (statuses, types, roles) are never rendered raw — use the existing i18n label maps (e.g. `fleet:documents.vehicleTypes.*`) with `defaultValue` as fallback
 22. App shell (`src/app/**`, anything statically imported by `main.tsx`) imports shared UI from concrete modules (`@/shared/ui/button`), not barrels, to keep lazy-only code out of the entry chunk
 
-## Sidebar Navigation (13 items)
+## Routes & Sidebar
 
-Dashboard, Nalozi, Troškovi, Vozila, Vozači, Prikolice, Partneri, Gorivo, Fakture, Kursna lista, Dozvole, Izveštaji, Statistika
+`src/app/routes/route-manifest.ts` (`APP_ROUTES`) is the single source for every page inside the dashboard layout: path, lazy page, icon, `navigation:sidebar.<key>` label, `roles` (RouteGuard + sidebar visibility) and sidebar group. Array order = sidebar order. The router and `AppSidebar` are generated from it — never add routes or nav items anywhere else. (`/login` and `/tenants` have their own layouts in `router.tsx`.)
+
+## How to add a list page
+
+1. **API** — `features/<f>/api/use-<things>.ts`: the GraphQL list query + a list adapter, and the writes:
+   ```ts
+   export function useThingList(v: GetThingsQueryVariables) {
+     const q = useQuery<GetThingsQuery, GetThingsQueryVariables>(GET_THINGS, {
+       variables: v,
+     })
+     return toListResult<ThingListItem>(q, q.data?.things)
+   }
+   const m = createCrudMutations<ThingRequest>({
+     path: '/things',
+     sync: ['things'],
+   })
+   export const {
+     useCreate: useCreateThing,
+     useUpdate: useUpdateThing,
+     useRemove: useDeleteThing,
+   } = m
+   ```
+   Add `things: { gql: ['GetThings', 'GetThing'] }` to `RESOURCE_SYNC`.
+2. **Columns** — `components/thing-columns.tsx`: `useThingColumns({ onEdit, onDelete })` returning `ColumnDef[]`; use `sortableHeader(t('…'))` for server-sortable columns and end with `actionsColumn({ onEdit, onDelete })`.
+3. **Page** — `pages/things-page.tsx`:
+   ```tsx
+   const filters = {
+     search: urlParam.string(),
+     status: urlParam.oneOf(STATUSES),
+   }
+   const crud = useCrudPage({
+     filters,
+     useList: useThingList,
+     remove: useDeleteThing(),
+   })
+   const columns = useThingColumns({
+     onEdit: crud.form.openEdit,
+     onDelete: crud.remove.request,
+   })
+   // <PageHeader action={<CreateButton onClick={crud.form.openCreate} …/>} />
+   // <FilterBar><SearchInput value={crud.filters.search} onChange={(v) => crud.setFilter('search', v)} /></FilterBar>
+   // <DataTable columns={columns} {...crud.tableProps} emptyAction={…} />
+   // <ThingForm open={crud.form.open} onClose={crud.form.close} thing={crud.form.item} />
+   // <ThingDetailSheet thingId={crud.detail.id} open={!!crud.detail.id} onClose={crud.detail.close} onEdit={crud.detail.edit} />
+   // <ConfirmDialog {...crud.deleteDialogProps} />
+   ```
+   Options: `sortable: false` / `paginated: false` for lists the BE doesn't sort/page, `formById: true` when the form loads by id, `defaultSort`, `deleteConfirm`. Reference: `features/fleet/pages/trailers-page.tsx`.
+4. **Manifest** — one entry in `APP_ROUTES` (+ the `navigation:sidebar.<key>` label in both languages).
+
+Removing a page = delete its manifest entry and its folder. Entity pickers in forms: `<EntitySelect source={vehicleOptions | driverOptions} …/>` (server-side search; `features/fleet/api/entity-options.ts`).
 
 ## Environment
 
