@@ -1,95 +1,91 @@
-import i18n from 'i18next'
+import i18n, { type BackendModule, type ResourceLanguage } from 'i18next'
 import { initReactI18next } from 'react-i18next'
-
-// Serbian (default)
-import commonSr from './locales/sr/common.json'
-import navigationSr from './locales/sr/navigation.json'
-import authSr from './locales/sr/auth.json'
-import fleetSr from './locales/sr/fleet.json'
-import partnersSr from './locales/sr/partners.json'
-import speditionSr from './locales/sr/spedition.json'
-import fuelSr from './locales/sr/fuel.json'
-import dashboardSr from './locales/sr/dashboard.json'
-import financeSr from './locales/sr/finance.json'
-import reportsSr from './locales/sr/reports.json'
-import permitsSr from './locales/sr/permits.json'
-import tenantsSr from './locales/sr/tenants.json'
-import usersSr from './locales/sr/users.json'
-import tachographSr from './locales/sr/tachograph.json'
-import payrollSr from './locales/sr/payroll.json'
-import collectionsSr from './locales/sr/collections.json'
-import codebooksSr from './locales/sr/codebooks.json'
-
-// English (fallback)
-import commonEn from './locales/en/common.json'
-import navigationEn from './locales/en/navigation.json'
-import authEn from './locales/en/auth.json'
-import fleetEn from './locales/en/fleet.json'
-import partnersEn from './locales/en/partners.json'
-import speditionEn from './locales/en/spedition.json'
-import fuelEn from './locales/en/fuel.json'
-import dashboardEn from './locales/en/dashboard.json'
-import financeEn from './locales/en/finance.json'
-import reportsEn from './locales/en/reports.json'
-import permitsEn from './locales/en/permits.json'
-import tenantsEn from './locales/en/tenants.json'
-import usersEn from './locales/en/users.json'
-import tachographEn from './locales/en/tachograph.json'
-import payrollEn from './locales/en/payroll.json'
-import collectionsEn from './locales/en/collections.json'
-import codebooksEn from './locales/en/codebooks.json'
 
 export const defaultNS = 'common'
 
-export const resources = {
-  sr: {
-    common: commonSr,
-    navigation: navigationSr,
-    auth: authSr,
-    fleet: fleetSr,
-    partners: partnersSr,
-    spedition: speditionSr,
-    fuel: fuelSr,
-    dashboard: dashboardSr,
-    finance: financeSr,
-    reports: reportsSr,
-    permits: permitsSr,
-    tenants: tenantsSr,
-    users: usersSr,
-    tachograph: tachographSr,
-    payroll: payrollSr,
-    collections: collectionsSr,
-    codebooks: codebooksSr,
-  },
-  en: {
-    common: commonEn,
-    navigation: navigationEn,
-    auth: authEn,
-    fleet: fleetEn,
-    partners: partnersEn,
-    spedition: speditionEn,
-    fuel: fuelEn,
-    dashboard: dashboardEn,
-    finance: financeEn,
-    reports: reportsEn,
-    permits: permitsEn,
-    tenants: tenantsEn,
-    users: usersEn,
-    tachograph: tachographEn,
-    payroll: payrollEn,
-    collections: collectionsEn,
-    codebooks: codebooksEn,
-  },
-} as const
+export const namespaces = [
+  'common',
+  'navigation',
+  'auth',
+  'fleet',
+  'partners',
+  'spedition',
+  'fuel',
+  'dashboard',
+  'finance',
+  'reports',
+  'permits',
+  'tenants',
+  'users',
+  'tachograph',
+  'payroll',
+  'collections',
+  'codebooks',
+] as const
 
-i18n.use(initReactI18next).init({
-  resources,
-  lng: localStorage.getItem('i18n-lang') || 'sr',
-  defaultNS,
-  fallbackLng: 'en',
-  interpolation: {
-    escapeValue: false,
+export const supportedLanguages = ['sr', 'en'] as const
+export type SupportedLanguage = (typeof supportedLanguages)[number]
+
+// Each language is one lazy chunk containing all of its namespaces, so the
+// entry bundle carries no translations and only the active language is fetched.
+const languageLoaders: Record<
+  SupportedLanguage,
+  () => Promise<{ default: ResourceLanguage }>
+> = {
+  sr: () => import('./locales/sr'),
+  en: () => import('./locales/en'),
+}
+
+const languageCache = new Map<string, Promise<ResourceLanguage>>()
+
+function loadLanguage(lng: string): Promise<ResourceLanguage> {
+  const loader = languageLoaders[lng as SupportedLanguage]
+  if (!loader) return Promise.reject(new Error(`Unsupported language: ${lng}`))
+  if (!languageCache.has(lng)) {
+    languageCache.set(
+      lng,
+      loader().then((m) => m.default)
+    )
+  }
+  return languageCache.get(lng)!
+}
+
+const lazyLanguageBackend: BackendModule = {
+  type: 'backend',
+  init() {},
+  read(lng, ns, callback) {
+    loadLanguage(lng).then(
+      (resources) => callback(null, resources[ns] ?? {}),
+      (err: Error) => callback(err, false)
+    )
   },
-})
+}
+
+const storedLanguage = localStorage.getItem('i18n-lang')
+const initialLanguage: SupportedLanguage = supportedLanguages.includes(
+  storedLanguage as SupportedLanguage
+)
+  ? (storedLanguage as SupportedLanguage)
+  : 'sr'
+
+/**
+ * Resolves once the active language is loaded. `main.tsx` awaits it before the
+ * first render, so `t()` is always synchronous inside the app.
+ */
+export const i18nReady = i18n
+  .use(lazyLanguageBackend)
+  .use(initReactI18next)
+  .init({
+    lng: initialLanguage,
+    supportedLngs: [...supportedLanguages],
+    ns: [...namespaces],
+    defaultNS,
+    // No cross-language fallback: sr and en have identical keys (enforced by
+    // i18n.test.ts), and a fallback would force both languages to load.
+    fallbackLng: false,
+    interpolation: {
+      escapeValue: false,
+    },
+  })
 
 export default i18n
