@@ -16,7 +16,6 @@ Frontend dashboard for a European TMS (Transport Management System) targeting Se
 - **TanStack Table 8** — server-side pagination + sorting
 - **React Hook Form 7** + **Zod 4** — form validation
 - **Recharts 3** — charts/graphs
-- **Leaflet** — maps
 - **react-i18next** — i18n (Serbian default, English fallback)
 - **date-fns** — date formatting
 - **sonner** — toast notifications

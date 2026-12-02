@@ -4,7 +4,7 @@
 
 Frontend dashboard for European TMS (Transport Management System) targeting Serbian spedition companies. Desktop-first (min 1024px), responsive.
 
-Backend: Spring Boot at `../../Truck-eu/` (separate repo), runs on port 8080.
+Backend: Spring Boot at `../eu-tms-be/` (separate repo, owned by the BE team), runs on port 8080.
 
 ## Tech Stack
 
@@ -13,8 +13,8 @@ Backend: Spring Boot at `../../Truck-eu/` (separate repo), runs on port 8080.
 - Apollo Client 4 (GraphQL reads), TanStack Query 5 (REST mutations + permits listing)
 - TanStack Table 8 with server-side pagination + sorting
 - React Hook Form 7 + Zod 4
-- Recharts 2 (charts), Leaflet (maps)
-- react-i18next (Serbian default, English fallback)
+- Recharts 3 (charts)
+- react-i18next (Serbian default; only the active language is loaded, lazily)
 - Vitest (unit + integration tests)
 - pnpm (package manager — never use npm)
 - GraphQL Codegen (generates types from BE schema)
@@ -27,16 +27,19 @@ pnpm build          # Type check (tsc -b) + production build (vite build)
 pnpm test:unit      # Unit tests (200+, no BE needed)
 pnpm test:api       # Integration tests (73+, needs BE on localhost:8080)
 pnpm test:all       # All tests combined
-npx graphql-codegen # Regenerate types from BE schema → src/generated/graphql.ts
+pnpm lint           # ESLint (runs in CI, must be clean)
+pnpm typecheck      # tsc -b --noEmit (runs in CI)
+pnpm codegen        # Regenerate types from BE schema → src/generated/graphql.ts
+ANALYZE=1 pnpm build # Bundle treemap → dist/stats.html
 ```
 
 ## Backend Access
 
-- BE repo: `../../Truck-eu/` — can `git pull` to get latest changes
-- Start BE: `cd ../../Truck-eu && docker compose up -d --build`
+- BE repo: `../eu-tms-be/` — can `git pull` to get latest changes
+- Start BE: `cd ../eu-tms-be && docker compose up -d --build`
 - BE has rate limiting: auth 10/min, write 60/min, read 300/min — test helpers retry on 429
-- GraphQL schema: `../../Truck-eu/src/main/resources/graphql/schema.graphqls`
-- After pulling BE, always run `npx graphql-codegen` to update FE generated types
+- GraphQL schema: `../eu-tms-be/src/main/resources/graphql/schema.graphqls`
+- After pulling BE, run `pnpm codegen` to update FE generated types (check the BE checkout is on the branch you expect — don't commit types for unmerged BE fields)
 - When FE catches BE bugs (wrong field names, 500s, missing endpoints), flag to user for BE colleague
 
 ## Architecture
@@ -70,8 +73,8 @@ src/
 │   ├── hooks/      # useDebounce, usePageTitle, useTableSort, useHighlightRow, etc.
 │   ├── types/      # PageResponse, PageParams
 │   ├── ui/         # shadcn/ui components (data-table, overlay/sheet, overlay/dialog, etc.)
-│   └── utils/      # cn, formatDate, formatCurrency, validation (PIB/JMBG mod11), downloadFile
-├── i18n/           # Translations (sr + en, 11 namespaces)
+│   └── utils/      # cn, formatDate, formatCurrency, formatNumber/Decimal/Percent, validation (PIB/JMBG mod11), downloadFile
+├── i18n/           # Translations (sr + en, 17 namespaces; each language is one lazy chunk)
 ├── styles/         # CSS variables (brand, colors with .dark, layout)
 └── test/           # Test setup + API integration tests
 ```
@@ -92,21 +95,24 @@ src/
 2. Serbian is default language (`lng: 'sr'`)
 3. Forms: React Hook Form + Zod schema in `schemas.ts`, zodResolver
 4. Tables: TanStack Table with `manualPagination` + `manualSorting`, server-side
-5. Dates: `formatDate()` with Serbian locale, format `dd.MM.yyyy`
-6. Currency: `formatCurrency()` with `sr-RS` locale via `Intl.NumberFormat`
+5. Dates: `formatDate()` / `formatDateTime()` / `formatRelative()` (`@/shared/utils`), format `dd.MM.yyyy`; date-fns locale follows the UI language (`srLatn` / `enUS` — never `sr`, which is Cyrillic)
+6. Numbers: `formatCurrency()`, `formatNumber()`, `formatDecimal(v, digits)`, `formatPercent(v)` (`sr-Latn-RS`). Never call `toLocaleString('sr-RS')` / `toFixed()` for displayed values
 7. Validation: PIB mod11, JMBG regex (13 digits only, mod11 removed)
 8. Icons: Lucide React only
-9. Empty states: inside table body (Inbox icon + text + action button)
+9. Empty states: inside table body (Inbox icon + text + action button). Query errors: always pass `error={error}` and `onRetry={() => void refetch()}` to `DataTable` (or through the feature table component) so a failed query shows an error state instead of an empty table
 10. Forms in Sheets (drawers): save button in SheetHeader `actions` prop — always accessible without scrolling
 11. Forms in Dialogs (modals): save button in DialogFooter at bottom — modals are small, no scroll needed
 12. Apollo v4 imports: `useQuery` from `@apollo/client/react`, `gql` from `@apollo/client`
-13. Zod resolver: cast as `any` due to Zod 4 type inference issue (`// eslint-disable-next-line`)
+13. Zod resolver: never cast `zodResolver(...)` to `any`. Use `z.coerce.number<number>()` (Zod 4 coerce input is `unknown` otherwise). If the schema has `.default()`, export `XFormInput = z.input<typeof xSchema>` and use `useForm<XFormInput, unknown, XFormData>`
 14. Detail sheets: every entity with a table gets a detail drawer on row click + edit button in header
 15. Edit forms fetch full detail data (not just list item fields) to populate all fields
 16. Charts (Recharts): use custom `content` tooltips with `bg-popover` for dark mode, always set `cursor={false}`
 17. Row highlight: `useHighlightRow()` hook — highlights row on dashboard navigation or after closing detail drawer
 18. Number fields: use `<NumberInput value={field.value} onChange={field.onChange} />` (`@/shared/ui/number-input`), never `<Input type="number">`. Default numeric fields to `undefined` (not `0`) so they start empty with a placeholder. NumberInput emits `undefined` when cleared (no "zombie zero") and preserves partially-typed decimals. Exception: specialized clamped steppers (e.g. tachograph h/m duration picker) where `0` is a meaningful state.
 19. Page top section: every page's header is `<PageHeader title={...} action={...} tabs={...} />` (`@/shared/components`). `title` mandatory; `action` (the "+ Add"/primary buttons) always in the title row; `tabs` (a `<TabsList>`) optional. For tabbed pages, make `<Tabs className="flex flex-col gap-6">` the page root and pass its `<TabsList>` to `PageHeader`'s `tabs` prop so title→tabs→content spacing is identical everywhere. Filters (search/select/date) are NOT part of the header — keep them in the page body next to the table/content they filter.
+20. Wide tables: mark low-priority columns with `meta: { hideBelow: 'xl' | '2xl' }` so they hide on narrower screens (DataTable still scrolls horizontally as a fallback)
+21. Enum values (statuses, types, roles) are never rendered raw — use the existing i18n label maps (e.g. `fleet:documents.vehicleTypes.*`) with `defaultValue` as fallback
+22. App shell (`src/app/**`, anything statically imported by `main.tsx`) imports shared UI from concrete modules (`@/shared/ui/button`), not barrels, to keep lazy-only code out of the entry chunk
 
 ## Sidebar Navigation (13 items)
 
