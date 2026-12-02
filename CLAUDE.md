@@ -106,6 +106,7 @@ src/
 16. Charts (Recharts): use custom `content` tooltips with `bg-popover` for dark mode, always set `cursor={false}`
 17. Row highlight: `useHighlightRow()` hook — highlights row on dashboard navigation or after closing detail drawer
 18. Number fields: use `<NumberInput value={field.value} onChange={field.onChange} />` (`@/shared/ui/number-input`), never `<Input type="number">`. Default numeric fields to `undefined` (not `0`) so they start empty with a placeholder. NumberInput emits `undefined` when cleared (no "zombie zero") and preserves partially-typed decimals. Exception: specialized clamped steppers (e.g. tachograph h/m duration picker) where `0` is a meaningful state.
+19. Page top section: every page's header is `<PageHeader title={...} action={...} tabs={...} />` (`@/shared/components`). `title` mandatory; `action` (the "+ Add"/primary buttons) always in the title row; `tabs` (a `<TabsList>`) optional. For tabbed pages, make `<Tabs className="flex flex-col gap-6">` the page root and pass its `<TabsList>` to `PageHeader`'s `tabs` prop so title→tabs→content spacing is identical everywhere. Filters (search/select/date) are NOT part of the header — keep them in the page body next to the table/content they filter.
 
 ## Sidebar Navigation (13 items)
 

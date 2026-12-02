@@ -20,37 +20,42 @@ export function CollectionsPage() {
   const [activeTab, setActiveTab] = useState('overview')
 
   return (
-    <div className="space-y-6">
-      <PageHeader title={t('title')} />
+    <Tabs
+      value={activeTab}
+      onValueChange={setActiveTab}
+      className="flex flex-col gap-6"
+    >
+      <PageHeader
+        title={t('title')}
+        tabs={
+          <TabsList>
+            <TabsTrigger value="overview">{t('tabs.overview')}</TabsTrigger>
+            <TabsTrigger value="overdue">{t('tabs.overdue')}</TabsTrigger>
+            {isAdmin && (
+              <TabsTrigger value="settings">{t('tabs.settings')}</TabsTrigger>
+            )}
+          </TabsList>
+        }
+      />
 
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList>
-          <TabsTrigger value="overview">{t('tabs.overview')}</TabsTrigger>
-          <TabsTrigger value="overdue">{t('tabs.overdue')}</TabsTrigger>
-          {isAdmin && (
-            <TabsTrigger value="settings">{t('tabs.settings')}</TabsTrigger>
-          )}
-        </TabsList>
+      {/* Tab 1: Overview */}
+      <TabsContent value="overview" className="space-y-6">
+        <CollectionsDashboardCards />
+        <AgingChart />
+        <DebtorsTable />
+      </TabsContent>
 
-        {/* Tab 1: Overview */}
-        <TabsContent value="overview" className="space-y-6">
-          <CollectionsDashboardCards />
-          <AgingChart />
-          <DebtorsTable />
+      {/* Tab 2: Overdue invoices */}
+      <TabsContent value="overdue" className="space-y-6">
+        <OverdueInvoicesTable />
+      </TabsContent>
+
+      {/* Tab 3: Settings (ADMIN only) */}
+      {isAdmin && (
+        <TabsContent value="settings" className="space-y-6">
+          <CollectionRulesSettings />
         </TabsContent>
-
-        {/* Tab 2: Overdue invoices */}
-        <TabsContent value="overdue" className="space-y-6">
-          <OverdueInvoicesTable />
-        </TabsContent>
-
-        {/* Tab 3: Settings (ADMIN only) */}
-        {isAdmin && (
-          <TabsContent value="settings" className="space-y-6">
-            <CollectionRulesSettings />
-          </TabsContent>
-        )}
-      </Tabs>
-    </div>
+      )}
+    </Tabs>
   )
 }

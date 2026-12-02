@@ -188,29 +188,36 @@ export function TachographPage() {
   )
 
   return (
-    <div className="flex flex-col gap-6">
-      <PageHeader
-        title={t('title')}
-        action={
-          <div className="flex gap-2">
-            <Button variant="outline" onClick={() => setDddDialogOpen(true)}>
-              <Upload className="mr-2 size-4" />
-              {t('ddd.uploadButton')}
-            </Button>
-            <Button onClick={handleNewEntry}>
-              <Plus className="mr-2 size-4" />
-              {t('entry.addTitle')}
-            </Button>
-          </div>
-        }
-      />
-
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList>
-          <TabsTrigger value="drivers">{t('tabs.driverOverview')}</TabsTrigger>
-          <TabsTrigger value="weekly">{t('tabs.weeklyView')}</TabsTrigger>
-          <TabsTrigger value="dashboard">{t('tabs.dashboard')}</TabsTrigger>
-        </TabsList>
+    <>
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="flex flex-col gap-6"
+      >
+        <PageHeader
+          title={t('title')}
+          action={
+            <div className="flex gap-2">
+              <Button variant="outline" onClick={() => setDddDialogOpen(true)}>
+                <Upload className="mr-2 size-4" />
+                {t('ddd.uploadButton')}
+              </Button>
+              <Button onClick={handleNewEntry}>
+                <Plus className="mr-2 size-4" />
+                {t('entry.addTitle')}
+              </Button>
+            </div>
+          }
+          tabs={
+            <TabsList>
+              <TabsTrigger value="drivers">
+                {t('tabs.driverOverview')}
+              </TabsTrigger>
+              <TabsTrigger value="weekly">{t('tabs.weeklyView')}</TabsTrigger>
+              <TabsTrigger value="dashboard">{t('tabs.dashboard')}</TabsTrigger>
+            </TabsList>
+          }
+        />
 
         {/* TAB 1 — Driver Overview */}
         <TabsContent value="drivers">
@@ -381,6 +388,6 @@ export function TachographPage() {
 
       {/* DDD Upload Dialog */}
       <DddUploadDialog open={dddDialogOpen} onOpenChange={setDddDialogOpen} />
-    </div>
+    </>
   )
 }

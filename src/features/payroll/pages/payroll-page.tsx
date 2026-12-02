@@ -210,14 +210,21 @@ export function PayrollPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <PageHeader title={t('title')} />
-
-      <Tabs value={activeTab} onValueChange={setActiveTab}>
-        <TabsList>
-          <TabsTrigger value="monthly">{t('tabs.monthly')}</TabsTrigger>
-          <TabsTrigger value="config">{t('tabs.config')}</TabsTrigger>
-        </TabsList>
+    <>
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="flex flex-col gap-6"
+      >
+        <PageHeader
+          title={t('title')}
+          tabs={
+            <TabsList>
+              <TabsTrigger value="monthly">{t('tabs.monthly')}</TabsTrigger>
+              <TabsTrigger value="config">{t('tabs.config')}</TabsTrigger>
+            </TabsList>
+          }
+        />
 
         {/* ── TAB 1: Monthly payroll ── */}
         <TabsContent value="monthly" className="space-y-6">
@@ -486,7 +493,7 @@ export function PayrollPage() {
           advance={selectedAdvance}
         />
       )}
-    </div>
+    </>
   )
 }
 
