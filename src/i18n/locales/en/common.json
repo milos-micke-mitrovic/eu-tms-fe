@@ -171,18 +171,6 @@
     "am": "AM",
     "pm": "PM"
   },
-  "locationPicker": {
-    "pickOnMap": "Pick location on map",
-    "selectLocation": "Select Location",
-    "searchPlaceholder": "Search for an address...",
-    "clearSearch": "Clear search",
-    "searching": "Searching...",
-    "noResults": "No results found",
-    "selectedLocation": "Selected Location",
-    "gettingAddress": "Getting address...",
-    "helpText": "Click on the map or search for an address to select a location",
-    "confirmLocation": "Confirm Location"
-  },
   "select": {
     "placeholder": "Select...",
     "searchPlaceholder": "Search...",

@@ -1,8 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import './variables/index.css';
-/* leaflet CSS — import in location-picker when needed */
-/* @import 'leaflet/dist/leaflet.css'; */
 
 /*
  * Tailwind Theme Configuration

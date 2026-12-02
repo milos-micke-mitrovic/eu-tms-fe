@@ -40,9 +40,6 @@ export { Calendar, DatePicker, DateTimePicker, TimePicker } from './date-time'
 // Upload
 export { FileUpload, ImageUpload } from './upload'
 
-// Location — lazy-loaded, import directly from '@/shared/ui/location' when needed
-// export { LocationPicker } from './location'
-
 // Overlay
 export {
   Dialog,

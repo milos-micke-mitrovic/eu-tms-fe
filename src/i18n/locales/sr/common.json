@@ -171,18 +171,6 @@
     "am": "AM",
     "pm": "PM"
   },
-  "locationPicker": {
-    "pickOnMap": "Izaberite na mapi",
-    "selectLocation": "Izaberite lokaciju",
-    "searchPlaceholder": "Pretražite adresu...",
-    "clearSearch": "Očisti pretragu",
-    "searching": "Pretraživanje...",
-    "noResults": "Nema rezultata",
-    "selectedLocation": "Izabrana lokacija",
-    "gettingAddress": "Preuzimanje adrese...",
-    "helpText": "Kliknite na mapu ili pretražite adresu za izbor lokacije",
-    "confirmLocation": "Potvrdi lokaciju"
-  },
   "select": {
     "placeholder": "Izaberite...",
     "searchPlaceholder": "Pretraži...",
