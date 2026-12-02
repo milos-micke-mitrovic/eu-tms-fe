@@ -220,7 +220,10 @@
     "sendReminder": "Pošalji podsetnik",
     "recordPayment": "Evidentiraj uplatu",
     "deletePayment": "Obriši uplatu",
-    "expandDetails": "Proširi detalje"
+    "expandDetails": "Proširi detalje",
+    "clearInput": "Obriši unos",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku"
   },
   "unsavedChanges": {
     "title": "Nesačuvane promene",
@@ -231,5 +234,11 @@
   "deleteConfirm": {
     "title": "Potvrda brisanja",
     "description": "Da li ste sigurni da želite da obrišete? Ova akcija se ne može poništiti."
+  },
+  "tabs": {
+    "info": "Info"
+  },
+  "badges": {
+    "new": "Novo"
   }
 }

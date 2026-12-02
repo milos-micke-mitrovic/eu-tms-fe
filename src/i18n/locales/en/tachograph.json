@@ -132,7 +132,8 @@
     "topViolators": "Top Violators",
     "noViolations": "No violations in selected period",
     "avgDailyDriving": "Average Daily Driving",
-    "others": "Others"
+    "others": "Others",
+    "hoursPerDay": "{{value}}h / day"
   },
   "report": {
     "downloadPdf": "Download PDF Report",

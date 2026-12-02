@@ -132,7 +132,8 @@
     "topViolators": "Najčešći prekršioci",
     "noViolations": "Nema prekršaja u izabranom periodu",
     "avgDailyDriving": "Prosečna dnevna vožnja",
-    "others": "Ostali"
+    "others": "Ostali",
+    "hoursPerDay": "{{value}}h / dan"
   },
   "report": {
     "downloadPdf": "Preuzmi PDF izveštaj",

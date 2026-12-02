@@ -55,7 +55,7 @@ export function NotificationList({ notifications }: NotificationListProps) {
                 <BodySmall className="font-medium">{n.title}</BodySmall>
                 {!n.read && (
                   <Badge variant="default" className="h-5 text-[10px]">
-                    Novo
+                    {t('badges.new')}
                   </Badge>
                 )}
               </div>

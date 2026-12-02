@@ -149,7 +149,9 @@ export function RouteDetailSheet({
                 className="mt-4 px-4"
               >
                 <TabsList>
-                  <TabsTrigger value="info">Info</TabsTrigger>
+                  <TabsTrigger value="info">
+                    {t('common:tabs.info')}
+                  </TabsTrigger>
                   <TabsTrigger value="stops">
                     Stopovi ({route.stops?.length ?? 0})
                   </TabsTrigger>

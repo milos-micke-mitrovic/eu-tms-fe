@@ -149,8 +149,8 @@ export function FuelTransactionForm({
           {totalCost != null && (
             <div>
               <Caption className="text-muted-foreground">
-                Ukupno: {formatNumber(totalCost, { minimumFractionDigits: 2 })}{' '}
-                RSD
+                {t('total')}:{' '}
+                {formatNumber(totalCost, { minimumFractionDigits: 2 })} RSD
               </Caption>
             </div>
           )}
@@ -179,7 +179,7 @@ export function FuelTransactionForm({
                 name="driverId"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Vozač</FormLabel>
+                    <FormLabel>{t('driver')}</FormLabel>
                     <Select
                       options={driverOptions}
                       value={field.value ? String(field.value) : undefined}
@@ -215,7 +215,7 @@ export function FuelTransactionForm({
             name="transactionDate"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Datum</FormLabel>
+                <FormLabel>{t('date')}</FormLabel>
                 <DatePicker
                   value={field.value}
                   onChange={(d) => field.onChange(d ?? '')}

@@ -11,5 +11,8 @@
   "liters": "Liters",
   "pricePerLiter": "Price per Liter",
   "odometer": "Odometer",
-  "vehicle": "Vehicle"
+  "vehicle": "Vehicle",
+  "driver": "Driver",
+  "date": "Date",
+  "total": "Total"
 }

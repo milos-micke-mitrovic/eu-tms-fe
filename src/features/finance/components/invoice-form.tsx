@@ -269,7 +269,7 @@ export function InvoiceForm({ open, onClose, invoice }: InvoiceFormProps) {
                     name="vatRate"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>PDV (%)</FormLabel>
+                        <FormLabel>{t('invoices.vatRate')}</FormLabel>
                         <FormControl>
                           <NumberInput
                             min={0}
@@ -356,9 +356,14 @@ export function InvoiceForm({ open, onClose, invoice }: InvoiceFormProps) {
                               name={`items.${index}.unit`}
                               render={({ field: f }) => (
                                 <FormItem>
-                                  <FormLabel required>JM</FormLabel>
+                                  <FormLabel required>
+                                    {t('invoices.unit')}
+                                  </FormLabel>
                                   <FormControl>
-                                    <Input {...f} placeholder="kom" />
+                                    <Input
+                                      {...f}
+                                      placeholder={t('invoices.unitDefault')}
+                                    />
                                   </FormControl>
                                   <FormMessage />
                                 </FormItem>
@@ -418,12 +423,14 @@ export function InvoiceForm({ open, onClose, invoice }: InvoiceFormProps) {
             {/* Totals */}
             <div className="space-y-2 rounded-lg border p-4">
               <div className="flex justify-between">
-                <Caption className="text-muted-foreground">Osnovica</Caption>
+                <Caption className="text-muted-foreground">
+                  {t('invoices.subtotal')}
+                </Caption>
                 <BodySmall>{formatCurrency(subtotal, watchCurrency)}</BodySmall>
               </div>
               <div className="flex justify-between">
                 <Caption className="text-muted-foreground">
-                  PDV ({watchVatRate ?? 20}%)
+                  {t('invoices.vatWithRate', { rate: watchVatRate ?? 20 })}
                 </Caption>
                 <BodySmall>
                   {formatCurrency(vatAmount, watchCurrency)}
@@ -431,7 +438,9 @@ export function InvoiceForm({ open, onClose, invoice }: InvoiceFormProps) {
               </div>
               <div className="bg-border my-1 h-px" />
               <div className="flex items-center justify-between">
-                <BodySmall className="font-medium">UKUPNO</BodySmall>
+                <BodySmall className="font-medium uppercase">
+                  {t('invoices.total')}
+                </BodySmall>
                 <H4>{formatCurrency(total, watchCurrency)}</H4>
               </div>
             </div>
@@ -443,10 +452,10 @@ export function InvoiceForm({ open, onClose, invoice }: InvoiceFormProps) {
                 name="relatedRouteIds"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Povezani nalozi</FormLabel>
+                    <FormLabel>{t('invoices.relatedRoutes')}</FormLabel>
                     <FormControl>
                       <Input
-                        placeholder="npr. 1, 2, 3"
+                        placeholder={t('invoices.relatedRoutesPlaceholder')}
                         {...field}
                         value={field.value ?? ''}
                       />

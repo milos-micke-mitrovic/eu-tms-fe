@@ -11,5 +11,8 @@
   "liters": "Litara",
   "pricePerLiter": "Cena po litru",
   "odometer": "Kilometraža",
-  "vehicle": "Vozilo"
+  "vehicle": "Vozilo",
+  "driver": "Vozač",
+  "date": "Datum",
+  "total": "Ukupno"
 }

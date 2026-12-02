@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import { useTranslation } from 'react-i18next'
 import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
 import { RouteGuard } from './route-guard'
 import { DashboardLayout } from '@/app/layouts/dashboard-layout'
@@ -161,20 +162,21 @@ function LazyPage({ children }: { children: React.ReactNode }) {
 }
 
 function RouterErrorFallback() {
+  const { t } = useTranslation('common')
   return (
     <div className="flex min-h-screen flex-col items-center justify-center p-6 text-center">
       <div className="text-primary mb-6 text-[80px] leading-none font-bold opacity-20">
         !
       </div>
-      <p className="mb-2 text-xl font-semibold">Došlo je do greške</p>
+      <p className="mb-2 text-xl font-semibold">{t('errorBoundary.title')}</p>
       <p className="text-muted-foreground mb-6 text-sm">
-        Došlo je do neočekivane greške. Pokušajte ponovo.
+        {t('errorBoundary.message')}
       </p>
       <button
         onClick={() => (window.location.href = '/')}
         className="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm font-medium"
       >
-        Početna strana
+        {t('notFound.goHome')}
       </button>
     </div>
   )

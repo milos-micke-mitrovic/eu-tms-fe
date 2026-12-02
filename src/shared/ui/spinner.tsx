@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { cn } from '@/shared/utils'
 
 type SpinnerProps = {
@@ -12,6 +13,7 @@ const sizeClasses = {
 }
 
 export function Spinner({ size = 'md', className }: SpinnerProps) {
+  const { t } = useTranslation('common')
   return (
     <div
       className={cn(
@@ -20,7 +22,7 @@ export function Spinner({ size = 'md', className }: SpinnerProps) {
         className
       )}
       role="status"
-      aria-label="Loading"
+      aria-label={t('app.loading')}
     />
   )
 }

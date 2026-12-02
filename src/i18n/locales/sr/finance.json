@@ -45,7 +45,11 @@
       "delete": "Da li ste sigurni da želite da obrišete ovu fakturu?",
       "cancel": "Da li ste sigurni da želite da stornirate ovu fakturu?"
     },
-    "downloads": "Preuzimanje"
+    "downloads": "Preuzimanje",
+    "vatRate": "PDV (%)",
+    "vatWithRate": "PDV ({{rate}}%)",
+    "relatedRoutes": "Povezani nalozi",
+    "relatedRoutesPlaceholder": "npr. 1, 2, 3"
   },
   "exchangeRates": {
     "title": "Kursna lista NBS",

@@ -220,7 +220,10 @@
     "sendReminder": "Send reminder",
     "recordPayment": "Record payment",
     "deletePayment": "Delete payment",
-    "expandDetails": "Expand details"
+    "expandDetails": "Expand details",
+    "clearInput": "Clear input",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "deleteConfirm": {
     "title": "Confirm Deletion",
@@ -231,5 +234,11 @@
     "description": "You have unsaved changes. Are you sure you want to close?",
     "confirm": "Discard",
     "cancel": "Keep Editing"
+  },
+  "tabs": {
+    "info": "Info"
+  },
+  "badges": {
+    "new": "New"
   }
 }

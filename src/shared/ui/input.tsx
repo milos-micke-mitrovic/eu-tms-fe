@@ -3,6 +3,7 @@
 import * as React from 'react'
 import { forwardRef, useState, useEffect, useRef } from 'react'
 import { Eye, EyeOff, X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import { cn } from '@/shared/utils'
 import { IconButton } from './button'
@@ -61,6 +62,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     },
     ref
   ) => {
+    const { t } = useTranslation('common')
     const [showPassword, setShowPassword] = useState(false)
     const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -194,7 +196,9 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             disabled={disabled}
             onClick={() => setShowPassword(!showPassword)}
             icon={showPassword ? <EyeOff /> : <Eye />}
-            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            aria-label={
+              showPassword ? t('aria.hidePassword') : t('aria.showPassword')
+            }
             className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2"
           />
         )}
@@ -207,7 +211,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
             tabIndex={-1}
             onClick={handleClear}
             icon={<X />}
-            aria-label="Clear input"
+            aria-label={t('aria.clearInput')}
             className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2"
           />
         )}

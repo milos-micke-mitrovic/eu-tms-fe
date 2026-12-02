@@ -28,6 +28,7 @@ function ChartInner({
 }: {
   chartData: { name: string; avgHours: number }[]
 }) {
+  const { t } = useTranslation('tachograph')
   const expanded = useChartExpanded()
   return (
     <ResponsiveContainer
@@ -71,7 +72,11 @@ function ChartInner({
             return (
               <div className="bg-popover rounded-md border px-3 py-2 text-sm shadow-md">
                 <p className="font-semibold">{item.payload.name}</p>
-                <p>{formatDecimal(Number(item.value), 1)}h / dan</p>
+                <p>
+                  {t('dashboard.hoursPerDay', {
+                    value: formatDecimal(Number(item.value), 1),
+                  })}
+                </p>
               </div>
             )
           }}

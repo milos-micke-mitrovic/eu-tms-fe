@@ -144,7 +144,7 @@ export function DriverDetailSheet({
           {driver && (
             <Tabs defaultValue="info" className="p-4">
               <TabsList>
-                <TabsTrigger value="info">Info</TabsTrigger>
+                <TabsTrigger value="info">{t('common:tabs.info')}</TabsTrigger>
                 <TabsTrigger value="documents">
                   {t('documents.title')} ({driver.documents?.length ?? 0})
                 </TabsTrigger>

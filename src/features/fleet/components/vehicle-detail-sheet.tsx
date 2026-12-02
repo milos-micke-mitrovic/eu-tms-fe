@@ -143,7 +143,7 @@ export function VehicleDetailSheet({
           {vehicle && (
             <Tabs defaultValue="info" className="p-4">
               <TabsList>
-                <TabsTrigger value="info">Info</TabsTrigger>
+                <TabsTrigger value="info">{t('common:tabs.info')}</TabsTrigger>
                 <TabsTrigger value="documents">
                   {t('documents.title')} ({vehicle.documents?.length ?? 0})
                 </TabsTrigger>
