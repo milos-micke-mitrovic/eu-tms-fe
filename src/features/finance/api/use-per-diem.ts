@@ -1,10 +1,8 @@
 import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
 import { useMutation } from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 import { httpClient } from '@/shared/api/http-client'
-import { apolloClient } from '@/shared/api/apollo-client'
+import { useApiMutation } from '@/shared/api/mutations'
 import type { GetPerDiemRatesQuery } from '@/generated/graphql'
 import type {
   PerDiemCalculationRequest,
@@ -34,16 +32,13 @@ export function useCalculatePerDiem() {
 }
 
 export function useCalculateAndSavePerDiem() {
-  const { t } = useTranslation()
-  return useMutation({
+  return useApiMutation({
     mutationFn: (data: PerDiemCalculationRequest) =>
       httpClient.post<PerDiemCalculationResponse>(
         '/per-diem/calculate-and-save',
         data
       ),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: ['GetRoute'] })
-      toast.success(t('common:success.saved'))
-    },
+    sync: ['routeDetail'],
+    success: 'common:success.saved',
   })
 }

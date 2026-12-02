@@ -1,7 +1,11 @@
 import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
-import type { GetRoutesQuery } from '@/generated/graphql'
-import type { RouteFilter } from '../types'
+import { toListResult } from '@/shared/hooks'
+import type {
+  GetRoutesQuery,
+  GetRoutesQueryVariables,
+} from '@/generated/graphql'
+import type { RouteListItem } from '../types'
 
 export const GET_ROUTES = gql`
   query GetRoutes(
@@ -57,6 +61,14 @@ export const GET_ROUTES = gql`
   }
 `
 
-export function useRoutes(filter: RouteFilter) {
-  return useQuery<GetRoutesQuery>(GET_ROUTES, { variables: filter })
+export function useRoutes(filter: GetRoutesQueryVariables) {
+  return useQuery<GetRoutesQuery, GetRoutesQueryVariables>(GET_ROUTES, {
+    variables: filter,
+  })
+}
+
+/** List-page adapter for `useCrudPage`. */
+export function useRouteList(filter: GetRoutesQueryVariables) {
+  const query = useRoutes(filter)
+  return toListResult<RouteListItem>(query, query.data?.routes)
 }

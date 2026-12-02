@@ -1,23 +1,20 @@
-import { useState, useCallback } from 'react'
-import type { PaginationState } from '@tanstack/react-table'
 import { useTranslation } from 'react-i18next'
-import { Plus } from 'lucide-react'
+import { usePageTitle, useCrudPage, urlParam } from '@/shared/hooks'
 import {
-  usePageTitle,
-  useDebounce,
-  useTableSort,
-  useHighlightRow,
-} from '@/shared/hooks'
-import { PageHeader, SearchInput } from '@/shared/components'
+  CreateButton,
+  FilterBar,
+  PageHeader,
+  SearchInput,
+} from '@/shared/components'
 import { ConfirmDialog } from '@/shared/ui/overlay/confirm-dialog'
-import { Button } from '@/shared/ui/button'
+import { DataTable } from '@/shared/ui/data-table'
 import { Select } from '@/shared/ui/select'
-import { useRoutes } from '../api/use-routes'
+import { useRouteList } from '../api/use-routes'
 import { useDeleteRoute } from '../api/use-route-mutations'
-import { RouteTable } from '../components/route-table'
+import { useRouteColumns } from '../components/route-columns'
 import { RouteForm } from '../components/route-form'
 import { RouteDetailSheet } from '../components/route-detail-sheet'
-import type { RouteListItem, RouteFilter, RouteStatus } from '../types'
+import type { RouteStatus } from '../types'
 
 const STATUSES: RouteStatus[] = [
   'CREATED',
@@ -28,167 +25,91 @@ const STATUSES: RouteStatus[] = [
   'PAID',
   'CANCELLED',
 ]
+const ROUTE_TYPES = ['DOMESTIC', 'INTERNATIONAL'] as const
+
+const filters = {
+  search: urlParam.string(),
+  status: urlParam.oneOf(STATUSES),
+  routeType: urlParam.oneOf(ROUTE_TYPES),
+}
 
 export function RoutesPage() {
   const { t } = useTranslation('spedition')
   usePageTitle(t('routes.title'))
-  const [highlight, onDrawerClose] = useHighlightRow()
-
-  const [search, setSearch] = useState('')
-  const debouncedSearch = useDebounce(search, 300)
-  const [statusFilter, setStatusFilter] = useState<string>('')
-  const [routeTypeFilter, setRouteTypeFilter] = useState<string>('')
-  const [pagination, setPagination] = useState<PaginationState>({
-    pageIndex: 0,
-    pageSize: 20,
+  const crud = useCrudPage({
+    filters,
+    useList: useRouteList,
+    remove: useDeleteRoute(),
   })
-  const { sorting, onSortingChange, sortBy, sortDir } = useTableSort()
-  const [formOpen, setFormOpen] = useState(false)
-  const [editingRoute, setEditingRoute] = useState<RouteListItem | null>(null)
-  const [detailRouteId, setDetailRouteId] = useState<string | null>(null)
-  const [deleteTarget, setDeleteTarget] = useState<RouteListItem | null>(null)
-
-  const filter: RouteFilter = {
-    search: debouncedSearch || undefined,
-    status: statusFilter || undefined,
-    routeType: routeTypeFilter || undefined,
-    sortBy,
-    sortDir,
-    page: pagination.pageIndex,
-    size: pagination.pageSize,
-  }
-  const { data, loading, error, refetch } = useRoutes(filter)
-  const deleteMutation = useDeleteRoute()
-  const routes = data?.routes
-
-  const isFiltered = !!debouncedSearch || !!statusFilter || !!routeTypeFilter
-  const clearFilters = () => {
-    setSearch('')
-    setStatusFilter('')
-    setRouteTypeFilter('')
-  }
-
-  const handleCreate = () => {
-    setEditingRoute(null)
-    setFormOpen(true)
-  }
-  const handleEdit = useCallback((r: RouteListItem) => {
-    setEditingRoute(r)
-    setFormOpen(true)
-    setDetailRouteId(null)
-  }, [])
-  const handleDelete = useCallback((r: RouteListItem) => setDeleteTarget(r), [])
-  const handleRowClick = useCallback(
-    (r: RouteListItem) => setDetailRouteId(r.id),
-    []
-  )
-  const confirmDelete = async () => {
-    if (deleteTarget) {
-      try {
-        await deleteMutation.mutateAsync(deleteTarget.id)
-        setDeleteTarget(null)
-      } catch {
-        // global error handler shows toast
-      }
-    }
-  }
-
-  const statusOptions = [
-    ...STATUSES.map((s) => ({ value: s, label: t(`routes.status.${s}`) })),
-  ]
-  const routeTypeOptions = [
-    { value: 'DOMESTIC', label: t('routes.domestic') },
-    { value: 'INTERNATIONAL', label: t('routes.international') },
-  ]
+  const columns = useRouteColumns({
+    onEdit: crud.form.openEdit,
+    onDelete: crud.remove.request,
+  })
+  const addLabel = t('routes.addNew')
 
   return (
     <div className="flex max-h-full min-h-0 flex-col gap-6">
       <PageHeader
         title={t('routes.title')}
         action={
-          <Button onClick={handleCreate}>
-            <Plus className="mr-2 size-4" />
-            {t('routes.addNew')}
-          </Button>
+          <CreateButton label={addLabel} onClick={crud.form.openCreate} />
         }
       />
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <FilterBar>
         <SearchInput
-          value={search}
-          onChange={setSearch}
+          value={crud.filters.search}
+          onChange={(v) => crud.setFilter('search', v)}
           placeholder={t('common:actions.search')}
           className="w-full sm:w-64"
         />
         <Select
-          options={statusOptions}
-          value={statusFilter}
+          options={STATUSES.map((s) => ({
+            value: s,
+            label: t(`routes.status.${s}`),
+          }))}
+          value={crud.filters.status}
           clearable
-          onChange={setStatusFilter}
+          onChange={(v) => crud.setFilter('status', v)}
           className="w-full sm:w-48"
           placeholder="Status"
         />
         <Select
-          options={routeTypeOptions}
-          value={routeTypeFilter}
+          options={[
+            { value: 'DOMESTIC', label: t('routes.domestic') },
+            { value: 'INTERNATIONAL', label: t('routes.international') },
+          ]}
+          value={crud.filters.routeType}
           clearable
-          onChange={setRouteTypeFilter}
+          onChange={(v) => crud.setFilter('routeType', v)}
           className="w-full sm:w-48"
           placeholder={t('routes.routeType')}
         />
-      </div>
-      <RouteTable
-        data={routes?.content ?? []}
-        isLoading={loading}
-        error={error}
-        onRetry={() => void refetch()}
-        highlightId={highlight.id}
-        highlightName={highlight.name}
-        pageCount={routes?.totalPages ?? 0}
-        totalCount={routes?.totalElements ?? 0}
-        pageIndex={pagination.pageIndex}
-        pageSize={pagination.pageSize}
-        onPaginationChange={setPagination}
-        sorting={sorting}
-        onSortingChange={onSortingChange}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-        onRowClick={handleRowClick}
-        isFiltered={isFiltered}
-        onClearFilters={clearFilters}
+      </FilterBar>
+      <DataTable
+        columns={columns}
+        {...crud.tableProps}
         emptyAction={
-          <Button size="sm" onClick={handleCreate}>
-            <Plus className="mr-2 size-4" />
-            {t('routes.addNew')}
-          </Button>
+          <CreateButton
+            size="sm"
+            label={addLabel}
+            onClick={crud.form.openCreate}
+          />
         }
       />
-      {formOpen && (
+      {crud.form.open && (
         <RouteForm
-          open={formOpen}
-          onClose={() => {
-            setFormOpen(false)
-            setEditingRoute(null)
-          }}
-          route={editingRoute}
+          open={crud.form.open}
+          onClose={crud.form.close}
+          route={crud.form.item}
         />
       )}
       <RouteDetailSheet
-        open={!!detailRouteId}
-        onClose={() => {
-          onDrawerClose(detailRouteId)
-          setDetailRouteId(null)
-        }}
-        routeId={detailRouteId}
-        onEdit={handleEdit}
+        open={!!crud.detail.id}
+        onClose={crud.detail.close}
+        routeId={crud.detail.id}
+        onEdit={crud.form.openEdit}
       />
-      <ConfirmDialog
-        open={!!deleteTarget}
-        onOpenChange={(open) => !open && setDeleteTarget(null)}
-        onConfirm={confirmDelete}
-        title={t('common:deleteConfirm.title')}
-        description={t('common:deleteConfirm.description')}
-        loading={deleteMutation.isPending}
-      />
+      <ConfirmDialog {...crud.deleteDialogProps} />
     </div>
   )
 }

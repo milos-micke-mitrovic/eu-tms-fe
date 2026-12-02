@@ -1,6 +1,6 @@
 import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
-import type { GetRouteQuery } from '@/generated/graphql'
+import type { GetRouteQuery, GetRouteQueryVariables } from '@/generated/graphql'
 
 export const GET_ROUTE = gql`
   query GetRoute($id: ID!) {
@@ -79,7 +79,7 @@ export const GET_ROUTE = gql`
 `
 
 export function useRouteDetail(id: string | null) {
-  return useQuery<GetRouteQuery>(GET_ROUTE, {
+  return useQuery<GetRouteQuery, GetRouteQueryVariables>(GET_ROUTE, {
     variables: { id: id ?? '' },
     skip: !id,
   })

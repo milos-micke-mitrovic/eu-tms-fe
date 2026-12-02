@@ -105,13 +105,3 @@ export type ExpenseRequest = {
 }
 
 // ── Filter types ────────────────────────────────────────────
-export type RouteFilter = {
-  status?: string
-  routeType?: string
-  partnerId?: string
-  search?: string
-  sortBy?: string
-  sortDir?: string
-  page?: number
-  size?: number
-}
