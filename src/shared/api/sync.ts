@@ -63,6 +63,8 @@ export const RESOURCE_SYNC = {
     ],
   },
   notifications: { keys: [['notifications']] },
+  travelOrders: { keys: [['travelOrders']] },
+  cmr: { keys: [['cmr']] },
 } as const satisfies Record<string, SyncTarget>
 
 export type Resource = keyof typeof RESOURCE_SYNC

@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
 import { FileText, Plus, Trash2, Pencil } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { Badge } from '@/shared/ui/badge'
@@ -109,7 +108,6 @@ export function TravelOrderSection({
   route,
 }: TravelOrderSectionProps) {
   const { t } = useTranslation('spedition')
-  const queryClient = useQueryClient()
   const { data: orders, isLoading } = useTravelOrdersByRoute(routeId)
   const createMutation = useCreateTravelOrder()
   const updateMutation = useUpdateTravelOrder()
@@ -135,9 +133,6 @@ export function TravelOrderSection({
         purpose: 'Transport robe',
         notes: route.notes ?? undefined,
         ...advances,
-      })
-      queryClient.invalidateQueries({
-        queryKey: ['travelOrders', 'byRoute', routeId],
       })
     } catch {
       // global error handler shows toast
@@ -214,9 +209,6 @@ export function TravelOrderSection({
           tollAdvance: parseFloat(editState.tollAdvance) || 0,
           otherAdvance: parseFloat(editState.otherAdvance) || 0,
         },
-      })
-      queryClient.invalidateQueries({
-        queryKey: ['travelOrders', 'byRoute', routeId],
       })
       cancelEdit()
     } catch {
@@ -499,9 +491,6 @@ export function TravelOrderSection({
           if (deleteTarget) {
             try {
               await deleteMutation.mutateAsync(deleteTarget)
-              queryClient.invalidateQueries({
-                queryKey: ['travelOrders', 'byRoute', routeId],
-              })
               setDeleteTarget(null)
             } catch {
               // global error handler shows toast

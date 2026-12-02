@@ -1,21 +1,18 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
+import { useQuery } from '@tanstack/react-query'
 import { httpClient } from '@/shared/api/http-client'
+import { useApiMutation } from '@/shared/api/mutations'
 import { downloadFile } from '@/shared/utils/download-file'
 import type { CmrDocument } from '../types'
 
 export function useGenerateCmr() {
-  const { t } = useTranslation()
-  return useMutation({
+  return useApiMutation({
     mutationFn: (data: { routeId: string | number; language: string }) =>
       httpClient.post<CmrDocument>('/cmr/generate', {
         ...data,
         routeId: Number(data.routeId),
       }),
-    onSuccess: () => {
-      toast.success(t('common:success.created'))
-    },
+    sync: ['cmr'],
+    success: 'common:success.created',
   })
 }
 

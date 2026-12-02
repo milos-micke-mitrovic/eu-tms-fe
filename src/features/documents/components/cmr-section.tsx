@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useQueryClient } from '@tanstack/react-query'
 import { FileText, Plus } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { Select } from '@/shared/ui/select'
@@ -30,7 +29,6 @@ const LANGUAGE_OPTIONS = [
 
 export function CmrSection({ routeId }: CmrSectionProps) {
   const { t } = useTranslation('spedition')
-  const queryClient = useQueryClient()
   const { data: cmrs, isLoading } = useCmrsByRoute(routeId)
   const generateMutation = useGenerateCmr()
 
@@ -40,7 +38,6 @@ export function CmrSection({ routeId }: CmrSectionProps) {
   const handleGenerate = async () => {
     try {
       await generateMutation.mutateAsync({ routeId, language })
-      queryClient.invalidateQueries({ queryKey: ['cmr', 'byRoute', routeId] })
       setDialogOpen(false)
     } catch {
       // global error handler shows toast
