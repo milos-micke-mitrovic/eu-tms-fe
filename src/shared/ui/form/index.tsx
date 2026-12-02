@@ -33,24 +33,21 @@ function Form<TFieldValues extends FieldValues = FieldValues>({
   className,
   ...props
 }: FormProps<TFieldValues>) {
-  const formRef = React.useRef<HTMLFormElement>(null)
-
-  const handleSubmit = form.handleSubmit(onSubmit, () => {
-    // Auto-scroll to first error field
-    requestAnimationFrame(() => {
-      const firstError = formRef.current?.querySelector('[aria-invalid="true"]')
-      firstError?.scrollIntoView({ behavior: 'smooth', block: 'center' })
-    })
-  })
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    // Take the form element from the event (no ref read during render)
+    const formElement = event.currentTarget
+    void form.handleSubmit(onSubmit, () => {
+      // Auto-scroll to first error field
+      requestAnimationFrame(() => {
+        const firstError = formElement.querySelector('[aria-invalid="true"]')
+        firstError?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      })
+    })(event)
+  }
 
   return (
     <FormProvider {...form}>
-      <form
-        ref={formRef}
-        onSubmit={handleSubmit}
-        className={className}
-        {...props}
-      >
+      <form onSubmit={handleSubmit} className={className} {...props}>
         {children}
       </form>
     </FormProvider>
@@ -142,7 +139,8 @@ function FormLabel({
       htmlFor={formItemId}
       {...props}
     >
-      {children}{required && <span className="text-destructive">*</span>}
+      {children}
+      {required && <span className="text-destructive">*</span>}
     </Label>
   )
 }
@@ -165,23 +163,21 @@ function FormControl({ ...props }: React.ComponentProps<typeof Slot>) {
   )
 }
 
-function FormDescription({
-  className,
-  children,
-}: React.ComponentProps<'p'>) {
+function FormDescription({ className, children }: React.ComponentProps<'p'>) {
   const { formDescriptionId } = useFormField()
 
   return (
-    <Caption data-slot="form-description" id={formDescriptionId} className={className}>
+    <Caption
+      data-slot="form-description"
+      id={formDescriptionId}
+      className={className}
+    >
       {children}
     </Caption>
   )
 }
 
-function FormMessage({
-  className,
-  children,
-}: React.ComponentProps<'p'>) {
+function FormMessage({ className, children }: React.ComponentProps<'p'>) {
   const { error, formMessageId } = useFormField()
   const body = error ? String(error?.message ?? '') : children
 
@@ -190,7 +186,12 @@ function FormMessage({
   }
 
   return (
-    <Caption data-slot="form-message" id={formMessageId} color="error" className={className}>
+    <Caption
+      data-slot="form-message"
+      id={formMessageId}
+      color="error"
+      className={className}
+    >
       {body}
     </Caption>
   )
