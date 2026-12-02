@@ -8,7 +8,6 @@ import { PageHeader, SectionDivider } from '@/shared/components'
 import { DataTable } from '@/shared/ui/data-table'
 import { DatePicker, Input, Select, Button, Skeleton } from '@/shared/ui'
 import { H4, Caption } from '@/shared/ui/typography'
-import { toast } from 'sonner'
 import { useAuth } from '@/features/auth'
 import {
   useExchangeRates,
@@ -16,7 +15,6 @@ import {
   useManualRateEntry,
   useFetchNbsRates,
 } from '../api/use-exchange-rates'
-import { apolloClient } from '@/shared/api/apollo-client'
 import type { ExchangeRate } from '../types'
 import { formatDecimal } from '@/shared/utils'
 
@@ -181,8 +179,6 @@ export function ExchangeRatesPage() {
               onClick={async () => {
                 try {
                   await fetchNbsMutation.mutateAsync()
-                  apolloClient.refetchQueries({ include: ['GetExchangeRates'] })
-                  toast.success(t('exchangeRates.admin.nbsFetched'))
                 } catch {
                   // global error handler shows toast
                 }
@@ -248,10 +244,6 @@ export function ExchangeRatesPage() {
                       rateToRsd: parsed,
                       rateDate: manualDate,
                     })
-                    apolloClient.refetchQueries({
-                      include: ['GetExchangeRates'],
-                    })
-                    toast.success(t('common:success.saved'))
                     setManualRate('')
                   } catch {
                     // global error handler shows toast

@@ -1,7 +1,15 @@
 import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
-import type { GetInvoicesQuery, GetInvoiceQuery } from '@/generated/graphql'
-import type { InvoiceFilter } from '../types'
+import { toListResult } from '@/shared/hooks'
+import type {
+  GetInvoicesQuery,
+  GetInvoicesQueryVariables,
+  GetInvoiceQuery,
+  GetInvoiceQueryVariables,
+} from '@/generated/graphql'
+
+/** An invoice row as returned by the list query */
+export type InvoiceListItem = GetInvoicesQuery['invoices']['content'][number]
 
 export const GET_INVOICES = gql`
   query GetInvoices(
@@ -84,12 +92,20 @@ export const GET_INVOICE = gql`
   }
 `
 
-export function useInvoices(filter: InvoiceFilter) {
-  return useQuery<GetInvoicesQuery>(GET_INVOICES, { variables: filter })
+export function useInvoices(filter: GetInvoicesQueryVariables) {
+  return useQuery<GetInvoicesQuery, GetInvoicesQueryVariables>(GET_INVOICES, {
+    variables: filter,
+  })
+}
+
+/** List-page adapter for `useCrudPage`. */
+export function useInvoiceList(filter: GetInvoicesQueryVariables) {
+  const query = useInvoices(filter)
+  return toListResult<InvoiceListItem>(query, query.data?.invoices)
 }
 
 export function useInvoice(id: string | null) {
-  return useQuery<GetInvoiceQuery>(GET_INVOICE, {
+  return useQuery<GetInvoiceQuery, GetInvoiceQueryVariables>(GET_INVOICE, {
     variables: { id: id ?? '' },
     skip: !id,
   })

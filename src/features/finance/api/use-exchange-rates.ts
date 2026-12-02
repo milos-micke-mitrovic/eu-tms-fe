@@ -2,7 +2,11 @@ import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
 import { useMutation } from '@tanstack/react-query'
 import { httpClient } from '@/shared/api/http-client'
-import type { GetExchangeRatesQuery } from '@/generated/graphql'
+import { useApiMutation } from '@/shared/api/mutations'
+import type {
+  GetExchangeRatesQuery,
+  GetExchangeRatesQueryVariables,
+} from '@/generated/graphql'
 
 export const GET_EXCHANGE_RATES = gql`
   query GetExchangeRates($date: Date) {
@@ -15,9 +19,12 @@ export const GET_EXCHANGE_RATES = gql`
 `
 
 export function useExchangeRates(date?: string) {
-  return useQuery<GetExchangeRatesQuery>(GET_EXCHANGE_RATES, {
-    variables: date ? { date } : {},
-  })
+  return useQuery<GetExchangeRatesQuery, GetExchangeRatesQueryVariables>(
+    GET_EXCHANGE_RATES,
+    {
+      variables: date ? { date } : {},
+    }
+  )
 }
 
 type ConvertCurrencyRequest = {
@@ -50,14 +57,18 @@ type ManualRateRequest = {
 }
 
 export function useManualRateEntry() {
-  return useMutation({
+  return useApiMutation({
     mutationFn: (data: ManualRateRequest) =>
       httpClient.post('/exchange-rates/manual', data),
+    sync: ['exchangeRates'],
+    success: 'common:success.saved',
   })
 }
 
 export function useFetchNbsRates() {
-  return useMutation({
+  return useApiMutation({
     mutationFn: () => httpClient.post('/exchange-rates/fetch'),
+    sync: ['exchangeRates'],
+    success: 'finance:exchangeRates.admin.nbsFetched',
   })
 }

@@ -49,15 +49,3 @@ export type InvoiceRequest = {
     unitPrice: number
   }[]
 }
-
-export type InvoiceFilter = {
-  status?: string
-  partnerId?: number
-  dateFrom?: string
-  dateTo?: string
-  search?: string
-  sortBy?: string
-  sortDir?: string
-  page?: number
-  size?: number
-}

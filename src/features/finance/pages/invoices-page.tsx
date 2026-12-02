@@ -1,129 +1,64 @@
-import { useState, useCallback, useMemo } from 'react'
-import type { PaginationState } from '@tanstack/react-table'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Plus } from 'lucide-react'
+import { usePageTitle, useCrudPage, urlParam } from '@/shared/hooks'
 import {
-  usePageTitle,
-  useDebounce,
-  useTableSort,
-  useHighlightRow,
-} from '@/shared/hooks'
-import { PageHeader, SearchInput } from '@/shared/components'
+  CreateButton,
+  FilterBar,
+  PageHeader,
+  SearchInput,
+} from '@/shared/components'
 import { ConfirmDialog } from '@/shared/ui/overlay/confirm-dialog'
-import { Button } from '@/shared/ui/button'
+import { DataTable } from '@/shared/ui/data-table'
 import { Select } from '@/shared/ui/select'
 import { Caption, H4 } from '@/shared/ui/typography'
 import { formatCurrency, cn } from '@/shared/utils'
-import { useInvoices } from '../api/use-invoices'
+import { useInvoiceList } from '../api/use-invoices'
 import { useDeleteInvoice } from '../api/use-invoice-mutations'
-import { InvoiceTable } from '../components/invoice-table'
+import { useInvoiceColumns } from '../components/invoice-columns'
 import { InvoiceForm } from '../components/invoice-form'
 import { InvoiceDetailSheet } from '../components/invoice-detail-sheet'
-import type { InvoiceFilter } from '../types'
-
-// The list query returns this shape per row
-type InvoiceRow = {
-  id: string
-  invoiceNumber: string
-  paymentStatus: string
-  invoiceDate: string
-  dueDate: string
-  currency: string
-  total: number
-  partner?: { id: string; name: string; pib?: string | null } | null
-}
 
 const STATUSES = ['UNPAID', 'PARTIAL', 'PAID', 'OVERDUE', 'CANCELLED'] as const
+
+const filters = {
+  search: urlParam.string(),
+  status: urlParam.oneOf(STATUSES),
+}
 
 export function InvoicesPage() {
   const { t } = useTranslation('finance')
   usePageTitle(t('invoices.title'))
-  const [highlight, onDrawerClose] = useHighlightRow()
-
-  const [search, setSearch] = useState('')
-  const debouncedSearch = useDebounce(search, 300)
-  const [statusFilter, setStatusFilter] = useState<string>('')
-  const [pagination, setPagination] = useState<PaginationState>({
-    pageIndex: 0,
-    pageSize: 20,
+  const crud = useCrudPage({
+    filters,
+    useList: useInvoiceList,
+    remove: useDeleteInvoice(),
+    deleteConfirm: { description: t('invoices.confirm.delete') },
   })
-  const { sorting, onSortingChange, sortBy, sortDir } = useTableSort()
-  const [formOpen, setFormOpen] = useState(false)
-  const [editingInvoice, setEditingInvoice] = useState<InvoiceRow | null>(null)
-  const [detailId, setDetailId] = useState<string | null>(null)
-  const [deleteTarget, setDeleteTarget] = useState<InvoiceRow | null>(null)
-
-  const filter: InvoiceFilter = {
-    search: debouncedSearch || undefined,
-    status: statusFilter || undefined,
-    sortBy,
-    sortDir,
-    page: pagination.pageIndex,
-    size: pagination.pageSize,
-  }
-  const { data, loading, error, refetch } = useInvoices(filter)
-  const deleteMutation = useDeleteInvoice()
-  const invoices = data?.invoices
-
-  const isFiltered = !!debouncedSearch || !!statusFilter
-  const clearFilters = () => {
-    setSearch('')
-    setStatusFilter('')
-  }
-
-  const handleCreate = () => {
-    setEditingInvoice(null)
-    setFormOpen(true)
-  }
-  const handleEdit = useCallback((inv: InvoiceRow) => {
-    setEditingInvoice(inv)
-    setFormOpen(true)
-  }, [])
-  const handleDelete = useCallback(
-    (inv: InvoiceRow) => setDeleteTarget(inv),
-    []
-  )
-  const handleRowClick = useCallback(
-    (inv: InvoiceRow) => setDetailId(inv.id),
-    []
-  )
-  const confirmDelete = async () => {
-    if (deleteTarget) {
-      try {
-        await deleteMutation.mutateAsync(deleteTarget.id)
-        setDeleteTarget(null)
-      } catch {
-        // global error handler shows toast
-      }
-    }
-  }
+  const columns = useInvoiceColumns({
+    onEdit: crud.form.openEdit,
+    onDelete: crud.remove.request,
+  })
+  const addLabel = t('invoices.create')
 
   // KPI calculations from current page data
+  const rows = crud.list.rows
   const kpis = useMemo(() => {
-    const items = invoices?.content ?? []
-    const totalInvoiced = items.reduce((sum, inv) => sum + inv.total, 0)
-    const totalPaid = items
+    const totalInvoiced = rows.reduce((sum, inv) => sum + inv.total, 0)
+    const totalPaid = rows
       .filter((inv) => inv.paymentStatus === 'PAID')
       .reduce((sum, inv) => sum + inv.total, 0)
-    const overdueCount = items.filter(
+    const overdueCount = rows.filter(
       (inv) => inv.paymentStatus === 'OVERDUE'
     ).length
     return { totalInvoiced, totalPaid, overdueCount }
-  }, [invoices])
-
-  const statusOptions = [
-    ...STATUSES.map((s) => ({ value: s, label: t(`invoices.statuses.${s}`) })),
-  ]
+  }, [rows])
 
   return (
     <div className="flex max-h-full min-h-0 flex-col gap-6">
       <PageHeader
         title={t('invoices.title')}
         action={
-          <Button onClick={handleCreate}>
-            <Plus className="mr-2 size-4" />
-            {t('invoices.create')}
-          </Button>
+          <CreateButton label={addLabel} onClick={crud.form.openCreate} />
         }
       />
 
@@ -162,84 +97,49 @@ export function InvoicesPage() {
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <FilterBar>
         <SearchInput
-          value={search}
-          onChange={setSearch}
+          value={crud.filters.search}
+          onChange={(v) => crud.setFilter('search', v)}
           placeholder={t('common:actions.search')}
           className="w-full sm:w-64"
         />
         <Select
-          options={statusOptions}
-          value={statusFilter}
-          onChange={setStatusFilter}
+          options={STATUSES.map((s) => ({
+            value: s,
+            label: t(`invoices.statuses.${s}`),
+          }))}
+          value={crud.filters.status}
+          onChange={(v) => crud.setFilter('status', v)}
           className="w-full sm:w-44"
           placeholder={t('invoices.status')}
         />
-      </div>
+      </FilterBar>
 
-      {/* Table */}
-      <InvoiceTable
-        data={invoices?.content ?? []}
-        isLoading={loading}
-        error={error}
-        onRetry={() => void refetch()}
-        highlightId={highlight.id}
-        highlightName={highlight.name}
-        pageCount={invoices?.totalPages ?? 0}
-        totalCount={invoices?.totalElements ?? 0}
-        pageIndex={pagination.pageIndex}
-        pageSize={pagination.pageSize}
-        onPaginationChange={setPagination}
-        sorting={sorting}
-        onSortingChange={onSortingChange}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-        onRowClick={handleRowClick}
-        isFiltered={isFiltered}
-        onClearFilters={clearFilters}
+      <DataTable
+        columns={columns}
+        {...crud.tableProps}
         emptyAction={
-          <Button size="sm" onClick={handleCreate}>
-            <Plus className="mr-2 size-4" />
-            {t('invoices.create')}
-          </Button>
+          <CreateButton
+            size="sm"
+            label={addLabel}
+            onClick={crud.form.openCreate}
+          />
         }
       />
 
-      {/* Form sheet */}
       <InvoiceForm
-        open={formOpen}
-        onClose={() => {
-          setFormOpen(false)
-          setEditingInvoice(null)
-        }}
-        invoice={editingInvoice}
+        open={crud.form.open}
+        onClose={crud.form.close}
+        invoice={crud.form.item}
       />
-
-      {/* Detail sheet */}
       <InvoiceDetailSheet
-        open={!!detailId}
-        onClose={() => {
-          onDrawerClose(detailId)
-          setDetailId(null)
-        }}
-        invoiceId={detailId}
-        onEdit={() => {
-          const inv = invoices?.content.find((i) => i.id === detailId) ?? null
-          if (inv) handleEdit(inv)
-        }}
+        open={!!crud.detail.id}
+        onClose={crud.detail.close}
+        invoiceId={crud.detail.id}
+        onEdit={crud.detail.edit}
       />
-
-      {/* Delete confirm */}
-      <ConfirmDialog
-        open={!!deleteTarget}
-        onOpenChange={(open) => !open && setDeleteTarget(null)}
-        onConfirm={confirmDelete}
-        title={t('common:deleteConfirm.title')}
-        description={t('invoices.confirm.delete')}
-        loading={deleteMutation.isPending}
-      />
+      <ConfirmDialog {...crud.deleteDialogProps} />
     </div>
   )
 }
