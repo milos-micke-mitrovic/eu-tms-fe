@@ -29,7 +29,7 @@ import {
   PopoverTrigger,
   PopoverContent,
 } from '@/shared/ui/overlay/popover'
-import { Logo } from '@/shared/components'
+import { Logo } from '@/shared/components/logo'
 import {
   Sidebar,
   SidebarContent,

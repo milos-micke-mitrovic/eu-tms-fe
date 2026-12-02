@@ -4,7 +4,7 @@ import { RouteGuard } from './route-guard'
 import { DashboardLayout } from '@/app/layouts/dashboard-layout'
 import { NotFoundPage } from './not-found-page'
 import { ErrorBoundary } from './error-boundary'
-import { Spinner } from '@/shared/ui'
+import { Spinner } from '@/shared/ui/spinner'
 import { useAuth, getDefaultRoute } from '@/features/auth'
 
 // Lazy load feature pages

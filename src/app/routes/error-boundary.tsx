@@ -1,7 +1,7 @@
 import { Component, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react'
-import { Button } from '@/shared/ui'
+import { Button } from '@/shared/ui/button'
 import { Body, Caption } from '@/shared/ui/typography'
 
 type ErrorFallbackProps = {
@@ -17,12 +17,19 @@ function ErrorFallback({ error, onRetry }: ErrorFallbackProps) {
       <div className="bg-destructive/10 mb-6 rounded-2xl p-5">
         <AlertTriangle className="text-destructive size-10" />
       </div>
-      <Body className="mb-2 text-xl font-semibold">{t('errorBoundary.title')}</Body>
+      <Body className="mb-2 text-xl font-semibold">
+        {t('errorBoundary.title')}
+      </Body>
       <Caption className="text-muted-foreground mb-8 max-w-md">
         {t('errorBoundary.message')}
       </Caption>
       <div className="flex items-center gap-3">
-        <Button variant="outline" onClick={() => { window.location.href = '/' }}>
+        <Button
+          variant="outline"
+          onClick={() => {
+            window.location.href = '/'
+          }}
+        >
           <Home className="mr-2 size-4" />
           {t('notFound.goHome')}
         </Button>
@@ -57,7 +64,10 @@ type ErrorBoundaryState = {
   error: Error | null
 }
 
-export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+export class ErrorBoundary extends Component<
+  ErrorBoundaryProps,
+  ErrorBoundaryState
+> {
   constructor(props: ErrorBoundaryProps) {
     super(props)
     this.state = { hasError: false, error: null }
@@ -73,8 +83,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
   render() {
     if (this.state.hasError) {
-      return this.props.fallback ?? (
-        <ErrorFallback error={this.state.error} onRetry={this.handleRetry} />
+      return (
+        this.props.fallback ?? (
+          <ErrorFallback error={this.state.error} onRetry={this.handleRetry} />
+        )
       )
     }
     return this.props.children

@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Home, ArrowLeft } from 'lucide-react'
-import { Button } from '@/shared/ui'
+import { Button } from '@/shared/ui/button'
 import { Body, Caption } from '@/shared/ui/typography'
 
 export function NotFoundPage() {
@@ -14,7 +14,9 @@ export function NotFoundPage() {
         <div className="text-primary mb-6 text-[120px] leading-none font-bold tracking-tighter opacity-20">
           404
         </div>
-        <Body className="mb-2 text-xl font-semibold">{t('notFound.message')}</Body>
+        <Body className="mb-2 text-xl font-semibold">
+          {t('notFound.message')}
+        </Body>
         <Caption className="text-muted-foreground mb-8 max-w-sm">
           {t('errorBoundary.message')}
         </Caption>

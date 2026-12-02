@@ -1,5 +1,9 @@
 import { Outlet, Navigate } from 'react-router-dom'
-import { SidebarProvider, SidebarInset, SidebarTrigger } from '@/shared/ui'
+import {
+  SidebarProvider,
+  SidebarInset,
+  SidebarTrigger,
+} from '@/shared/ui/sidebar'
 import { AppSidebar } from './app-sidebar'
 import { RouteGuard } from '@/app/routes/route-guard'
 import { NotificationBell } from '@/features/notifications/components/notification-bell'
