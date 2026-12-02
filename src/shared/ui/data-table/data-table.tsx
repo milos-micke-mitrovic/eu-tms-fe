@@ -105,10 +105,18 @@ export function DataTable<TData, TValue>({
   const [internalSorting, setInternalSorting] = useState<SortingState>([])
   const sorting = externalSorting ?? internalSorting
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([])
-  const [paginationState, setPaginationState] = useState<PaginationState>({
-    pageIndex: initialPageIndex,
-    pageSize: initialPageSize,
-  })
+  const [internalPagination, setInternalPagination] = useState<PaginationState>(
+    {
+      pageIndex: initialPageIndex,
+      pageSize: initialPageSize,
+    }
+  )
+  // Server-paginated tables are fully controlled by the page (e.g. URL state),
+  // so back/forward and deep links move the table too.
+  const controlledPagination = manualPagination && !!onPaginationChange
+  const paginationState = controlledPagination
+    ? { pageIndex: initialPageIndex, pageSize: initialPageSize }
+    : internalPagination
 
   const isTableLoading = loading || isLoading
 
@@ -141,7 +149,7 @@ export function DataTable<TData, TValue>({
     onPaginationChange: (updater) => {
       const newPagination =
         typeof updater === 'function' ? updater(paginationState) : updater
-      setPaginationState(newPagination)
+      if (!controlledPagination) setInternalPagination(newPagination)
       onPaginationChange?.(newPagination)
     },
     manualPagination,
