@@ -25,7 +25,12 @@ z.config({
       case 'invalid_type':
         return t('common:validation.required')
       case 'invalid_format':
-        return t('common:validation.email')
+        // Zod 4 lumps every string-format failure (email, url, regex, …) under
+        // one code — only show the email message for actual email fields.
+        if ('format' in issue && issue.format === 'email') {
+          return t('common:validation.email')
+        }
+        return t('common:validation.invalid')
       case 'invalid_value':
         return t('common:validation.required')
       default:

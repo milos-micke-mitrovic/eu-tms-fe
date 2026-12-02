@@ -21,6 +21,7 @@ import {
   Timer,
   Banknote,
   HandCoins,
+  Library,
   type LucideIcon,
 } from 'lucide-react'
 import {
@@ -102,6 +103,12 @@ const navStructure: (NavItem | NavGroup)[] = [
       { key: 'reports', path: '/reports', icon: BarChart3 },
       { key: 'statistics', path: '/statistics', icon: PieChart },
     ],
+  },
+  {
+    label: 'groups.admin',
+    icon: Library,
+    roles: ['ADMIN'],
+    items: [{ key: 'codebooks', path: '/codebooks', icon: Library }],
   },
 ]
 

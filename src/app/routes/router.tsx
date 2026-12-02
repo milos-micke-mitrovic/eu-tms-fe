@@ -118,6 +118,12 @@ const CollectionsPage = lazy(() =>
   }))
 )
 
+const CodebooksPage = lazy(() =>
+  import('@/features/codebooks/pages/codebooks-page').then((m) => ({
+    default: m.CodebooksPage,
+  }))
+)
+
 const TenantsPage = lazy(() =>
   import('@/features/tenants/pages/tenants-page').then((m) => ({
     default: m.TenantsPage,
@@ -331,9 +337,11 @@ export const router = createBrowserRouter([
       {
         path: '/users',
         element: (
-          <LazyPage>
-            <UsersPage />
-          </LazyPage>
+          <RouteGuard allowedRoles={['ADMIN']}>
+            <LazyPage>
+              <UsersPage />
+            </LazyPage>
+          </RouteGuard>
         ),
       },
       {
@@ -358,6 +366,16 @@ export const router = createBrowserRouter([
           <LazyPage>
             <CollectionsPage />
           </LazyPage>
+        ),
+      },
+      {
+        path: '/codebooks',
+        element: (
+          <RouteGuard allowedRoles={['ADMIN']}>
+            <LazyPage>
+              <CodebooksPage />
+            </LazyPage>
+          </RouteGuard>
         ),
       },
     ],

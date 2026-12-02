@@ -1,0 +1,47 @@
+{
+  "title": "Šifarnici",
+  "active": "Aktivan",
+  "inactive": "Neaktivan",
+  "fields": {
+    "name": "Naziv",
+    "code": "Šifra",
+    "codeHint": "Velika slova, brojevi i _ (npr. TENT_PLATO)",
+    "description": "Opis",
+    "active": "Aktivan",
+    "createdAt": "Kreirano",
+    "updatedAt": "Ažurirano"
+  },
+  "delete": {
+    "title": "Brisanje stavke",
+    "description": "Da li ste sigurni da želite da obrišete „{{name}}“? Stavka će biti uklonjena iz šifarnika."
+  },
+  "trailerTypes": {
+    "tab": "Tipovi prikolica",
+    "addNew": "Novi tip prikolice"
+  },
+  "vehicleTypes": {
+    "tab": "Tipovi vozila",
+    "addNew": "Novi tip vozila"
+  },
+  "cargoTypes": {
+    "tab": "Tipovi tereta",
+    "addNew": "Novi tip tereta",
+    "adr": "ADR",
+    "gmpFood": "GMP hrana"
+  },
+  "places": {
+    "tab": "Mesta",
+    "addNew": "Novo mesto",
+    "postalCode": "Poštanski broj",
+    "countryCode": "Država",
+    "countryCodeHint": "ISO oznaka države, dva slova (npr. RS)"
+  },
+  "nhm": {
+    "tab": "NHM šifre",
+    "addNew": "Nova NHM šifra",
+    "codeHint": "4–10 cifara",
+    "import": "Uvezi CSV",
+    "importResult": "Uvezeno: {{imported}}, preskočeno: {{skipped}}",
+    "importNotActive": "Uvoz još nije aktivan"
+  }
+}

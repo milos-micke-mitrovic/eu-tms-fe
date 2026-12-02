@@ -1,0 +1,47 @@
+{
+  "title": "Codebooks",
+  "active": "Active",
+  "inactive": "Inactive",
+  "fields": {
+    "name": "Name",
+    "code": "Code",
+    "codeHint": "Uppercase letters, digits and _ (e.g. TENT_FLATBED)",
+    "description": "Description",
+    "active": "Active",
+    "createdAt": "Created",
+    "updatedAt": "Updated"
+  },
+  "delete": {
+    "title": "Delete item",
+    "description": "Are you sure you want to delete “{{name}}”? It will be removed from the codebook."
+  },
+  "trailerTypes": {
+    "tab": "Trailer types",
+    "addNew": "New trailer type"
+  },
+  "vehicleTypes": {
+    "tab": "Vehicle types",
+    "addNew": "New vehicle type"
+  },
+  "cargoTypes": {
+    "tab": "Cargo types",
+    "addNew": "New cargo type",
+    "adr": "ADR",
+    "gmpFood": "GMP food"
+  },
+  "places": {
+    "tab": "Places",
+    "addNew": "New place",
+    "postalCode": "Postal code",
+    "countryCode": "Country",
+    "countryCodeHint": "ISO country code, two letters (e.g. RS)"
+  },
+  "nhm": {
+    "tab": "NHM codes",
+    "addNew": "New NHM code",
+    "codeHint": "4–10 digits",
+    "import": "Import CSV",
+    "importResult": "Imported: {{imported}}, skipped: {{skipped}}",
+    "importNotActive": "Import is not active yet"
+  }
+}
