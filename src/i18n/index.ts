@@ -18,6 +18,7 @@ import usersSr from './locales/sr/users.json'
 import tachographSr from './locales/sr/tachograph.json'
 import payrollSr from './locales/sr/payroll.json'
 import collectionsSr from './locales/sr/collections.json'
+import codebooksSr from './locales/sr/codebooks.json'
 
 // English (fallback)
 import commonEn from './locales/en/common.json'
@@ -36,6 +37,7 @@ import usersEn from './locales/en/users.json'
 import tachographEn from './locales/en/tachograph.json'
 import payrollEn from './locales/en/payroll.json'
 import collectionsEn from './locales/en/collections.json'
+import codebooksEn from './locales/en/codebooks.json'
 
 export const defaultNS = 'common'
 
@@ -57,6 +59,7 @@ export const resources = {
     tachograph: tachographSr,
     payroll: payrollSr,
     collections: collectionsSr,
+    codebooks: codebooksSr,
   },
   en: {
     common: commonEn,
@@ -75,6 +78,7 @@ export const resources = {
     tachograph: tachographEn,
     payroll: payrollEn,
     collections: collectionsEn,
+    codebooks: codebooksEn,
   },
 } as const
 

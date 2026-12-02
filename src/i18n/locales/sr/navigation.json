@@ -25,7 +25,8 @@
     "users": "Korisnici",
     "tachograph": "Tahograf",
     "payroll": "Plate",
-    "collections": "Naplata"
+    "collections": "Naplata",
+    "codebooks": "Šifarnici"
   },
   "notifications": {
     "markAllRead": "Označi sve kao pročitano"

@@ -47,7 +47,8 @@
     "email": "Unesite ispravnu email adresu",
     "invalidEmail": "Neispravna email adresa",
     "minLength": "Mora imati najmanje {{min}} karaktera",
-    "maxLength": "Mora imati najviše {{max}} karaktera"
+    "maxLength": "Mora imati najviše {{max}} karaktera",
+    "invalid": "Neispravan format"
   },
   "pagination": {
     "previous": "Prethodna",

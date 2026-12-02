@@ -25,7 +25,8 @@
     "users": "Users",
     "tachograph": "Tachograph",
     "payroll": "Payroll",
-    "collections": "Collections"
+    "collections": "Collections",
+    "codebooks": "Codebooks"
   },
   "notifications": {
     "markAllRead": "Mark all as read"

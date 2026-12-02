@@ -1,6 +1,10 @@
 import { useMutation } from '@tanstack/react-query'
 import { httpClient } from '@/shared/api/http-client'
-import type { LoginCredentials, LoginResponse, RefreshTokenResponse } from '../types'
+import type {
+  LoginCredentials,
+  LoginResponse,
+  RefreshTokenResponse,
+} from '../types'
 
 // Query/Mutation keys
 export const authKeys = {
@@ -40,6 +44,10 @@ export function useLogin() {
   return useMutation({
     mutationKey: authKeys.session(),
     mutationFn: login,
+    // Opt out of the global mutation error toast — the login page shows its own
+    // context-specific message (invalid credentials vs network error), so the
+    // generic global toast would double up.
+    onError: () => {},
   })
 }
 
