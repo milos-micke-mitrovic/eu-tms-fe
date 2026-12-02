@@ -1,10 +1,7 @@
 import { useQuery } from '@apollo/client/react'
 import { useMutation } from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 import { httpClient } from '@/shared/api/http-client'
-import { apolloClient } from '@/shared/api/apollo-client'
-import { useApolloClient } from '@apollo/client/react'
+import { createCrudMutations, useApiMutation } from '@/shared/api/mutations'
 import { useCallback } from 'react'
 import type {
   GetTachographEntriesQuery,
@@ -87,61 +84,31 @@ export function useTachographViolations(
 
 // ── REST mutations ─────────────────────────────────────
 
-const REFETCH_QUERIES = [
-  'GetTachographEntries',
-  'GetTachographDriverStatuses',
-  'GetTachographWeeklySummary',
-]
-
-export function useCreateTachographEntry() {
-  const { t } = useTranslation('tachograph')
-  return useMutation({
-    mutationFn: (data: TachographEntryRequest) =>
-      httpClient.post<TachographEntryResponse>('/tachograph/entries', data),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('entry.createSuccess'))
-    },
-  })
-}
-
-export function useUpdateTachographEntry() {
-  const { t } = useTranslation('tachograph')
-  return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: TachographEntryRequest }) =>
-      httpClient.put<TachographEntryResponse>(
-        `/tachograph/entries/${id}`,
-        data
-      ),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('entry.updateSuccess'))
-    },
-  })
-}
-
-export function useDeleteTachographEntry() {
-  const { t } = useTranslation('tachograph')
-  return useMutation({
-    mutationFn: (id: number) => httpClient.delete(`/tachograph/entries/${id}`),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('entry.deleteSuccess'))
-    },
-  })
-}
+const entryMutations = createCrudMutations<
+  TachographEntryRequest,
+  number,
+  TachographEntryResponse
+>({
+  path: '/tachograph/entries',
+  sync: ['tachograph'],
+  messages: {
+    created: 'tachograph:entry.createSuccess',
+    saved: 'tachograph:entry.updateSuccess',
+    deleted: 'tachograph:entry.deleteSuccess',
+  },
+})
+export const useCreateTachographEntry = entryMutations.useCreate
+export const useUpdateTachographEntry = entryMutations.useUpdate
+export const useDeleteTachographEntry = entryMutations.useRemove
 
 export function useConfirmTachographEntry() {
-  const { t } = useTranslation('tachograph')
-  return useMutation({
+  return useApiMutation({
     mutationFn: (id: number) =>
       httpClient.patch<TachographEntryResponse>(
         `/tachograph/entries/${id}/confirm`
       ),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('entry.confirmSuccess'))
-    },
+    sync: ['tachograph'],
+    success: 'tachograph:entry.confirmSuccess',
   })
 }
 
@@ -184,8 +151,7 @@ export function usePreviewDdd() {
 }
 
 export function useImportDdd() {
-  const client = useApolloClient()
-  return useMutation({
+  return useApiMutation({
     mutationFn: ({ driverId, file }: { driverId: number; file: File }) => {
       const formData = new FormData()
       formData.append('file', file)
@@ -194,15 +160,7 @@ export function useImportDdd() {
         formData
       )
     },
-    onSuccess: () => {
-      client.refetchQueries({
-        include: [
-          'GetTachographEntries',
-          'GetTachographDriverStatuses',
-          'GetTachographMonthlySummary',
-        ],
-      })
-    },
+    sync: ['tachographImport'],
   })
 }
 

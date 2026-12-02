@@ -1,10 +1,8 @@
 import { gql } from '@apollo/client'
 import { useQuery as useApolloQuery } from '@apollo/client/react'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
+import { useQuery } from '@tanstack/react-query'
 import { httpClient } from '@/shared/api/http-client'
-import { apolloClient } from '@/shared/api/apollo-client'
+import { useApiMutation } from '@/shared/api/mutations'
 import type { GetFuelTanksQuery } from '@/generated/graphql'
 import type {
   FuelTank,
@@ -54,27 +52,19 @@ export function useFuelTransactions(tankId?: number) {
 
 // REST mutations
 export function useCreateFuelTank() {
-  const { t } = useTranslation()
-  return useMutation({
+  return useApiMutation({
     mutationFn: (data: FuelTankRequest) =>
       httpClient.post<FuelTank>('/fuel-tanks', data),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: ['GetFuelTanks'] })
-      toast.success(t('common:success.created'))
-    },
+    sync: ['fuelTanks'],
+    success: 'common:success.created',
   })
 }
 
 export function useCreateFuelTransaction() {
-  const { t } = useTranslation()
-  const queryClient = useQueryClient()
-  return useMutation({
+  return useApiMutation({
     mutationFn: (data: FuelTransactionRequest) =>
       httpClient.post<FuelTransaction>('/fuel-tanks/transactions', data),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: ['GetFuelTanks'] })
-      queryClient.invalidateQueries({ queryKey: fuelKeys.all })
-      toast.success(t('common:success.created'))
-    },
+    sync: ['fuelTransactions'],
+    success: 'common:success.created',
   })
 }

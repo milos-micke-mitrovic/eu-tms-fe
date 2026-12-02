@@ -1,13 +1,7 @@
 import { useQuery } from '@apollo/client/react'
-import {
-  useQuery as useTanstackQuery,
-  useMutation,
-  useQueryClient,
-} from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
+import { useQuery as useTanstackQuery } from '@tanstack/react-query'
 import { httpClient } from '@/shared/api/http-client'
-import { apolloClient } from '@/shared/api/apollo-client'
+import { createCrudMutations, useApiMutation } from '@/shared/api/mutations'
 import type {
   GetCollectionDashboardQuery,
   GetDebtorsSummaryQuery,
@@ -74,101 +68,45 @@ export function useCollectionRules() {
 
 // ── REST mutations ─────────────────────────
 
-const REFETCH_QUERIES = [
-  'GetCollectionDashboard',
-  'GetDebtorsSummary',
-  'GetInvoicePayments',
-]
-
-export function useRecordPayment() {
-  const { t } = useTranslation('collections')
-  return useMutation({
-    mutationFn: (data: InvoicePaymentRequest) =>
-      httpClient.post<InvoicePayment>('/collections/payments', data),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('toast.paymentRecorded'))
-    },
-  })
-}
-
-export function useUpdatePayment() {
-  const { t } = useTranslation('collections')
-  return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: InvoicePaymentRequest }) =>
-      httpClient.put<InvoicePayment>(`/collections/payments/${id}`, data),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('toast.paymentUpdated'))
-    },
-  })
-}
-
-export function useDeletePayment() {
-  const { t } = useTranslation('collections')
-  return useMutation({
-    mutationFn: (id: number) =>
-      httpClient.delete(`/collections/payments/${id}`),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('toast.paymentDeleted'))
-    },
-  })
-}
+const paymentMutations = createCrudMutations<
+  InvoicePaymentRequest,
+  number,
+  InvoicePayment
+>({
+  path: '/collections/payments',
+  sync: ['collectionPayments'],
+  messages: {
+    created: 'collections:toast.paymentRecorded',
+    saved: 'collections:toast.paymentUpdated',
+    deleted: 'collections:toast.paymentDeleted',
+  },
+})
+export const useRecordPayment = paymentMutations.useCreate
+export const useUpdatePayment = paymentMutations.useUpdate
+export const useDeletePayment = paymentMutations.useRemove
 
 export function useSendReminder() {
-  const { t } = useTranslation('collections')
-  return useMutation({
+  return useApiMutation({
     mutationFn: (data: SendReminderRequest) =>
       httpClient.post('/collections/reminders', data),
-    onSuccess: () => {
-      apolloClient.refetchQueries({
-        include: [
-          'GetCollectionDashboard',
-          'GetDebtorsSummary',
-          'GetInvoiceReminders',
-          'GetPartnerReminders',
-        ],
-      })
-      toast.success(t('toast.reminderSent'))
-    },
+    sync: ['collectionReminders'],
+    success: 'collections:toast.reminderSent',
   })
 }
 
-export function useCreateRule() {
-  const { t } = useTranslation('collections')
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (data: CollectionRuleRequest) =>
-      httpClient.post<CollectionRule>('/collections/rules', data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['collection-rules'] })
-      toast.success(t('toast.ruleCreated'))
-    },
-  })
-}
-
-export function useUpdateRule() {
-  const { t } = useTranslation('collections')
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: CollectionRuleRequest }) =>
-      httpClient.put<CollectionRule>(`/collections/rules/${id}`, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['collection-rules'] })
-      toast.success(t('toast.ruleUpdated'))
-    },
-  })
-}
-
-export function useDeleteRule() {
-  const { t } = useTranslation('collections')
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (id: number) => httpClient.delete(`/collections/rules/${id}`),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['collection-rules'] })
-      toast.success(t('toast.ruleDeleted'))
-    },
-  })
-}
+const ruleMutations = createCrudMutations<
+  CollectionRuleRequest,
+  number,
+  CollectionRule
+>({
+  path: '/collections/rules',
+  sync: ['collectionRules'],
+  messages: {
+    created: 'collections:toast.ruleCreated',
+    saved: 'collections:toast.ruleUpdated',
+    deleted: 'collections:toast.ruleDeleted',
+  },
+})
+export const useCreateRule = ruleMutations.useCreate
+export const useUpdateRule = ruleMutations.useUpdate
+export const useDeleteRule = ruleMutations.useRemove

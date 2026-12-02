@@ -1,5 +1,6 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
 import { httpClient } from '@/shared/api/http-client'
+import { useApiMutation } from '@/shared/api/mutations'
 import type { PageResponse } from '@/shared/types'
 import type { Notification } from '../types'
 
@@ -21,31 +22,22 @@ export function useNotifications(page: number = 0, size: number = 20) {
 }
 
 export function useMarkAsRead() {
-  const queryClient = useQueryClient()
-  return useMutation({
+  return useApiMutation({
     mutationFn: (id: number) => httpClient.patch(`/notifications/${id}/read`),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: notificationKeys.all })
-    },
+    sync: ['notifications'],
   })
 }
 
 export function useMarkAllAsRead() {
-  const queryClient = useQueryClient()
-  return useMutation({
+  return useApiMutation({
     mutationFn: () => httpClient.patch('/notifications/read-all'),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: notificationKeys.all })
-    },
+    sync: ['notifications'],
   })
 }
 
 export function useDeleteNotification() {
-  const queryClient = useQueryClient()
-  return useMutation({
+  return useApiMutation({
     mutationFn: (id: number) => httpClient.delete(`/notifications/${id}`),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: notificationKeys.all })
-    },
+    sync: ['notifications'],
   })
 }

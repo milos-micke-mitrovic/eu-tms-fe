@@ -1,14 +1,9 @@
 import { useQuery } from '@apollo/client/react'
-import {
-  useQuery as useTanstackQuery,
-  useMutation,
-  useQueryClient,
-} from '@tanstack/react-query'
+import { useQuery as useTanstackQuery } from '@tanstack/react-query'
 import { useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
 import { httpClient } from '@/shared/api/http-client'
-import { apolloClient } from '@/shared/api/apollo-client'
+import { createCrudMutations, useApiMutation } from '@/shared/api/mutations'
 import { downloadFile } from '@/shared/utils/download-file'
 import type {
   GetPayrollsByMonthQuery,
@@ -90,137 +85,72 @@ export function useUnsettledAdvances(driverId: number | null) {
 
 // ── REST mutations ─────────────────────────
 
-const REFETCH_QUERIES = ['GetPayrollsByMonth', 'GetPayrollSummary']
-
 // Salary config
-export function useCreateSalaryConfig() {
-  const { t } = useTranslation('payroll')
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (data: DriverSalaryConfigRequest) =>
-      httpClient.post<DriverSalaryConfig>('/payroll/salary-config', data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['salary-config'] })
-      toast.success(t('toast.configSaved'))
-    },
-  })
-}
-
-export function useUpdateSalaryConfig() {
-  const { t } = useTranslation('payroll')
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({
-      id,
-      data,
-    }: {
-      id: number
-      data: DriverSalaryConfigRequest
-    }) =>
-      httpClient.put<DriverSalaryConfig>(`/payroll/salary-config/${id}`, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['salary-config'] })
-      toast.success(t('toast.configUpdated'))
-    },
-  })
-}
-
-export function useDeleteSalaryConfig() {
-  const { t } = useTranslation('payroll')
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (id: number) =>
-      httpClient.delete(`/payroll/salary-config/${id}`),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['salary-config'] })
-      toast.success(t('toast.configDeleted'))
-    },
-  })
-}
+const salaryConfigMutations = createCrudMutations<
+  DriverSalaryConfigRequest,
+  number,
+  DriverSalaryConfig
+>({
+  path: '/payroll/salary-config',
+  sync: ['salaryConfig'],
+  messages: {
+    created: 'payroll:toast.configSaved',
+    saved: 'payroll:toast.configUpdated',
+    deleted: 'payroll:toast.configDeleted',
+  },
+})
+export const useCreateSalaryConfig = salaryConfigMutations.useCreate
+export const useUpdateSalaryConfig = salaryConfigMutations.useUpdate
+export const useDeleteSalaryConfig = salaryConfigMutations.useRemove
 
 // Advances
-export function useCreateAdvance() {
-  const { t } = useTranslation('payroll')
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (data: DriverAdvanceRequest) =>
-      httpClient.post('/payroll/advances', data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['advances'] })
-      apolloClient.refetchQueries({ include: ['GetDriverAdvances'] })
-      toast.success(t('toast.advanceSaved'))
-    },
-  })
-}
-
-export function useUpdateAdvance() {
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: ({ id, data }: { id: number; data: DriverAdvanceRequest }) =>
-      httpClient.put(`/payroll/advances/${id}`, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['advances'] })
-      apolloClient.refetchQueries({ include: ['GetDriverAdvances'] })
-    },
-  })
-}
-
-export function useDeleteAdvance() {
-  const { t } = useTranslation('payroll')
-  const queryClient = useQueryClient()
-  return useMutation({
-    mutationFn: (id: number) => httpClient.delete(`/payroll/advances/${id}`),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['advances'] })
-      apolloClient.refetchQueries({ include: ['GetDriverAdvances'] })
-      toast.success(t('toast.advanceDeleted'))
-    },
-  })
-}
+const advanceMutations = createCrudMutations<DriverAdvanceRequest, number>({
+  path: '/payroll/advances',
+  sync: ['advances'],
+  messages: {
+    created: 'payroll:toast.advanceSaved',
+    saved: false,
+    deleted: 'payroll:toast.advanceDeleted',
+  },
+})
+export const useCreateAdvance = advanceMutations.useCreate
+export const useUpdateAdvance = advanceMutations.useUpdate
+export const useDeleteAdvance = advanceMutations.useRemove
 
 // Payroll operations
 export function useGeneratePayroll() {
-  const { t } = useTranslation('payroll')
-  return useMutation({
+  return useApiMutation({
     mutationFn: ({ driverId, month }: { driverId: number; month: string }) =>
       httpClient.post<Payroll>(
         `/payroll/generate?driverId=${driverId}&month=${month}`
       ),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('toast.generated'))
-    },
+    sync: ['payroll'],
+    success: 'payroll:toast.generated',
   })
 }
 
 export function useGenerateAllPayrolls() {
   const { t } = useTranslation('payroll')
-  return useMutation({
+  return useApiMutation({
     mutationFn: (month: string) =>
       httpClient.post<Payroll[]>(`/payroll/generate-all?month=${month}`),
-    onSuccess: (data) => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      const count = Array.isArray(data) ? data.length : 0
-      toast.success(t('toast.generatedAll', { count }))
-    },
+    sync: ['payroll'],
+    success: (data) =>
+      t('toast.generatedAll', { count: Array.isArray(data) ? data.length : 0 }),
   })
 }
 
 export function useRecalculatePayroll() {
-  const { t } = useTranslation('payroll')
-  return useMutation({
+  return useApiMutation({
     mutationFn: (id: number) =>
       httpClient.post<Payroll>(`/payroll/${id}/recalculate`),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('toast.recalculated'))
-    },
+    sync: ['payroll'],
+    success: 'payroll:toast.recalculated',
   })
 }
 
 export function useAdjustPayroll() {
-  const { t } = useTranslation('payroll')
-  return useMutation({
+  return useApiMutation({
     mutationFn: ({
       id,
       data,
@@ -228,34 +158,26 @@ export function useAdjustPayroll() {
       id: number
       data: PayrollAdjustmentRequest
     }) => httpClient.put<Payroll>(`/payroll/${id}/adjust`, data),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('toast.adjusted'))
-    },
+    sync: ['payroll'],
+    success: 'payroll:toast.adjusted',
   })
 }
 
 export function useConfirmPayroll() {
-  const { t } = useTranslation('payroll')
-  return useMutation({
+  return useApiMutation({
     mutationFn: (id: number) =>
       httpClient.patch<Payroll>(`/payroll/${id}/confirm`),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('toast.confirmed'))
-    },
+    sync: ['payroll'],
+    success: 'payroll:toast.confirmed',
   })
 }
 
 export function useMarkPayrollPaid() {
-  const { t } = useTranslation('payroll')
-  return useMutation({
+  return useApiMutation({
     mutationFn: (id: number) =>
       httpClient.patch<Payroll>(`/payroll/${id}/paid`),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: REFETCH_QUERIES })
-      toast.success(t('toast.markedPaid'))
-    },
+    sync: ['payroll'],
+    success: 'payroll:toast.markedPaid',
   })
 }
 
