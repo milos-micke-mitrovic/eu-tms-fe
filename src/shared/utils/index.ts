@@ -14,5 +14,11 @@ export {
   isValidJmbg,
 } from './validation'
 export { formatCurrency, formatCurrencyCompact } from './format-currency'
+export {
+  formatNumber,
+  formatDecimal,
+  formatPercent,
+  NUMBER_LOCALE,
+} from './format-number'
 export { downloadFile } from './download-file'
 export { downloadDocument } from './download-document'

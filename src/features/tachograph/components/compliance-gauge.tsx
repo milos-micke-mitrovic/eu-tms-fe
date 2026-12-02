@@ -3,6 +3,7 @@ import { ExpandableChartCard } from '@/shared/components'
 import { Caption } from '@/shared/ui/typography'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { useTachographCompliance } from '../api'
+import { formatPercent } from '@/shared/utils'
 
 type ComplianceGaugeProps = {
   from: string
@@ -60,7 +61,7 @@ export function ComplianceGauge({ from, to }: ComplianceGaugeProps) {
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className="text-3xl font-bold" style={{ color }}>
-                {percent.toFixed(1)}%
+                {formatPercent(percent)}
               </span>
             </div>
           </div>

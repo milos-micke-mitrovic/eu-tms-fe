@@ -38,3 +38,9 @@ describe('formatRelative', () => {
     expect(typeof result).toBe('string')
   })
 })
+
+describe('locale', () => {
+  it('uses Serbian Latin (not Cyrillic) month names', () => {
+    expect(formatDate('2026-04-09', 'LLLL')).toBe('april')
+  })
+})

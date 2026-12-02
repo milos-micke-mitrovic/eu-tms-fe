@@ -14,6 +14,7 @@ import {
 import { ExpandableChartCard } from '@/shared/components'
 import { useDriverFuelComparison } from '../api/use-advanced-stats'
 import { Skeleton } from '@/shared/ui/skeleton'
+import { formatDecimal, formatNumber } from '@/shared/utils'
 
 type DriverFuelComparisonChartProps = {
   from: string
@@ -94,15 +95,14 @@ export function DriverFuelComparisonChart({
                     <p className="mb-1 font-semibold">{item.driverName}</p>
                     <p>
                       {t('stats.avgConsumption')}:{' '}
-                      {item.avgLitersPer100km.toFixed(1)} l/100km
+                      {formatDecimal(item.avgLitersPer100km, 1)} l/100km
                     </p>
                     <p>
-                      {t('stats.totalKm')}:{' '}
-                      {item.totalKm.toLocaleString('sr-RS')} km
+                      {t('stats.totalKm')}: {formatNumber(item.totalKm)} km
                     </p>
                     <p>
-                      {t('stats.totalLiters')}:{' '}
-                      {item.totalLiters.toLocaleString('sr-RS')} l
+                      {t('stats.totalLiters')}: {formatNumber(item.totalLiters)}{' '}
+                      l
                     </p>
                   </div>
                 )

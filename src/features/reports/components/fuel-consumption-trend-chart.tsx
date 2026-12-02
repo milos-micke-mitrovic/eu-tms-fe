@@ -13,6 +13,7 @@ import {
 import { ExpandableChartCard } from '@/shared/components'
 import { useFuelConsumptionAllVehicles } from '../api/use-advanced-stats'
 import { Skeleton } from '@/shared/ui/skeleton'
+import { formatDecimal } from '@/shared/utils'
 
 const COLORS = [
   '#3B82F6',
@@ -134,7 +135,8 @@ export function FuelConsumptionTrendChart({
                           className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full"
                           style={{ backgroundColor: entry.color }}
                         />
-                        {entry.name}: {Number(entry.value).toFixed(1)} l/100km
+                        {entry.name}: {formatDecimal(Number(entry.value), 1)}{' '}
+                        l/100km
                       </p>
                     ))}
                   </div>

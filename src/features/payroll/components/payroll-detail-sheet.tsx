@@ -42,7 +42,7 @@ import {
 } from '@/shared/ui/form'
 import { SectionDivider } from '@/shared/components'
 import { Caption, BodySmall, H4 } from '@/shared/ui/typography'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatNumber } from '@/shared/utils'
 import {
   useConfirmPayroll,
   useMarkPayrollPaid,
@@ -300,7 +300,7 @@ export function PayrollDetailSheet({
               <MetricCard
                 icon={MapPin}
                 label={t('detail.totalKm')}
-                value={(payroll.totalKm ?? 0).toLocaleString('sr-RS')}
+                value={formatNumber(payroll.totalKm ?? 0)}
               />
               <MetricCard
                 icon={Clock}

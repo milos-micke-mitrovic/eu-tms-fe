@@ -14,6 +14,7 @@ import { Skeleton } from '@/shared/ui/skeleton'
 import { ExpandableChartCard, useChartExpanded } from '@/shared/components'
 import { useTachographMonthlySummary } from '../api'
 import { getDriverColor } from '../constants'
+import { formatDecimal } from '@/shared/utils'
 
 const MONTHS_SR: Record<string, string> = {
   '01': 'Jan',
@@ -87,7 +88,7 @@ function ChartInner({
                       className="mr-1.5 inline-block size-2.5 rounded-full"
                       style={{ backgroundColor: entry.color }}
                     />
-                    {entry.name}: {Number(entry.value).toFixed(1)}h
+                    {entry.name}: {formatDecimal(Number(entry.value), 1)}h
                   </p>
                 ))}
               </div>

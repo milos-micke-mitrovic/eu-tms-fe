@@ -24,6 +24,7 @@ import {
 } from '@/shared/ui/form'
 import { useSendReminder } from '../api'
 import { REMINDER_TYPE_CONFIG, SEND_VIA_OPTIONS } from '../constants'
+import { formatNumber } from '@/shared/utils'
 
 const reminderSchema = z.object({
   reminderType: z.string().min(1),
@@ -61,7 +62,7 @@ export function SendReminderDialog({
   const defaultBody = t('reminder.defaultBody', {
     partnerName,
     invoiceNumber,
-    amountDue: amountDue.toLocaleString('sr-RS'),
+    amountDue: formatNumber(amountDue),
   })
 
   const form = useForm<ReminderFormValues>({

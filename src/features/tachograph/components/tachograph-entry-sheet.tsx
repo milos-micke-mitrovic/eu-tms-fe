@@ -38,6 +38,7 @@ import {
 import { tachographEntrySchema, type TachographEntryFormData } from '../schemas'
 import { MINUTES_IN_DAY, ACTIVITY_COLORS } from '../constants'
 import type { TachographEntry, TachographEntryRequest } from '../types'
+import { formatNumber } from '@/shared/utils'
 
 type TachographEntrySheetProps = {
   open: boolean
@@ -511,7 +512,7 @@ export function TachographEntrySheet({
               </div>
               {distance != null && (
                 <Caption className="text-muted-foreground">
-                  {t('entry.distance')}: {distance.toLocaleString('sr-RS')} km
+                  {t('entry.distance')}: {formatNumber(distance)} km
                 </Caption>
               )}
               <FormField

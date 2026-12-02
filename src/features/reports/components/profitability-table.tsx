@@ -6,7 +6,7 @@ import {
   type PaginationState,
 } from '@tanstack/react-table'
 import { DataTable } from '@/shared/ui/data-table/data-table'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatPercent } from '@/shared/utils'
 import { cn } from '@/shared/utils'
 import {
   useProfitabilityByRoute,
@@ -102,7 +102,7 @@ export function ProfitabilityTable({ from, to }: ProfitabilityTableProps) {
               />
             </div>
             <span className="text-muted-foreground text-sm">
-              {value.toFixed(1)}%
+              {formatPercent(value)}
             </span>
           </div>
         )

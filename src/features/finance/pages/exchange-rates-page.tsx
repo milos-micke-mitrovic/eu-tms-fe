@@ -18,6 +18,7 @@ import {
 } from '../api/use-exchange-rates'
 import { apolloClient } from '@/shared/api/apollo-client'
 import type { ExchangeRate } from '../types'
+import { formatDecimal } from '@/shared/utils'
 
 const rateColumns: ColumnDef<ExchangeRate, unknown>[] = [
   {
@@ -27,7 +28,7 @@ const rateColumns: ColumnDef<ExchangeRate, unknown>[] = [
   {
     accessorKey: 'rateToRsd',
     header: 'Kurs',
-    cell: ({ getValue }) => getValue<number>().toFixed(4),
+    cell: ({ getValue }) => formatDecimal(getValue<number>(), 4),
   },
   {
     accessorKey: 'rateDate',
@@ -153,14 +154,14 @@ export function ExchangeRatesPage() {
                 {t('exchangeRates.converter.result')}
               </Caption>
               <H4>
-                {Number(convertMutation.data.convertedAmount).toFixed(2)} RSD
+                {formatDecimal(convertMutation.data.convertedAmount, 2)} RSD
               </H4>
             </div>
             <div>
               <Caption className="text-muted-foreground">
                 {t('exchangeRates.converter.rate')}
               </Caption>
-              <H4>{Number(convertMutation.data.exchangeRate).toFixed(4)}</H4>
+              <H4>{formatDecimal(convertMutation.data.exchangeRate, 4)}</H4>
             </div>
           </div>
         )}

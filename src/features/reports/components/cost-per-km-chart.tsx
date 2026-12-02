@@ -10,7 +10,7 @@ import {
   ReferenceLine,
   ResponsiveContainer,
 } from 'recharts'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatNumber } from '@/shared/utils'
 import { ExpandableChartCard } from '@/shared/components'
 import { useCostPerKm } from '../api/use-advanced-stats'
 import { Skeleton } from '@/shared/ui/skeleton'
@@ -96,8 +96,8 @@ export function CostPerKmChart({ from, to }: CostPerKmChartProps) {
                       {formatCurrency(item.totalExpenseRsd, 'RSD')}
                     </p>
                     <p>
-                      {t('stats.totalKm')}:{' '}
-                      {item.totalDistanceKm.toLocaleString('sr-RS')} km
+                      {t('stats.totalKm')}: {formatNumber(item.totalDistanceKm)}{' '}
+                      km
                     </p>
                   </div>
                 )

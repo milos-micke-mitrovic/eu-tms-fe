@@ -20,7 +20,7 @@ import { DatePicker } from '@/shared/ui/date-time/date-picker'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/shared/ui/tabs'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Caption, BodySmall, H4 } from '@/shared/ui/typography'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatNumber } from '@/shared/utils'
 import { useDrivers } from '@/features/fleet/api/use-drivers'
 import {
   usePayrollsByMonth,
@@ -177,7 +177,7 @@ export function PayrollPage() {
       {
         accessorKey: 'totalKm',
         header: t('table.km'),
-        cell: ({ row }) => (row.original.totalKm ?? 0).toLocaleString('sr-RS'),
+        cell: ({ row }) => formatNumber(row.original.totalKm ?? 0),
       },
     ],
     [t]

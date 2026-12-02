@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatPercent } from '@/shared/utils'
 import { cn } from '@/shared/utils'
 import { useTopProfitableRoutes } from '../api/use-advanced-stats'
 import { Skeleton } from '@/shared/ui/skeleton'
@@ -101,7 +101,7 @@ export function TopRoutesTable({ from, to }: TopRoutesTableProps) {
                           />
                         </div>
                         <span className="text-muted-foreground text-xs">
-                          {route.marginPercent.toFixed(1)}%
+                          {formatPercent(route.marginPercent)}
                         </span>
                       </div>
                     </td>

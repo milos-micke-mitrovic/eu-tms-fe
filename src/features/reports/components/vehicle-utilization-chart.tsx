@@ -13,6 +13,7 @@ import {
 import { ExpandableChartCard } from '@/shared/components'
 import { useVehicleUtilization } from '../api/use-advanced-stats'
 import { Skeleton } from '@/shared/ui/skeleton'
+import { formatPercent } from '@/shared/utils'
 
 function getUtilizationColor(percent: number): string {
   if (percent > 70) return '#10B981'
@@ -88,7 +89,7 @@ export function VehicleUtilizationChart({
                     <p>
                       {t('stats.utilization')}:{' '}
                       <span className="font-medium">
-                        {item.utilizationPercent.toFixed(1)}%
+                        {formatPercent(item.utilizationPercent)}
                       </span>
                     </p>
                   </div>

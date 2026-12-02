@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatPercent } from '@/shared/utils'
 import { cn } from '@/shared/utils'
 import { useInvoiceCollectionStats } from '../api/use-statistics'
 import { Skeleton } from '@/shared/ui/skeleton'
@@ -56,7 +56,7 @@ export function CollectionStatsCards({ from, to }: CollectionStatsCardsProps) {
     },
     {
       label: t('statistics.collectionRate'),
-      value: `${stats.collectionRate.toFixed(1)}%`,
+      value: formatPercent(stats.collectionRate),
       className: collectionRateColor,
     },
   ]

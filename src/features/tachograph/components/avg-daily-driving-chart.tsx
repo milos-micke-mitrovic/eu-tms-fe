@@ -16,6 +16,7 @@ import { getDriverColor } from '../constants'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { ExpandableChartCard, useChartExpanded } from '@/shared/components'
 import { useTachographMonthlySummary } from '../api'
+import { formatDecimal } from '@/shared/utils'
 
 type AvgDailyDrivingChartProps = {
   from: string
@@ -70,7 +71,7 @@ function ChartInner({
             return (
               <div className="bg-popover rounded-md border px-3 py-2 text-sm shadow-md">
                 <p className="font-semibold">{item.payload.name}</p>
-                <p>{Number(item.value).toFixed(1)}h / dan</p>
+                <p>{formatDecimal(Number(item.value), 1)}h / dan</p>
               </div>
             )
           }}

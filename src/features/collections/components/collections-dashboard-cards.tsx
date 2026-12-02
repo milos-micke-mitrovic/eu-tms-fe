@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { Caption, BodySmall } from '@/shared/ui/typography'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatPercent } from '@/shared/utils'
 import { useCollectionDashboard } from '../api'
 
 function MetricCard({
@@ -61,7 +61,7 @@ export function CollectionsDashboardCards() {
       />
       <MetricCard
         label={t('dashboard.collectionRate')}
-        value={`${(dashboard?.collectionRate ?? 0).toFixed(1)}%`}
+        value={formatPercent(dashboard?.collectionRate ?? 0)}
         icon={<TrendingUp className="text-muted-foreground size-4" />}
         loading={loading}
       />
