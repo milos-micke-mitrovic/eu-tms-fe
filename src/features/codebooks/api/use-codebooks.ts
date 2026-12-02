@@ -1,7 +1,9 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+import { useQuery } from '@tanstack/react-query'
+import { httpClient } from '@/shared/api/http-client'
 import { useTranslation } from 'react-i18next'
 import { toast } from 'sonner'
-import { httpClient } from '@/shared/api/http-client'
+import { createCrudMutations, useApiMutation } from '@/shared/api/mutations'
+import { toListResult } from '@/shared/hooks'
 import type {
   PageResponse,
   CodebookListParams,
@@ -32,60 +34,42 @@ function buildQuery(params: CodebookListParams) {
   return sp.toString()
 }
 
+/** URL filter values of a codebook section (`active` is `'true' | 'false' | ''`). */
+export type CodebookListQuery = Omit<CodebookListParams, 'active'> & {
+  active?: string
+}
+
 /**
- * Builds the TanStack hooks for one codebook REST resource. All five CRUD
- * codebooks share the exact same endpoint shape (`/codebooks/<resource>`),
- * so this factory keeps them DRY while each resource stays strongly typed.
+ * Builds the hooks for one codebook REST resource. All five CRUD codebooks
+ * share the exact same endpoint shape (`/codebooks/<resource>`), so this
+ * factory keeps them DRY while each resource stays strongly typed.
  */
 function makeCodebookHooks<TResponse, TRequest>(resource: string) {
   const base = `/codebooks/${resource}`
   const baseKey = ['codebooks', resource] as const
 
-  function useList(params: CodebookListParams) {
-    return useQuery<PageResponse<TResponse>>({
-      queryKey: [...baseKey, 'list', params],
-      queryFn: () => httpClient.get(`${base}?${buildQuery(params)}`),
+  function useList({ active, ...params }: CodebookListQuery) {
+    const listParams: CodebookListParams = {
+      ...params,
+      active: active ? active === 'true' : undefined,
+    }
+    const query = useQuery<PageResponse<TResponse>>({
+      queryKey: [...baseKey, 'list', listParams],
+      queryFn: () => httpClient.get(`${base}?${buildQuery(listParams)}`),
     })
+    return toListResult<TResponse>(
+      { loading: query.isLoading, error: query.error, refetch: query.refetch },
+      query.data
+    )
   }
 
-  function useCreate() {
-    const { t } = useTranslation()
-    const queryClient = useQueryClient()
-    return useMutation({
-      mutationFn: (data: TRequest) => httpClient.post<TResponse>(base, data),
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: baseKey })
-        toast.success(t('common:success.created'))
-      },
-    })
+  return {
+    useList,
+    ...createCrudMutations<TRequest, number, TResponse>({
+      path: base,
+      sync: [{ keys: [baseKey] }],
+    }),
   }
-
-  function useUpdate() {
-    const { t } = useTranslation()
-    const queryClient = useQueryClient()
-    return useMutation({
-      mutationFn: ({ id, data }: { id: number; data: TRequest }) =>
-        httpClient.put<TResponse>(`${base}/${id}`, data),
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: baseKey })
-        toast.success(t('common:success.saved'))
-      },
-    })
-  }
-
-  function useRemove() {
-    const { t } = useTranslation()
-    const queryClient = useQueryClient()
-    return useMutation({
-      mutationFn: (id: number) => httpClient.delete(`${base}/${id}`),
-      onSuccess: () => {
-        queryClient.invalidateQueries({ queryKey: baseKey })
-        toast.success(t('common:success.deleted'))
-      },
-    })
-  }
-
-  return { useList, useCreate, useUpdate, useRemove }
 }
 
 export const trailerTypesApi = makeCodebookHooks<
@@ -119,8 +103,7 @@ export function useEmissionClasses() {
  */
 export function useImportNhmCodes() {
   const { t } = useTranslation('codebooks')
-  const queryClient = useQueryClient()
-  return useMutation({
+  return useApiMutation({
     mutationFn: (file: File) => {
       const formData = new FormData()
       formData.append('file', file)
@@ -129,15 +112,12 @@ export function useImportNhmCodes() {
         formData
       )
     },
-    onSuccess: (result) => {
-      queryClient.invalidateQueries({ queryKey: ['codebooks', 'nhm-codes'] })
-      toast.success(
-        t('nhm.importResult', {
-          imported: result.imported,
-          skipped: result.skipped,
-        })
-      )
-    },
+    sync: [{ keys: [['codebooks', 'nhm-codes']] }],
+    success: (result) =>
+      t('nhm.importResult', {
+        imported: result.imported,
+        skipped: result.skipped,
+      }),
     onError: () => {
       toast.info(t('nhm.importNotActive'))
     },

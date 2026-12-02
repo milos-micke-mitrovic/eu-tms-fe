@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Check, Minus, Plus } from 'lucide-react'
 import type { ColumnDef } from '@tanstack/react-table'
@@ -42,12 +43,24 @@ const codeCell = (code: string) => (
   <span className="font-mono text-sm">{code}</span>
 )
 
+const TABS = [
+  'trailer-types',
+  'vehicle-types',
+  'cargo-types',
+  'places',
+  'nhm-codes',
+]
+
 export function CodebooksPage() {
   const { t } = useTranslation('codebooks')
   usePageTitle(t('title'))
   const { user } = useAuth()
   const canWrite = user?.role === 'ADMIN'
-  const [tab, setTab] = useState('trailer-types')
+  // Active tab lives in the URL (`?tab=places`); switching tabs drops the
+  // previous tab's table params (page, sort, filters, `?id=`).
+  const [params, setParams] = useSearchParams()
+  const tabParam = params.get('tab')
+  const tab = tabParam && TABS.includes(tabParam) ? tabParam : TABS[0]
   const [createOpen, setCreateOpen] = useState(false)
 
   const trailerColumns: ColumnDef<TrailerType>[] = [
@@ -182,7 +195,7 @@ export function CodebooksPage() {
     <Tabs
       value={tab}
       onValueChange={(v) => {
-        setTab(v)
+        setParams({ tab: v })
         setCreateOpen(false)
       }}
       className="flex max-h-full min-h-0 flex-1 flex-col gap-6"
