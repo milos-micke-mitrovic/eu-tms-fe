@@ -1,17 +1,10 @@
 import { useState, useCallback, useMemo } from 'react'
-import type { PaginationState } from '@tanstack/react-table'
 import { useTranslation } from 'react-i18next'
-import {
-  Plus,
-  ShieldCheck,
-  Clock,
-  CheckCircle2,
-  AlertTriangle,
-} from 'lucide-react'
-import { usePageTitle, useHighlightRow } from '@/shared/hooks'
-import { PageHeader } from '@/shared/components'
+import { ShieldCheck, Clock, CheckCircle2, AlertTriangle } from 'lucide-react'
+import { usePageTitle, useCrudPage, urlParam } from '@/shared/hooks'
+import { CreateButton, FilterBar, PageHeader } from '@/shared/components'
 import { ConfirmDialog } from '@/shared/ui/overlay/confirm-dialog'
-import { Button } from '@/shared/ui/button'
+import { DataTable } from '@/shared/ui/data-table'
 import { Select } from '@/shared/ui/select'
 import { Caption } from '@/shared/ui/typography'
 import { usePermits } from '../api/use-permits'
@@ -20,66 +13,44 @@ import {
   useReleasePermit,
   useMarkPermitUsed,
 } from '../api/use-permit-mutations'
-import { PermitTable } from '../components/permit-table'
+import { usePermitColumns } from '../components/permit-columns'
 import { PermitForm } from '../components/permit-form'
 import { PermitDetailSheet } from '../components/permit-detail-sheet'
 import { PermitAssignDialog } from '../components/permit-assign-dialog'
 import type { Permit } from '../types'
 
+const TYPES = ['CEMT', 'BILATERAL', 'ECMT'] as const
+const STATUSES = ['AVAILABLE', 'ASSIGNED', 'IN_USE', 'EXPIRED', 'USED'] as const
+
+const filters = {
+  permitType: urlParam.oneOf(TYPES),
+  status: urlParam.oneOf(STATUSES),
+}
+
 export function PermitsPage() {
   const { t } = useTranslation('permits')
   usePageTitle(t('title'))
-  const [highlight, onDrawerClose] = useHighlightRow()
-
-  // Filter state
-  const [typeFilter, setTypeFilter] = useState<string>('')
-  const [statusFilter, setStatusFilter] = useState<string>('')
-
-  // Pagination state
-  const [pagination, setPagination] = useState<PaginationState>({
-    pageIndex: 0,
-    pageSize: 20,
+  const crud = useCrudPage({
+    filters,
+    useList: usePermits,
+    remove: useDeletePermit(),
+    // Server has no sorting for permits; the table sorts the current page.
+    sortable: false,
   })
-
-  // Sheet/dialog state
-  const [formOpen, setFormOpen] = useState(false)
-  const [editingPermit, setEditingPermit] = useState<Permit | null>(null)
-  const [deleteTarget, setDeleteTarget] = useState<Permit | null>(null)
-  const [detailPermit, setDetailPermit] = useState<Permit | null>(null)
   const [assignPermitId, setAssignPermitId] = useState<number | null>(null)
-
-  // Queries
-  const filter = {
-    permitType: typeFilter || undefined,
-    status: statusFilter || undefined,
-  }
-  const { data, loading, error, refetch } = usePermits(
-    filter,
-    pagination.pageIndex,
-    pagination.pageSize
-  )
-  const deleteMutation = useDeletePermit()
   const releaseMutation = useReleasePermit()
   const markUsedMutation = useMarkPermitUsed()
 
-  const permits = data?.permits
-
-  const isFiltered = !!typeFilter || !!statusFilter
-  const clearFilters = () => {
-    setTypeFilter('')
-    setStatusFilter('')
-  }
-
   // Summary counts from current page data
+  const rows = crud.list.rows
   const summary = useMemo(() => {
-    const all = permits?.content ?? []
     const now = new Date()
     const thirtyDaysFromNow = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000)
 
     return {
-      available: all.filter((p) => p.status === 'AVAILABLE').length,
-      assigned: all.filter((p) => p.status === 'ASSIGNED').length,
-      expiringSoon: all.filter((p) => {
+      available: rows.filter((p) => p.status === 'AVAILABLE').length,
+      assigned: rows.filter((p) => p.status === 'ASSIGNED').length,
+      expiringSoon: rows.filter((p) => {
         const expiry = new Date(p.validTo)
         return (
           expiry >= now &&
@@ -88,39 +59,9 @@ export function PermitsPage() {
           p.status !== 'USED'
         )
       }).length,
-      expired: all.filter((p) => p.status === 'EXPIRED').length,
+      expired: rows.filter((p) => p.status === 'EXPIRED').length,
     }
-  }, [permits])
-
-  // Handlers
-  const handleCreate = () => {
-    setEditingPermit(null)
-    setFormOpen(true)
-  }
-
-  const handleRowClick = useCallback((permit: Permit) => {
-    setDetailPermit(permit)
-  }, [])
-
-  const handleEdit = useCallback((permit: Permit) => {
-    setEditingPermit(permit)
-    setFormOpen(true)
-  }, [])
-
-  const handleDelete = useCallback((permit: Permit) => {
-    setDeleteTarget(permit)
-  }, [])
-
-  const confirmDelete = async () => {
-    if (deleteTarget) {
-      try {
-        await deleteMutation.mutateAsync(deleteTarget.id)
-        setDeleteTarget(null)
-      } catch {
-        // global error handler shows toast
-      }
-    }
-  }
+  }, [rows])
 
   const handleAssign = useCallback((permit: Permit) => {
     setAssignPermitId(permit.id)
@@ -148,29 +89,21 @@ export function PermitsPage() {
     [markUsedMutation]
   )
 
-  const permitTypeOptions = [
-    { value: 'CEMT', label: t('types.CEMT') },
-    { value: 'BILATERAL', label: t('types.BILATERAL') },
-    { value: 'ECMT', label: t('types.ECMT') },
-  ]
-
-  const statusOptions = [
-    { value: 'AVAILABLE', label: t('status.AVAILABLE') },
-    { value: 'ASSIGNED', label: t('status.ASSIGNED') },
-    { value: 'IN_USE', label: t('status.IN_USE') },
-    { value: 'EXPIRED', label: t('status.EXPIRED') },
-    { value: 'USED', label: t('status.USED') },
-  ]
+  const columns = usePermitColumns({
+    onEdit: crud.form.openEdit,
+    onDelete: crud.remove.request,
+    onAssign: handleAssign,
+    onRelease: handleRelease,
+    onMarkUsed: handleMarkUsed,
+  })
+  const addLabel = t('addNew')
 
   return (
     <div className="flex max-h-full min-h-0 flex-col gap-6">
       <PageHeader
         title={t('title')}
         action={
-          <Button onClick={handleCreate}>
-            <Plus className="mr-2 size-4" />
-            {t('addNew')}
-          </Button>
+          <CreateButton label={addLabel} onClick={crud.form.openCreate} />
         }
       />
 
@@ -222,79 +155,47 @@ export function PermitsPage() {
         </div>
       </div>
 
-      {/* Filters */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <FilterBar>
         <Select
-          options={permitTypeOptions}
-          value={typeFilter}
-          onChange={setTypeFilter}
+          options={TYPES.map((v) => ({ value: v, label: t(`types.${v}`) }))}
+          value={crud.filters.permitType}
+          onChange={(v) => crud.setFilter('permitType', v)}
           className="w-full sm:w-44"
           placeholder={t('permitType')}
         />
         <Select
-          options={statusOptions}
-          value={statusFilter}
-          onChange={setStatusFilter}
+          options={STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) }))}
+          value={crud.filters.status}
+          onChange={(v) => crud.setFilter('status', v)}
           className="w-full sm:w-44"
           placeholder={'Status'}
         />
-      </div>
+      </FilterBar>
 
-      <PermitTable
-        data={permits?.content ?? []}
-        isLoading={loading}
-        error={error}
-        onRetry={() => void refetch()}
-        highlightId={highlight.id}
-        highlightName={highlight.name}
-        pageCount={permits?.totalPages ?? 0}
-        totalCount={permits?.totalElements ?? 0}
-        pageIndex={pagination.pageIndex}
-        pageSize={pagination.pageSize}
-        onPaginationChange={setPagination}
-        onRowClick={handleRowClick}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-        onAssign={handleAssign}
-        onRelease={handleRelease}
-        onMarkUsed={handleMarkUsed}
-        isFiltered={isFiltered}
-        onClearFilters={clearFilters}
+      <DataTable
+        columns={columns}
+        {...crud.tableProps}
         emptyAction={
-          <Button size="sm" onClick={handleCreate}>
-            <Plus className="mr-2 size-4" />
-            {t('addNew')}
-          </Button>
+          <CreateButton
+            size="sm"
+            label={addLabel}
+            onClick={crud.form.openCreate}
+          />
         }
       />
 
-      {/* Detail Sheet */}
       <PermitDetailSheet
-        permit={detailPermit}
-        open={!!detailPermit}
-        onClose={() => {
-          onDrawerClose(detailPermit?.id ?? null)
-          setDetailPermit(null)
-        }}
-        onEdit={() => {
-          if (detailPermit) {
-            setEditingPermit(detailPermit)
-            setFormOpen(true)
-            setDetailPermit(null)
-          }
-        }}
+        permit={crud.detail.item}
+        open={!!crud.detail.item}
+        onClose={crud.detail.close}
+        onEdit={crud.detail.edit}
       />
 
-      {/* Form Sheet */}
       <PermitForm
-        open={formOpen}
-        onClose={() => {
-          setFormOpen(false)
-          setEditingPermit(null)
-        }}
-        permit={editingPermit}
+        open={crud.form.open}
+        onClose={crud.form.close}
+        permit={crud.form.item}
       />
-
       {/* Assign Dialog */}
       {assignPermitId !== null && (
         <PermitAssignDialog
@@ -304,15 +205,7 @@ export function PermitsPage() {
         />
       )}
 
-      {/* Delete Confirmation */}
-      <ConfirmDialog
-        open={!!deleteTarget}
-        onOpenChange={(open) => !open && setDeleteTarget(null)}
-        onConfirm={confirmDelete}
-        title={t('common:deleteConfirm.title')}
-        description={t('common:deleteConfirm.description')}
-        loading={deleteMutation.isPending}
-      />
+      <ConfirmDialog {...crud.deleteDialogProps} />
     </div>
   )
 }
