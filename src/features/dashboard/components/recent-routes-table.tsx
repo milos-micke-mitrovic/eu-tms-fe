@@ -80,9 +80,7 @@ export function RecentRoutesTable({ data }: RecentRoutesTableProps) {
                 <tr
                   key={route.id}
                   className="hover:bg-accent cursor-pointer border-b last:border-0"
-                  onClick={() =>
-                    navigate('/routes', { state: { highlightId: route.id } })
-                  }
+                  onClick={() => navigate(`/routes?id=${route.id}`)}
                 >
                   <td className="py-2 pr-4 font-medium">
                     {route.internalNumber}

@@ -74,8 +74,7 @@ export function AlertsPanel({
             {permits.slice(0, 5).map((permit) => (
               <Link
                 key={permit.id}
-                to={{ pathname: '/permits' }}
-                state={{ highlightId: permit.id }}
+                to={`/permits?id=${permit.id}`}
                 className="hover:bg-accent flex items-center justify-between rounded border p-2 transition-colors"
               >
                 <div className="flex items-center gap-2">
@@ -120,8 +119,8 @@ export function AlertsPanel({
             {documents.slice(0, 5).map((doc) => (
               <Link
                 key={`${doc.entityType}-${doc.entityId}`}
-                to={doc.entityType === 'VEHICLE' ? '/vehicles' : '/drivers'}
-                state={{ highlightName: doc.entityName }}
+                // Name-based: BE returns the document id as entityId (known bug)
+                to={`${doc.entityType === 'VEHICLE' ? '/vehicles' : '/drivers'}?${new URLSearchParams({ highlight: doc.entityName })}`}
                 className="hover:bg-accent flex items-center justify-between rounded border p-2 transition-colors"
               >
                 <div className="flex items-center gap-2">
@@ -171,8 +170,7 @@ export function AlertsPanel({
             {invoices.slice(0, 5).map((invoice) => (
               <Link
                 key={invoice.id}
-                to={{ pathname: '/invoices' }}
-                state={{ highlightId: invoice.id }}
+                to={`/invoices?id=${invoice.id}`}
                 className="hover:bg-accent flex items-center justify-between rounded border p-2 transition-colors"
               >
                 <div className="flex items-center gap-2">
