@@ -68,7 +68,9 @@
   "table": {
     "noData": "Nema dostupnih podataka",
     "loading": "Učitavanje podataka...",
-    "noResults": "Nema rezultata."
+    "noResults": "Nema rezultata.",
+    "loadError": "Podaci nisu učitani",
+    "loadErrorDescription": "Došlo je do greške pri učitavanju. Pokušajte ponovo."
   },
   "errors": {
     "generic": "Došlo je do greške. Pokušajte ponovo.",

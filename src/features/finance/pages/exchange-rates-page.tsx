@@ -51,7 +51,7 @@ export function ExchangeRatesPage() {
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date())
   const dateStr = selectedDate ? format(selectedDate, 'yyyy-MM-dd') : undefined
 
-  const { data, loading } = useExchangeRates(dateStr)
+  const { data, loading, error, refetch } = useExchangeRates(dateStr)
   const rates = data?.exchangeRates ?? []
 
   const { user } = useAuth()
@@ -113,6 +113,8 @@ export function ExchangeRatesPage() {
           data={rates}
           pagination={false}
           loading={loading}
+          error={error}
+          onRetry={() => void refetch()}
         />
       )}
 

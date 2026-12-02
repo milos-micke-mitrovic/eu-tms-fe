@@ -23,6 +23,8 @@ import type { DriverListItem, DriverStatus } from '../types'
 type DriverTableProps = {
   data: DriverListItem[]
   isLoading: boolean
+  error?: unknown
+  onRetry?: () => void
   pageCount: number
   totalCount: number
   pageIndex: number
@@ -51,6 +53,8 @@ const statusConfig: Record<DriverStatus, StatusConfig> = {
 export function DriverTable({
   data,
   isLoading,
+  error,
+  onRetry,
   pageCount,
   totalCount,
   pageIndex,
@@ -173,6 +177,8 @@ export function DriverTable({
       columns={columns}
       data={data}
       isLoading={isLoading}
+      error={error}
+      onRetry={onRetry}
       manualPagination
       manualSorting
       sorting={sorting}

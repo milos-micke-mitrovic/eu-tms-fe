@@ -47,7 +47,7 @@ export function DriversPage() {
     page: pagination.pageIndex,
     size: pagination.pageSize,
   }
-  const { data, loading } = useDrivers(filter)
+  const { data, loading, error, refetch } = useDrivers(filter)
   const deleteMutation = useDeleteDriver()
   const drivers = data?.drivers
 
@@ -119,6 +119,8 @@ export function DriversPage() {
       <DriverTable
         data={drivers?.content ?? []}
         isLoading={loading}
+        error={error}
+        onRetry={() => void refetch()}
         highlightId={highlight.id}
         highlightName={highlight.name}
         getRowName={(d) => `${d.firstName} ${d.lastName}`}

@@ -49,7 +49,7 @@ export function PartnersPage() {
     page: pagination.pageIndex,
     size: pagination.pageSize,
   }
-  const { data, loading } = usePartners(filter)
+  const { data, loading, error, refetch } = usePartners(filter)
   const deleteMutation = useDeletePartner()
   const partners = data?.partners
 
@@ -121,6 +121,8 @@ export function PartnersPage() {
       <PartnerTable
         data={partners?.content ?? []}
         isLoading={loading}
+        error={error}
+        onRetry={() => void refetch()}
         highlightId={highlight.id}
         highlightName={highlight.name}
         pageCount={partners?.totalPages ?? 0}

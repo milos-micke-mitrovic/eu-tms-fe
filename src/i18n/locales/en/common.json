@@ -68,7 +68,9 @@
   "table": {
     "noData": "No data available",
     "loading": "Loading data...",
-    "noResults": "No results."
+    "noResults": "No results.",
+    "loadError": "Could not load data",
+    "loadErrorDescription": "Something went wrong while loading. Please try again."
   },
   "errors": {
     "generic": "An error occurred. Please try again.",

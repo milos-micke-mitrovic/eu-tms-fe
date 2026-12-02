@@ -40,8 +40,12 @@ export function TachographPage() {
   const [defaultDate, setDefaultDate] = useState<string | undefined>()
 
   // Tab 1 — Driver Overview
-  const { data: statusData, loading: statusLoading } =
-    useTachographDriverStatuses()
+  const {
+    data: statusData,
+    loading: statusLoading,
+    error: statusError,
+    refetch: refetchStatuses,
+  } = useTachographDriverStatuses()
   const drivers = statusData?.tachographDriverStatuses ?? []
 
   const warningCount = drivers.filter((d) => d.status === 'WARNING').length
@@ -246,6 +250,8 @@ export function TachographPage() {
               columns={columns}
               data={drivers}
               isLoading={statusLoading}
+              error={statusError}
+              onRetry={() => void refetchStatuses()}
               pagination={false}
               onRowClick={handleRowClick}
               emptyText={t('title')}

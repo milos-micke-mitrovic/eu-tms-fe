@@ -72,7 +72,7 @@ export function OverdueInvoicesTable() {
   const [page, setPage] = useState(0)
   const [pageSize, setPageSize] = useState(20)
 
-  const { data, loading } = useQuery<InvoicesQueryResult>(
+  const { data, loading, error, refetch } = useQuery<InvoicesQueryResult>(
     GET_OVERDUE_INVOICES,
     {
       variables: {
@@ -196,6 +196,8 @@ export function OverdueInvoicesTable() {
         columns={columns}
         data={invoices}
         loading={loading}
+        error={error}
+        onRetry={() => void refetch()}
         manualPagination
         pageCount={totalPages}
         totalCount={totalElements}

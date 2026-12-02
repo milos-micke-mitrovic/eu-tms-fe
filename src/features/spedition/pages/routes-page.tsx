@@ -57,7 +57,7 @@ export function RoutesPage() {
     page: pagination.pageIndex,
     size: pagination.pageSize,
   }
-  const { data, loading } = useRoutes(filter)
+  const { data, loading, error, refetch } = useRoutes(filter)
   const deleteMutation = useDeleteRoute()
   const routes = data?.routes
 
@@ -139,6 +139,8 @@ export function RoutesPage() {
       <RouteTable
         data={routes?.content ?? []}
         isLoading={loading}
+        error={error}
+        onRetry={() => void refetch()}
         highlightId={highlight.id}
         highlightName={highlight.name}
         pageCount={routes?.totalPages ?? 0}

@@ -12,7 +12,7 @@ import {
 } from '@tanstack/react-table'
 import { useState, useRef, useEffect, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Inbox, SearchX } from 'lucide-react'
+import { AlertTriangle, Inbox, SearchX } from 'lucide-react'
 import { cn } from '@/shared/utils'
 import { Skeleton } from '../skeleton'
 import {
@@ -43,6 +43,10 @@ type DataTableProps<TData, TValue> = {
   onSortingChange?: (sorting: SortingState) => void
   loading?: boolean
   isLoading?: boolean
+  /** Query error (Apollo/TanStack). When set and there are no rows, an error state with retry replaces the empty state. */
+  error?: unknown
+  /** Retry handler for the error state — usually the query's `refetch`. */
+  onRetry?: () => void
   emptyText?: string
   emptyDescription?: string
   emptyAction?: ReactNode
@@ -73,6 +77,8 @@ export function DataTable<TData, TValue>({
   onSortingChange,
   loading = false,
   isLoading = false,
+  error,
+  onRetry,
   emptyText,
   emptyDescription,
   emptyAction,
@@ -166,7 +172,9 @@ export function DataTable<TData, TValue>({
     }
   }, [activeHighlightId, activeHighlightName, displayData.length])
 
-  const showEmptyState = !isTableLoading && !table.getRowModel().rows?.length
+  const hasRows = table.getRowModel().rows.length > 0
+  const showErrorState = !isTableLoading && !hasRows && error != null
+  const showEmptyState = !isTableLoading && !hasRows && !showErrorState
   const isInitialLoad = isTableLoading && displayData.length === 0
   const isRefetching = isTableLoading && displayData.length > 0
   const skeletonRows = 5
@@ -257,6 +265,34 @@ export function DataTable<TData, TValue>({
         {isRefetching && (
           <div className="bg-background/60 absolute inset-0 top-10 flex items-center justify-center">
             <Spinner />
+          </div>
+        )}
+        {/* Error state — a failed query must not look like an empty table */}
+        {showErrorState && (
+          <div
+            role="alert"
+            className="absolute inset-0 top-10 flex items-center justify-center"
+          >
+            <div className="flex flex-col items-center gap-2">
+              <div className="bg-destructive/10 mb-1 rounded-full p-3">
+                <AlertTriangle className="text-destructive size-6" />
+              </div>
+              <BodySmall className="font-medium">
+                {t('table.loadError')}
+              </BodySmall>
+              <Caption className="text-muted-foreground max-w-xs text-center">
+                {t('table.loadErrorDescription')}
+              </Caption>
+              {onRetry && (
+                <button
+                  type="button"
+                  onClick={() => onRetry()}
+                  className="text-primary mt-2 text-sm font-medium hover:underline"
+                >
+                  {t('actions.retry')}
+                </button>
+              )}
+            </div>
           </div>
         )}
         {/* Empty state */}

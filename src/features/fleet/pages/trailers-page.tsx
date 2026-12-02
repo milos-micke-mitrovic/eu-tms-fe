@@ -32,7 +32,7 @@ export function TrailersPage() {
   )
   const [deleteTarget, setDeleteTarget] = useState<TrailerListItem | null>(null)
 
-  const { data, loading } = useTrailers({
+  const { data, loading, error, refetch } = useTrailers({
     sortBy,
     sortDir,
     page: pagination.pageIndex,
@@ -81,6 +81,8 @@ export function TrailersPage() {
       <TrailerTable
         data={trailers?.content ?? []}
         isLoading={loading}
+        error={error}
+        onRetry={() => void refetch()}
         highlightId={highlight.id}
         highlightName={highlight.name}
         pageCount={trailers?.totalPages ?? 0}

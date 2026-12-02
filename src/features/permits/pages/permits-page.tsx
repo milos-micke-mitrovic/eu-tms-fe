@@ -53,7 +53,7 @@ export function PermitsPage() {
     permitType: typeFilter || undefined,
     status: statusFilter || undefined,
   }
-  const { data, loading } = usePermits(
+  const { data, loading, error, refetch } = usePermits(
     filter,
     pagination.pageIndex,
     pagination.pageSize
@@ -243,6 +243,8 @@ export function PermitsPage() {
       <PermitTable
         data={permits?.content ?? []}
         isLoading={loading}
+        error={error}
+        onRetry={() => void refetch()}
         highlightId={highlight.id}
         highlightName={highlight.name}
         pageCount={permits?.totalPages ?? 0}

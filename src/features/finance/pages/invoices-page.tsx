@@ -61,7 +61,7 @@ export function InvoicesPage() {
     page: pagination.pageIndex,
     size: pagination.pageSize,
   }
-  const { data, loading } = useInvoices(filter)
+  const { data, loading, error, refetch } = useInvoices(filter)
   const deleteMutation = useDeleteInvoice()
   const invoices = data?.invoices
 
@@ -183,6 +183,8 @@ export function InvoicesPage() {
       <InvoiceTable
         data={invoices?.content ?? []}
         isLoading={loading}
+        error={error}
+        onRetry={() => void refetch()}
         highlightId={highlight.id}
         highlightName={highlight.name}
         pageCount={invoices?.totalPages ?? 0}

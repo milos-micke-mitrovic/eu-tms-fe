@@ -35,7 +35,8 @@ export function TenantsPage() {
 
   const isSearching = debouncedSearch.length > 0
   const data = isSearching ? searchQuery.data : tenantsQuery.data
-  const isLoading = isSearching ? searchQuery.isLoading : tenantsQuery.isLoading
+  const activeQuery = isSearching ? searchQuery : tenantsQuery
+  const isLoading = activeQuery.isLoading
 
   const filteredData = useMemo(() => {
     if (!data) return []
@@ -113,6 +114,8 @@ export function TenantsPage() {
       <TenantTable
         data={filteredData}
         isLoading={isLoading}
+        error={activeQuery.error}
+        onRetry={() => void activeQuery.refetch()}
         onRowClick={handleRowClick}
         onEdit={handleEdit}
         onDelete={handleDelete}

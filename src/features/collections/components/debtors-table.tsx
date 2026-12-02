@@ -12,7 +12,7 @@ import { ReminderHistoryList } from './reminder-history-list'
 
 export function DebtorsTable() {
   const { t } = useTranslation('collections')
-  const { data, loading } = useDebtorsSummary(10)
+  const { data, loading, error, refetch } = useDebtorsSummary(10)
 
   const [selectedPartnerId, setSelectedPartnerId] = useState<string | null>(
     null
@@ -108,6 +108,8 @@ export function DebtorsTable() {
         columns={columns}
         data={debtors}
         loading={loading}
+        error={error}
+        onRetry={() => void refetch()}
         pagination={false}
         emptyText={t('debtors.empty')}
         emptyAction={

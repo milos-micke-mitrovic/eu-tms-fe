@@ -23,6 +23,8 @@ import type { VehicleListItem, VehicleStatus } from '../types'
 type VehicleTableProps = {
   data: VehicleListItem[]
   isLoading: boolean
+  error?: unknown
+  onRetry?: () => void
   pageCount: number
   totalCount: number
   pageIndex: number
@@ -51,6 +53,8 @@ const statusConfig: Record<VehicleStatus, StatusConfig> = {
 export function VehicleTable({
   data,
   isLoading,
+  error,
+  onRetry,
   pageCount,
   totalCount,
   pageIndex,
@@ -175,6 +179,8 @@ export function VehicleTable({
       columns={columns}
       data={data}
       isLoading={isLoading}
+      error={error}
+      onRetry={onRetry}
       manualPagination
       manualSorting
       sorting={sorting}

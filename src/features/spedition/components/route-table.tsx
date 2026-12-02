@@ -24,6 +24,8 @@ import type { RouteListItem, RouteStatus } from '../types'
 type RouteTableProps = {
   data: RouteListItem[]
   isLoading: boolean
+  error?: unknown
+  onRetry?: () => void
   pageCount: number
   totalCount: number
   pageIndex: number
@@ -46,6 +48,8 @@ type RouteTableProps = {
 export function RouteTable({
   data,
   isLoading,
+  error,
+  onRetry,
   pageCount,
   totalCount,
   pageIndex,
@@ -220,6 +224,8 @@ export function RouteTable({
       columns={columns}
       data={data}
       isLoading={isLoading}
+      error={error}
+      onRetry={onRetry}
       manualPagination
       manualSorting
       sorting={sorting}

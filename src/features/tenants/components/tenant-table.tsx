@@ -18,6 +18,8 @@ import type { ReactNode } from 'react'
 type TenantTableProps = {
   data: Tenant[]
   isLoading: boolean
+  error?: unknown
+  onRetry?: () => void
   onRowClick: (tenant: Tenant) => void
   onEdit: (tenant: Tenant) => void
   onDelete: (tenant: Tenant) => void
@@ -28,6 +30,8 @@ type TenantTableProps = {
 export function TenantTable({
   data,
   isLoading,
+  error,
+  onRetry,
   onRowClick,
   onEdit,
   onDelete,
@@ -115,6 +119,8 @@ export function TenantTable({
       columns={columns}
       data={data}
       isLoading={isLoading}
+      error={error}
+      onRetry={onRetry}
       pagination={false}
       emptyText={t('title')}
       emptyAction={emptyAction}

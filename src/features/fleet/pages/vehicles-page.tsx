@@ -53,7 +53,7 @@ export function VehiclesPage() {
     page: pagination.pageIndex,
     size: pagination.pageSize,
   }
-  const { data, loading } = useVehicles(filter)
+  const { data, loading, error, refetch } = useVehicles(filter)
   const deleteMutation = useDeleteVehicle()
 
   const vehicles = data?.vehicles
@@ -147,6 +147,8 @@ export function VehiclesPage() {
       <VehicleTable
         data={vehicles?.content ?? []}
         isLoading={loading}
+        error={error}
+        onRetry={() => void refetch()}
         highlightId={highlight.id}
         highlightName={highlight.name}
         getRowName={(v) => v.regNumber}

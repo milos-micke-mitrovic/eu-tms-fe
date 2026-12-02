@@ -43,6 +43,8 @@ type InvoiceRow = {
 type InvoiceTableProps = {
   data: InvoiceRow[]
   isLoading: boolean
+  error?: unknown
+  onRetry?: () => void
   pageCount: number
   totalCount: number
   pageIndex: number
@@ -65,6 +67,8 @@ type InvoiceTableProps = {
 export function InvoiceTable({
   data,
   isLoading,
+  error,
+  onRetry,
   pageCount,
   totalCount,
   pageIndex,
@@ -222,6 +226,8 @@ export function InvoiceTable({
       columns={columns}
       data={data}
       isLoading={isLoading}
+      error={error}
+      onRetry={onRetry}
       manualPagination
       manualSorting
       sorting={sorting}

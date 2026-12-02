@@ -27,7 +27,7 @@ export function ProfitabilityTable({ from, to }: ProfitabilityTableProps) {
     pageSize: 20,
   })
 
-  const { data, loading } = useProfitabilityByRoute(
+  const { data, loading, error, refetch } = useProfitabilityByRoute(
     from,
     to,
     pagination.pageIndex,
@@ -121,6 +121,8 @@ export function ProfitabilityTable({ from, to }: ProfitabilityTableProps) {
       pageSize={pagination.pageSize}
       onPaginationChange={setPagination}
       isLoading={loading}
+      error={error}
+      onRetry={() => void refetch()}
       emptyText={t('statistics.routeProfitability')}
     />
   )

@@ -61,8 +61,12 @@ export function PayrollPage() {
   const [currentMonth, setCurrentMonth] = useState(() => new Date())
   const monthYear = format(currentMonth, 'yyyy-MM')
 
-  const { data: payrollsData, loading: payrollsLoading } =
-    usePayrollsByMonth(monthYear)
+  const {
+    data: payrollsData,
+    loading: payrollsLoading,
+    error: payrollsError,
+    refetch: refetchPayrolls,
+  } = usePayrollsByMonth(monthYear)
   const { data: summaryData, loading: summaryLoading } =
     usePayrollSummary(monthYear)
   const generateAll = useGenerateAllPayrolls()
@@ -326,6 +330,8 @@ export function PayrollPage() {
             columns={columns}
             data={payrolls}
             loading={payrollsLoading}
+            error={payrollsError}
+            onRetry={() => void refetchPayrolls()}
             onRowClick={handleRowClick}
             emptyText={t('empty.payrolls')}
             emptyAction={

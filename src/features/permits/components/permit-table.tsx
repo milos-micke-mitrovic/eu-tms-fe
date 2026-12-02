@@ -28,6 +28,8 @@ import type { ReactNode } from 'react'
 type PermitTableProps = {
   data: Permit[]
   isLoading: boolean
+  error?: unknown
+  onRetry?: () => void
   pageCount: number
   totalCount: number
   pageIndex: number
@@ -63,6 +65,8 @@ function isExpired(validTo: string): boolean {
 export function PermitTable({
   data,
   isLoading,
+  error,
+  onRetry,
   pageCount,
   totalCount,
   pageIndex,
@@ -244,6 +248,8 @@ export function PermitTable({
       columns={columns}
       data={data}
       isLoading={isLoading}
+      error={error}
+      onRetry={onRetry}
       manualPagination
       pageCount={pageCount}
       totalCount={totalCount}

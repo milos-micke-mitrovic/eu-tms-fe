@@ -23,6 +23,8 @@ import type { PartnerListItem, PartnerType } from '../types'
 type PartnerTableProps = {
   data: PartnerListItem[]
   isLoading: boolean
+  error?: unknown
+  onRetry?: () => void
   pageCount: number
   totalCount: number
   pageIndex: number
@@ -57,6 +59,8 @@ const typeConfig: Record<
 export function PartnerTable({
   data,
   isLoading,
+  error,
+  onRetry,
   pageCount,
   totalCount,
   pageIndex,
@@ -169,6 +173,8 @@ export function PartnerTable({
       columns={columns}
       data={data}
       isLoading={isLoading}
+      error={error}
+      onRetry={onRetry}
       manualPagination
       manualSorting
       sorting={sorting}

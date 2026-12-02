@@ -31,6 +31,8 @@ type SectionApi<T> = {
   useList: (params: CodebookListParams) => {
     data?: PageResponse<T>
     isLoading: boolean
+    error?: unknown
+    refetch: () => Promise<unknown>
   }
   useRemove: () => {
     mutateAsync: (id: number) => Promise<unknown>
@@ -92,7 +94,7 @@ export function CodebookSection<T extends CodebookEntity>({
   const [detailItem, setDetailItem] = useState<T | null>(null)
 
   // Server-side: search + active filter + sort are all sent to the BE.
-  const { data, isLoading } = api.useList({
+  const { data, isLoading, error, refetch } = api.useList({
     search: debouncedSearch || undefined,
     active: activeFilter === '' ? undefined : activeFilter === 'true',
     page: pagination.pageIndex,
@@ -199,6 +201,8 @@ export function CodebookSection<T extends CodebookEntity>({
         columns={columns}
         data={data?.content ?? []}
         isLoading={isLoading}
+        error={error}
+        onRetry={() => void refetch()}
         manualPagination
         pageCount={data?.totalPages ?? 0}
         totalCount={data?.totalElements ?? 0}
