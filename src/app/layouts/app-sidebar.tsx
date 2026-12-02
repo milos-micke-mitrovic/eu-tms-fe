@@ -1,29 +1,7 @@
 import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import * as Collapsible from '@radix-ui/react-collapsible'
-import {
-  LogOut,
-  LayoutDashboard,
-  ClipboardList,
-  Receipt,
-  Truck,
-  Users,
-  Container,
-  Handshake,
-  Fuel,
-  FileText,
-  Coins,
-  BarChart3,
-  PieChart,
-  ShieldCheck,
-  ChevronRight,
-  UserCog,
-  Timer,
-  Banknote,
-  HandCoins,
-  Library,
-  type LucideIcon,
-} from 'lucide-react'
+import { LogOut, ChevronRight } from 'lucide-react'
 import {
   Popover,
   PopoverTrigger,
@@ -49,76 +27,13 @@ import {
   getUserDisplayName,
   getUserInitials,
 } from '@/features/auth'
-
-type NavItem = {
-  key: string
-  path: string
-  icon: LucideIcon
-  roles?: string[]
-}
-type NavGroup = {
-  label: string
-  icon: LucideIcon
-  items: NavItem[]
-  roles?: string[]
-}
-
-const navStructure: (NavItem | NavGroup)[] = [
-  { key: 'dashboard', path: '/dashboard', icon: LayoutDashboard },
-  {
-    label: 'groups.spedition',
-    icon: ClipboardList,
-    items: [
-      { key: 'routes', path: '/routes', icon: ClipboardList },
-      { key: 'partners', path: '/partners', icon: Handshake },
-      { key: 'permits', path: '/permits', icon: ShieldCheck },
-    ],
-  },
-  {
-    label: 'groups.fleet',
-    icon: Truck,
-    items: [
-      { key: 'vehicles', path: '/vehicles', icon: Truck },
-      { key: 'drivers', path: '/drivers', icon: Users },
-      { key: 'trailers', path: '/trailers', icon: Container },
-      { key: 'fuel', path: '/fuel', icon: Fuel },
-      { key: 'tachograph', path: '/tachograph', icon: Timer },
-    ],
-  },
-  {
-    label: 'groups.finance',
-    icon: Coins,
-    items: [
-      { key: 'invoices', path: '/invoices', icon: FileText },
-      { key: 'expenses', path: '/expenses', icon: Receipt },
-      { key: 'exchangeRates', path: '/exchange-rates', icon: Coins },
-      { key: 'payroll', path: '/payroll', icon: Banknote },
-      { key: 'collections', path: '/collections', icon: HandCoins },
-    ],
-  },
-  {
-    label: 'groups.analytics',
-    icon: BarChart3,
-    items: [
-      { key: 'reports', path: '/reports', icon: BarChart3 },
-      { key: 'statistics', path: '/statistics', icon: PieChart },
-    ],
-  },
-  {
-    label: 'groups.admin',
-    icon: Library,
-    roles: ['ADMIN'],
-    items: [{ key: 'codebooks', path: '/codebooks', icon: Library }],
-  },
-]
-
-const bottomNavItems: NavItem[] = [
-  { key: 'users', path: '/users', icon: UserCog, roles: ['ADMIN'] },
-]
-
-function isGroup(item: NavItem | NavGroup): item is NavGroup {
-  return 'items' in item
-}
+import {
+  APP_ROUTES,
+  buildNav,
+  isNavGroup,
+  type NavGroup,
+  type NavItem,
+} from '@/app/routes/route-manifest'
 
 export function AppSidebar() {
   const { t } = useTranslation('navigation')
@@ -157,8 +72,8 @@ export function AppSidebar() {
     </SidebarMenuItem>
   )
 
-  const hasAccess = (entry: NavItem | NavGroup) =>
-    !entry.roles || entry.roles.includes(user?.role ?? '')
+  // Generated from the route manifest; role filtering happens there.
+  const nav = buildNav(APP_ROUTES, user?.role)
 
   const isGroupActive = (group: NavGroup) =>
     group.items.some(
@@ -178,8 +93,8 @@ export function AppSidebar() {
         </div>
       </SidebarHeader>
       <SidebarContent className="py-2">
-        {navStructure.filter(hasAccess).map((entry) => {
-          if (isGroup(entry)) {
+        {nav.main.map((entry) => {
+          if (isNavGroup(entry)) {
             const active = isGroupActive(entry)
 
             // Collapsed: group icon with popover showing child items
@@ -270,12 +185,10 @@ export function AppSidebar() {
           )
         })}
         {/* Bottom nav items — pushed to end */}
-        {bottomNavItems.filter(hasAccess).length > 0 && (
+        {nav.bottom.length > 0 && (
           <SidebarGroup className="mt-auto py-0.5">
             <SidebarGroupContent>
-              <SidebarMenu>
-                {bottomNavItems.filter(hasAccess).map(renderItem)}
-              </SidebarMenu>
+              <SidebarMenu>{nav.bottom.map(renderItem)}</SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
         )}

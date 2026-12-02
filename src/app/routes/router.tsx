@@ -2,126 +2,17 @@ import { lazy, Suspense } from 'react'
 import { useTranslation } from 'react-i18next'
 import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
 import { RouteGuard } from './route-guard'
+import { APP_ROUTES } from './route-manifest'
 import { DashboardLayout } from '@/app/layouts/dashboard-layout'
 import { NotFoundPage } from './not-found-page'
 import { ErrorBoundary } from './error-boundary'
 import { Spinner } from '@/shared/ui/spinner'
 import { useAuth, getDefaultRoute } from '@/features/auth'
 
-// Lazy load feature pages
+// Pages outside the dashboard layout (sidebar pages live in route-manifest.ts)
 const LoginPage = lazy(() =>
   import('@/features/auth/pages/login-page').then((m) => ({
     default: m.LoginPage,
-  }))
-)
-
-const DashboardPage = lazy(() =>
-  import('@/features/dashboard/pages/dashboard-page').then((m) => ({
-    default: m.DashboardPage,
-  }))
-)
-
-const VehiclesPage = lazy(() =>
-  import('@/features/fleet/pages/vehicles-page').then((m) => ({
-    default: m.VehiclesPage,
-  }))
-)
-
-const DriversPage = lazy(() =>
-  import('@/features/fleet/pages/drivers-page').then((m) => ({
-    default: m.DriversPage,
-  }))
-)
-
-const TrailersPage = lazy(() =>
-  import('@/features/fleet/pages/trailers-page').then((m) => ({
-    default: m.TrailersPage,
-  }))
-)
-
-const PartnersPage = lazy(() =>
-  import('@/features/partners/pages/partners-page').then((m) => ({
-    default: m.PartnersPage,
-  }))
-)
-
-const RoutesPage = lazy(() =>
-  import('@/features/spedition/pages/routes-page').then((m) => ({
-    default: m.RoutesPage,
-  }))
-)
-
-const ExpensesPage = lazy(() =>
-  import('@/features/spedition/pages/expenses-page').then((m) => ({
-    default: m.ExpensesPage,
-  }))
-)
-
-const FuelPage = lazy(() =>
-  import('@/features/fuel/pages/fuel-page').then((m) => ({
-    default: m.FuelPage,
-  }))
-)
-
-// Notifications page removed — bell popover in header is sufficient
-
-const ExchangeRatesPage = lazy(() =>
-  import('@/features/finance/pages/exchange-rates-page').then((m) => ({
-    default: m.ExchangeRatesPage,
-  }))
-)
-
-const InvoicesPage = lazy(() =>
-  import('@/features/finance/pages/invoices-page').then((m) => ({
-    default: m.InvoicesPage,
-  }))
-)
-
-const PermitsPage = lazy(() =>
-  import('@/features/permits/pages/permits-page').then((m) => ({
-    default: m.PermitsPage,
-  }))
-)
-
-const ReportsPage = lazy(() =>
-  import('@/features/reports/pages/reports-page').then((m) => ({
-    default: m.ReportsPage,
-  }))
-)
-
-const StatisticsPage = lazy(() =>
-  import('@/features/reports/pages/statistics-page').then((m) => ({
-    default: m.StatisticsPage,
-  }))
-)
-
-const UsersPage = lazy(() =>
-  import('@/features/users/pages/users-page').then((m) => ({
-    default: m.UsersPage,
-  }))
-)
-
-const TachographPage = lazy(() =>
-  import('@/features/tachograph/pages/tachograph-page').then((m) => ({
-    default: m.TachographPage,
-  }))
-)
-
-const PayrollPage = lazy(() =>
-  import('@/features/payroll/pages/payroll-page').then((m) => ({
-    default: m.PayrollPage,
-  }))
-)
-
-const CollectionsPage = lazy(() =>
-  import('@/features/collections/pages/collections-page').then((m) => ({
-    default: m.CollectionsPage,
-  }))
-)
-
-const CodebooksPage = lazy(() =>
-  import('@/features/codebooks/pages/codebooks-page').then((m) => ({
-    default: m.CodebooksPage,
   }))
 )
 
@@ -232,154 +123,22 @@ export const router = createBrowserRouter([
         path: '/',
         element: <DefaultRedirect />,
       },
-      {
-        path: '/dashboard',
-        element: (
+      // Every sidebar page comes from the route manifest.
+      ...APP_ROUTES.map(({ path, page: Page, roles }) => {
+        const element = (
           <LazyPage>
-            <DashboardPage />
+            <Page />
           </LazyPage>
-        ),
-      },
-      {
-        path: '/routes',
-        element: (
-          <LazyPage>
-            <RoutesPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/expenses',
-        element: (
-          <LazyPage>
-            <ExpensesPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/vehicles',
-        element: (
-          <LazyPage>
-            <VehiclesPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/drivers',
-        element: (
-          <LazyPage>
-            <DriversPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/trailers',
-        element: (
-          <LazyPage>
-            <TrailersPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/partners',
-        element: (
-          <LazyPage>
-            <PartnersPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/fuel',
-        element: (
-          <LazyPage>
-            <FuelPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/exchange-rates',
-        element: (
-          <LazyPage>
-            <ExchangeRatesPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/invoices',
-        element: (
-          <LazyPage>
-            <InvoicesPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/permits',
-        element: (
-          <LazyPage>
-            <PermitsPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/reports',
-        element: (
-          <LazyPage>
-            <ReportsPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/statistics',
-        element: (
-          <LazyPage>
-            <StatisticsPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/users',
-        element: (
-          <RouteGuard allowedRoles={['ADMIN']}>
-            <LazyPage>
-              <UsersPage />
-            </LazyPage>
-          </RouteGuard>
-        ),
-      },
-      {
-        path: '/tachograph',
-        element: (
-          <LazyPage>
-            <TachographPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/payroll',
-        element: (
-          <LazyPage>
-            <PayrollPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/collections',
-        element: (
-          <LazyPage>
-            <CollectionsPage />
-          </LazyPage>
-        ),
-      },
-      {
-        path: '/codebooks',
-        element: (
-          <RouteGuard allowedRoles={['ADMIN']}>
-            <LazyPage>
-              <CodebooksPage />
-            </LazyPage>
-          </RouteGuard>
-        ),
-      },
+        )
+        return {
+          path,
+          element: roles ? (
+            <RouteGuard allowedRoles={roles}>{element}</RouteGuard>
+          ) : (
+            element
+          ),
+        }
+      }),
     ],
   },
   // 404 catch-all
