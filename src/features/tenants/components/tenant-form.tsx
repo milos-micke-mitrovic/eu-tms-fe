@@ -248,7 +248,9 @@ export function TenantForm({ open, onClose, tenant }: TenantFormProps) {
                             color={admin.active ? 'success' : undefined}
                             variant={admin.active ? undefined : 'outline'}
                           >
-                            {admin.role}
+                            {t(`adminSheet.roles.${admin.role}`, {
+                              defaultValue: admin.role,
+                            })}
                           </Badge>
                         </div>
                       ))}

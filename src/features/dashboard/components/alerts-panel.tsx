@@ -85,7 +85,9 @@ export function AlertsPanel({
                       PERMIT_TYPE_STYLES[permit.permitType]?.className
                     )}
                   >
-                    {permit.permitType}
+                    {t(`permits:types.${permit.permitType}`, {
+                      defaultValue: permit.permitType,
+                    })}
                   </span>
                   <div>
                     <BodySmall>{permit.permitNumber}</BodySmall>
@@ -133,7 +135,12 @@ export function AlertsPanel({
                   />
                   <div>
                     <BodySmall>{doc.entityName}</BodySmall>
-                    <Caption>{doc.documentType}</Caption>
+                    <Caption>
+                      {t(
+                        `fleet:documents.${doc.entityType === 'VEHICLE' ? 'vehicleTypes' : 'driverTypes'}.${doc.documentType}`,
+                        { defaultValue: doc.documentType }
+                      )}
+                    </Caption>
                   </div>
                 </div>
                 <Caption
