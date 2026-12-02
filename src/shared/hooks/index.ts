@@ -17,3 +17,4 @@ export {
   type TableQuery,
   type UrlTableState,
 } from './use-url-table-state'
+export { useCrudPage, toListResult, type ListResult } from './use-crud-page'
