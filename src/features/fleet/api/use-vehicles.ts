@@ -1,7 +1,13 @@
 import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
-import type { GetVehiclesQuery, GetVehicleQuery } from '@/generated/graphql'
-import type { VehicleFilter } from '../types'
+import { toListResult } from '@/shared/hooks'
+import type {
+  GetVehiclesQuery,
+  GetVehiclesQueryVariables,
+  GetVehicleQuery,
+  GetVehicleQueryVariables,
+} from '@/generated/graphql'
+import type { VehicleListItem } from '../types'
 
 export const GET_VEHICLES = gql`
   query GetVehicles(
@@ -74,14 +80,20 @@ export const GET_VEHICLE = gql`
   }
 `
 
-export function useVehicles(filter: VehicleFilter) {
-  return useQuery<GetVehiclesQuery>(GET_VEHICLES, {
+export function useVehicles(filter: GetVehiclesQueryVariables) {
+  return useQuery<GetVehiclesQuery, GetVehiclesQueryVariables>(GET_VEHICLES, {
     variables: filter,
   })
 }
 
+/** List-page adapter for `useCrudPage`. */
+export function useVehicleList(filter: GetVehiclesQueryVariables) {
+  const query = useVehicles(filter)
+  return toListResult<VehicleListItem>(query, query.data?.vehicles)
+}
+
 export function useVehicle(id: string | null) {
-  return useQuery<GetVehicleQuery>(GET_VEHICLE, {
+  return useQuery<GetVehicleQuery, GetVehicleQueryVariables>(GET_VEHICLE, {
     variables: { id: id ?? '' },
     skip: !id,
   })

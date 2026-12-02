@@ -1,8 +1,5 @@
-import { useMutation } from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
-import { apolloClient } from '@/shared/api/apollo-client'
 import { httpClient } from '@/shared/api/http-client'
+import { useApiMutation } from '@/shared/api/mutations'
 
 type DocumentCreatePayload = {
   documentType: string
@@ -23,13 +20,9 @@ async function createDocument({ entityType, entityId, payload }: UploadParams) {
 }
 
 export function useUploadDocument() {
-  const { t } = useTranslation()
-  return useMutation({
+  return useApiMutation({
     mutationFn: createDocument,
-    onSuccess: (_, { entityType }) => {
-      const queryName = entityType === 'vehicles' ? 'GetVehicle' : 'GetDriver'
-      apolloClient.refetchQueries({ include: [queryName] })
-      toast.success(t('common:success.created'))
-    },
+    sync: (_, { entityType }) => [entityType],
+    success: 'common:success.created',
   })
 }

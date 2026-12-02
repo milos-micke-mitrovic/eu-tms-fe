@@ -1,6 +1,11 @@
 import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
-import type { GetTrailersQuery } from '@/generated/graphql'
+import { toListResult } from '@/shared/hooks'
+import type {
+  GetTrailersQuery,
+  GetTrailersQueryVariables,
+} from '@/generated/graphql'
+import type { TrailerListItem } from '../types'
 
 export const GET_TRAILERS = gql`
   query GetTrailers($sortBy: String, $sortDir: String, $page: Int, $size: Int) {
@@ -23,15 +28,14 @@ export const GET_TRAILERS = gql`
   }
 `
 
-export function useTrailers(
-  variables: {
-    sortBy?: string
-    sortDir?: string
-    page?: number
-    size?: number
-  } = {}
-) {
-  return useQuery<GetTrailersQuery>(GET_TRAILERS, {
+export function useTrailers(variables: GetTrailersQueryVariables = {}) {
+  return useQuery<GetTrailersQuery, GetTrailersQueryVariables>(GET_TRAILERS, {
     variables: { page: 0, size: 20, ...variables },
   })
+}
+
+/** List-page adapter for `useCrudPage`. */
+export function useTrailerList(variables: GetTrailersQueryVariables) {
+  const query = useTrailers(variables)
+  return toListResult<TrailerListItem>(query, query.data?.trailers)
 }

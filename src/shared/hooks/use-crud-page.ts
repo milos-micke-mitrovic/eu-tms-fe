@@ -32,6 +32,12 @@ export type CrudPageOptions<
   }
   /** Used for name-based highlight (`?highlight=`). */
   getRowName?: (row: T) => string
+  /**
+   * The edit form loads its own data by id (e.g. `<VehicleForm vehicleId>`),
+   * so "Edit" in a deep-linked drawer works even when the row isn't on the
+   * current page. Use `form.id` instead of `form.item`.
+   */
+  formById?: boolean
   /** `false` → no server sorting (the table sorts the current page). */
   sortable?: boolean
   /** `false` → no server pagination (the table paginates client-side). */
@@ -59,6 +65,7 @@ export function useCrudPage<T extends Identified, F extends FilterSchema>(
     sortable = true,
     paginated = true,
     deleteConfirm,
+    formById = false,
   } = options
   const state = useUrlTableState<F>(options)
   const list = useList(state.query)
@@ -66,6 +73,7 @@ export function useCrudPage<T extends Identified, F extends FilterSchema>(
   // ── Form (create / edit) ──
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState<T | null>(null)
+  const [editingId, setEditingId] = useState<string | number | null>(null)
 
   // ── Detail drawer (`?id=`) ──
   const [closedId, setClosedId] = useState<string | number | null>(null)
@@ -92,11 +100,13 @@ export function useCrudPage<T extends Identified, F extends FilterSchema>(
 
   const openCreate = useCallback(() => {
     setEditing(null)
+    setEditingId(null)
     setFormOpen(true)
   }, [])
   const openEdit = useCallback(
     (row: T) => {
       setEditing(row)
+      setEditingId(row.id)
       setFormOpen(true)
       if (state.detailId != null) closeDetailId()
     },
@@ -105,6 +115,7 @@ export function useCrudPage<T extends Identified, F extends FilterSchema>(
   const closeForm = useCallback(() => {
     setFormOpen(false)
     setEditing(null)
+    setEditingId(null)
   }, [])
 
   // ── Delete ──
@@ -171,7 +182,10 @@ export function useCrudPage<T extends Identified, F extends FilterSchema>(
     list,
     form: {
       open: formOpen,
+      /** Row being edited (null when creating). */
       item: editing,
+      /** Id being edited (also set for `formById` edits from a deep link). */
+      id: editingId,
       openCreate,
       openEdit,
       close: closeForm,
@@ -185,8 +199,16 @@ export function useCrudPage<T extends Identified, F extends FilterSchema>(
       close: closeDetail,
       /** Close the drawer and open the edit form for its row. */
       edit: () => {
-        if (detailItem) openEdit(detailItem)
-        else closeDetailId()
+        if (detailItem) {
+          openEdit(detailItem)
+        } else if (formById && state.detailId != null) {
+          setEditing(null)
+          setEditingId(state.detailId)
+          setFormOpen(true)
+          closeDetailId()
+        } else {
+          closeDetailId()
+        }
       },
     },
     remove: { target: deleteTarget, request: requestDelete },

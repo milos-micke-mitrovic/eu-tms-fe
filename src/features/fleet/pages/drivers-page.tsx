@@ -1,182 +1,92 @@
-import { useState, useCallback } from 'react'
-import type { PaginationState } from '@tanstack/react-table'
 import { useTranslation } from 'react-i18next'
-import { Plus } from 'lucide-react'
+import { usePageTitle, useCrudPage, urlParam } from '@/shared/hooks'
 import {
-  usePageTitle,
-  useDebounce,
-  useTableSort,
-  useHighlightRow,
-} from '@/shared/hooks'
-import { PageHeader, SearchInput } from '@/shared/components'
+  CreateButton,
+  FilterBar,
+  PageHeader,
+  SearchInput,
+} from '@/shared/components'
 import { ConfirmDialog } from '@/shared/ui/overlay/confirm-dialog'
-import { Button } from '@/shared/ui/button'
+import { DataTable } from '@/shared/ui/data-table'
 import { Select } from '@/shared/ui/select'
-import { useDrivers } from '../api/use-drivers'
+import { useDriverList } from '../api/use-drivers'
 import { useDeleteDriver } from '../api/use-driver-mutations'
-import { DriverTable } from '../components/driver-table'
+import { useDriverColumns } from '../components/driver-columns'
 import { DriverForm } from '../components/driver-form'
 import { DriverDetailSheet } from '../components/driver-detail-sheet'
-import type { DriverListItem, DriverFilter } from '../types'
+
+const STATUSES = ['ACTIVE', 'ON_LEAVE', 'INACTIVE'] as const
+
+const filters = {
+  search: urlParam.string(),
+  status: urlParam.oneOf(STATUSES),
+}
 
 export function DriversPage() {
   const { t } = useTranslation('fleet')
   usePageTitle(t('drivers.title'))
-  const [highlight, onDrawerClose] = useHighlightRow()
-
-  const [search, setSearch] = useState('')
-  const debouncedSearch = useDebounce(search, 300)
-  const [statusFilter, setStatusFilter] = useState<string>('')
-  const [pagination, setPagination] = useState<PaginationState>({
-    pageIndex: 0,
-    pageSize: 20,
+  const crud = useCrudPage({
+    filters,
+    useList: useDriverList,
+    remove: useDeleteDriver(),
+    getRowName: (d) => `${d.firstName} ${d.lastName}`,
   })
-  const { sorting, onSortingChange, sortBy, sortDir } = useTableSort()
-  const [formOpen, setFormOpen] = useState(false)
-  const [editingDriver, setEditingDriver] = useState<DriverListItem | null>(
-    null
-  )
-  const [detailDriverId, setDetailDriverId] = useState<string | null>(null)
-  const [deleteTarget, setDeleteTarget] = useState<DriverListItem | null>(null)
-
-  const filter: DriverFilter = {
-    search: debouncedSearch || undefined,
-    status: statusFilter || undefined,
-    sortBy,
-    sortDir,
-    page: pagination.pageIndex,
-    size: pagination.pageSize,
-  }
-  const { data, loading, error, refetch } = useDrivers(filter)
-  const deleteMutation = useDeleteDriver()
-  const drivers = data?.drivers
-
-  const isFiltered = !!debouncedSearch || !!statusFilter
-  const clearFilters = () => {
-    setSearch('')
-    setStatusFilter('')
-  }
-
-  const handleCreate = () => {
-    setEditingDriver(null)
-    setFormOpen(true)
-  }
-  const handleEdit = useCallback((d: DriverListItem) => {
-    setEditingDriver(d)
-    setFormOpen(true)
-  }, [])
-  const handleRowClick = useCallback((d: DriverListItem) => {
-    setDetailDriverId(d.id)
-  }, [])
-  const handleDelete = useCallback(
-    (d: DriverListItem) => setDeleteTarget(d),
-    []
-  )
-  const confirmDelete = async () => {
-    if (deleteTarget) {
-      try {
-        await deleteMutation.mutateAsync(deleteTarget.id)
-        setDeleteTarget(null)
-      } catch {
-        // global error handler shows toast
-      }
-    }
-  }
-
-  const statusOptions = [
-    { value: 'ACTIVE', label: t('drivers.statuses.ACTIVE') },
-    { value: 'ON_LEAVE', label: t('drivers.statuses.ON_LEAVE') },
-    { value: 'INACTIVE', label: t('drivers.statuses.INACTIVE') },
-  ]
+  const columns = useDriverColumns({
+    onEdit: crud.form.openEdit,
+    onDelete: crud.remove.request,
+  })
+  const addLabel = t('drivers.addNew')
 
   return (
     <div className="flex max-h-full min-h-0 flex-col gap-6">
       <PageHeader
         title={t('drivers.title')}
         action={
-          <Button onClick={handleCreate}>
-            <Plus className="mr-2 size-4" />
-            {t('drivers.addNew')}
-          </Button>
+          <CreateButton label={addLabel} onClick={crud.form.openCreate} />
         }
       />
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <FilterBar>
         <SearchInput
-          value={search}
-          onChange={setSearch}
+          value={crud.filters.search}
+          onChange={(v) => crud.setFilter('search', v)}
           placeholder={t('common:actions.search')}
           className="w-full sm:w-64"
         />
         <Select
-          options={statusOptions}
-          value={statusFilter}
+          options={STATUSES.map((s) => ({
+            value: s,
+            label: t(`drivers.statuses.${s}`),
+          }))}
+          value={crud.filters.status}
           clearable
-          onChange={setStatusFilter}
+          onChange={(v) => crud.setFilter('status', v)}
           className="w-full sm:w-44"
           placeholder={t('common:status.active')}
         />
-      </div>
-      <DriverTable
-        data={drivers?.content ?? []}
-        isLoading={loading}
-        error={error}
-        onRetry={() => void refetch()}
-        highlightId={highlight.id}
-        highlightName={highlight.name}
-        getRowName={(d) => `${d.firstName} ${d.lastName}`}
-        pageCount={drivers?.totalPages ?? 0}
-        totalCount={drivers?.totalElements ?? 0}
-        pageIndex={pagination.pageIndex}
-        pageSize={pagination.pageSize}
-        onPaginationChange={setPagination}
-        sorting={sorting}
-        onSortingChange={onSortingChange}
-        onEdit={handleEdit}
-        onDelete={handleDelete}
-        onRowClick={handleRowClick}
-        isFiltered={isFiltered}
-        onClearFilters={clearFilters}
+      </FilterBar>
+      <DataTable
+        columns={columns}
+        {...crud.tableProps}
         emptyAction={
-          <Button size="sm" onClick={handleCreate}>
-            <Plus className="mr-2 size-4" />
-            {t('drivers.addNew')}
-          </Button>
+          <CreateButton
+            size="sm"
+            label={addLabel}
+            onClick={crud.form.openCreate}
+          />
         }
       />
       <DriverForm
-        open={formOpen}
-        onClose={() => {
-          setFormOpen(false)
-          setEditingDriver(null)
-        }}
-        driver={editingDriver}
+        open={crud.form.open}
+        onClose={crud.form.close}
+        driver={crud.form.item}
       />
       <DriverDetailSheet
-        driverId={detailDriverId}
-        open={!!detailDriverId}
-        onClose={() => {
-          onDrawerClose(detailDriverId)
-          setDetailDriverId(null)
-        }}
-        onEdit={() => {
-          if (detailDriverId) {
-            const d = drivers?.content.find((d) => d.id === detailDriverId)
-            if (d) {
-              setEditingDriver(d)
-              setFormOpen(true)
-            }
-            setDetailDriverId(null)
-          }
-        }}
+        driverId={crud.detail.id}
+        open={!!crud.detail.id}
+        onClose={crud.detail.close}
+        onEdit={crud.detail.edit}
       />
-      <ConfirmDialog
-        open={!!deleteTarget}
-        onOpenChange={(open) => !open && setDeleteTarget(null)}
-        onConfirm={confirmDelete}
-        title={t('common:deleteConfirm.title')}
-        description={t('common:deleteConfirm.description')}
-        loading={deleteMutation.isPending}
-      />
+      <ConfirmDialog {...crud.deleteDialogProps} />
     </div>
   )
 }

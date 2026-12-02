@@ -1,7 +1,13 @@
 import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
-import type { GetDriversQuery, GetDriverQuery } from '@/generated/graphql'
-import type { DriverFilter } from '../types'
+import { toListResult } from '@/shared/hooks'
+import type {
+  GetDriversQuery,
+  GetDriversQueryVariables,
+  GetDriverQuery,
+  GetDriverQueryVariables,
+} from '@/generated/graphql'
+import type { DriverListItem } from '../types'
 
 export const GET_DRIVERS = gql`
   query GetDrivers(
@@ -72,14 +78,20 @@ export const GET_DRIVER = gql`
   }
 `
 
-export function useDrivers(filter: DriverFilter) {
-  return useQuery<GetDriversQuery>(GET_DRIVERS, {
+export function useDrivers(filter: GetDriversQueryVariables) {
+  return useQuery<GetDriversQuery, GetDriversQueryVariables>(GET_DRIVERS, {
     variables: filter,
   })
 }
 
+/** List-page adapter for `useCrudPage`. */
+export function useDriverList(filter: GetDriversQueryVariables) {
+  const query = useDrivers(filter)
+  return toListResult<DriverListItem>(query, query.data?.drivers)
+}
+
 export function useDriver(id: string | null) {
-  return useQuery<GetDriverQuery>(GET_DRIVER, {
+  return useQuery<GetDriverQuery, GetDriverQueryVariables>(GET_DRIVER, {
     variables: { id: id ?? '' },
     skip: !id,
   })

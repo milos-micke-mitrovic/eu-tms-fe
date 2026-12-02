@@ -109,6 +109,16 @@ describe('useCrudPage', () => {
     expect(result.current.form).toMatchObject({ open: true, item: rows[0] })
   })
 
+  it('formById: edit from a deep-linked drawer opens the form by id', () => {
+    const { result } = setup('/x?id=zzz', { formById: true })
+    act(() => result.current.detail.edit())
+    expect(result.current.form).toMatchObject({
+      open: true,
+      item: null,
+      id: 'zzz',
+    })
+  })
+
   it('keeps ?id= for rows not on the current page', () => {
     const { result } = setup('/x?id=zzz')
     expect(result.current.detail.id).toBe('zzz')

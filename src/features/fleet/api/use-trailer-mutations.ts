@@ -1,40 +1,11 @@
-import { useMutation } from '@tanstack/react-query'
-import { useTranslation } from 'react-i18next'
-import { toast } from 'sonner'
-import { httpClient } from '@/shared/api/http-client'
-import { apolloClient } from '@/shared/api/apollo-client'
+import { createCrudMutations } from '@/shared/api/mutations'
 import type { TrailerRequest } from '../types'
 
-export function useCreateTrailer() {
-  const { t } = useTranslation()
-  return useMutation({
-    mutationFn: (data: TrailerRequest) => httpClient.post('/trailers', data),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: ['GetTrailers'] })
-      toast.success(t('common:success.created'))
-    },
-  })
-}
+const trailerMutations = createCrudMutations<TrailerRequest>({
+  path: '/trailers',
+  sync: ['trailers'],
+})
 
-export function useUpdateTrailer() {
-  const { t } = useTranslation()
-  return useMutation({
-    mutationFn: ({ id, data }: { id: string; data: TrailerRequest }) =>
-      httpClient.put(`/trailers/${id}`, data),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: ['GetTrailers'] })
-      toast.success(t('common:success.saved'))
-    },
-  })
-}
-
-export function useDeleteTrailer() {
-  const { t } = useTranslation()
-  return useMutation({
-    mutationFn: (id: string) => httpClient.delete(`/trailers/${id}`),
-    onSuccess: () => {
-      apolloClient.refetchQueries({ include: ['GetTrailers'] })
-      toast.success(t('common:success.deleted'))
-    },
-  })
-}
+export const useCreateTrailer = trailerMutations.useCreate
+export const useUpdateTrailer = trailerMutations.useUpdate
+export const useDeleteTrailer = trailerMutations.useRemove
