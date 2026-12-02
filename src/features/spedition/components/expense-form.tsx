@@ -29,7 +29,11 @@ import { EXPENSE_CATEGORIES, CURRENCIES } from '../constants'
 import { useCreateExpense, useUpdateExpense } from '../api/use-expenses'
 import type { RouteExpense, ExpenseRequest } from '../types'
 import { format } from 'date-fns'
-import { expenseSchema, type ExpenseFormData } from '../schemas'
+import {
+  expenseSchema,
+  type ExpenseFormData,
+  type ExpenseFormInput,
+} from '../schemas'
 
 type ExchangeRateResponse = {
   currencyCode: string
@@ -66,9 +70,8 @@ export function ExpenseForm({
     null
   )
 
-  const form = useForm<ExpenseFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(expenseSchema) as any,
+  const form = useForm<ExpenseFormInput, unknown, ExpenseFormData>({
+    resolver: zodResolver(expenseSchema),
     defaultValues: {
       category: '',
       amount: undefined,

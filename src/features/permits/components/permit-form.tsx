@@ -51,8 +51,7 @@ export function PermitForm({ open, onClose, permit }: PermitFormProps) {
   const isPending = createMutation.isPending || updateMutation.isPending
 
   const form = useForm<PermitFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(permitSchema) as any,
+    resolver: zodResolver(permitSchema),
     defaultValues,
   })
 

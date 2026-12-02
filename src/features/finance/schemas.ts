@@ -19,3 +19,5 @@ export const invoiceSchema = z.object({
 })
 
 export type InvoiceFormData = z.infer<typeof invoiceSchema>
+/** Field values before parsing (`.default()` fields are optional here). */
+export type InvoiceFormInput = z.input<typeof invoiceSchema>

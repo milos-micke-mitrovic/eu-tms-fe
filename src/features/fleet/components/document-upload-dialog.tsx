@@ -84,8 +84,7 @@ export function DocumentUploadDialog({
   }))
 
   const form = useForm<DocumentUploadFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(documentUploadSchema) as any,
+    resolver: zodResolver(documentUploadSchema),
     defaultValues: { documentType: '', expirationDate: '', notes: '' },
   })
 

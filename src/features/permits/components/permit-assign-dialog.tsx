@@ -38,8 +38,7 @@ export function PermitAssignDialog({
   const { data: vehiclesData } = useVehicles({ status: 'ACTIVE', size: 100 })
 
   const form = useForm<PermitAssignFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(permitAssignSchema) as any,
+    resolver: zodResolver(permitAssignSchema),
     defaultValues: { vehicleId: 0, routeId: null },
   })
 

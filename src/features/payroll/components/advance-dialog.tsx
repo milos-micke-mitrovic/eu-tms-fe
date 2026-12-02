@@ -56,8 +56,7 @@ export function AdvanceDialog({
   const isPending = createMutation.isPending || updateMutation.isPending
 
   const form = useForm<AdvanceFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(advanceSchema) as any,
+    resolver: zodResolver(advanceSchema),
     defaultValues: {
       driverId,
       amountRsd: undefined,

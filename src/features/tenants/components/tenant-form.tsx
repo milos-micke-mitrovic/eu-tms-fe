@@ -24,7 +24,11 @@ import {
 } from '@/shared/ui/form'
 import { SectionDivider } from '@/shared/components'
 import { BodySmall, Caption } from '@/shared/ui/typography'
-import { tenantSchema, type TenantFormData } from '../schemas'
+import {
+  tenantSchema,
+  type TenantFormData,
+  type TenantFormInput,
+} from '../schemas'
 import {
   useCreateTenant,
   useUpdateTenant,
@@ -49,9 +53,8 @@ export function TenantForm({ open, onClose, tenant }: TenantFormProps) {
   const [adminDialogOpen, setAdminDialogOpen] = useState(false)
   const [deleteConfirmOpen, setDeleteConfirmOpen] = useState(false)
 
-  const form = useForm<TenantFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(tenantSchema) as any,
+  const form = useForm<TenantFormInput, unknown, TenantFormData>({
+    resolver: zodResolver(tenantSchema),
     defaultValues: { subdomain: '', name: '', active: true },
   })
 

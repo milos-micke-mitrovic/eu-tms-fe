@@ -27,6 +27,14 @@ import { Spinner } from '../spinner'
 import { BodySmall, Caption } from '../typography'
 import { DataTablePagination } from './data-table-pagination'
 
+/** Falls back to `row.id` when the page doesn't pass `getRowId`. */
+function defaultRowId(row: unknown): string | number | undefined {
+  if (typeof row !== 'object' || row === null || !('id' in row))
+    return undefined
+  const { id } = row
+  return typeof id === 'string' || typeof id === 'number' ? id : undefined
+}
+
 type DataTableProps<TData, TValue> = {
   columns: ColumnDef<TData, TValue>[]
   data: TData[]
@@ -215,8 +223,7 @@ export function DataTable<TData, TValue>({
               table.getRowModel().rows.map((row) => {
                 const rowId = getRowId
                   ? getRowId(row.original)
-                  : // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                    (row.original as any)?.id
+                  : defaultRowId(row.original)
                 const matchById =
                   activeHighlightId != null &&
                   rowId != null &&

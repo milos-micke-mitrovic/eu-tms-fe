@@ -34,8 +34,7 @@ export function CompanyDialog({ open, onClose, tenantId }: CompanyDialogProps) {
   const createMutation = useCreateTenantCompany(tenantId)
 
   const form = useForm<CompanyFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(companySchema) as any,
+    resolver: zodResolver(companySchema),
     defaultValues: { name: '', pib: '', address: '', phone: '' },
   })
 

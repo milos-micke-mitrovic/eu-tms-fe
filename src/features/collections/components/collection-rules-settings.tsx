@@ -37,7 +37,7 @@ import { REMINDER_TYPE_CONFIG, SEND_VIA_OPTIONS } from '../constants'
 import type { CollectionRule } from '../types'
 
 const ruleSchema = z.object({
-  daysAfterDue: z.coerce.number().int().min(1),
+  daysAfterDue: z.coerce.number<number>().int().min(1),
   reminderType: z.string().min(1),
   sendVia: z.string().min(1),
   enabled: z.boolean(),
@@ -58,8 +58,7 @@ export function CollectionRulesSettings() {
   const [editingRule, setEditingRule] = useState<CollectionRule | null>(null)
 
   const form = useForm<RuleFormValues>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(ruleSchema) as any,
+    resolver: zodResolver(ruleSchema),
     defaultValues: {
       daysAfterDue: 30,
       reminderType: 'FIRST',

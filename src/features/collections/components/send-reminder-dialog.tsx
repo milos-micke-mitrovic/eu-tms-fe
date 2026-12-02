@@ -66,8 +66,7 @@ export function SendReminderDialog({
   })
 
   const form = useForm<ReminderFormValues>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(reminderSchema) as any,
+    resolver: zodResolver(reminderSchema),
     defaultValues: {
       reminderType: 'FIRST',
       sentVia: 'EMAIL',

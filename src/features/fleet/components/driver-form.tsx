@@ -22,7 +22,7 @@ import {
   FormMessage,
 } from '@/shared/ui/form'
 import { Select } from '@/shared/ui/select'
-import type { DriverListItem, DriverRequest } from '../types'
+import type { DriverDetail, DriverListItem, DriverRequest } from '../types'
 import { useDriver } from '../api/use-drivers'
 import { useVehicles } from '../api/use-vehicles'
 import { useCreateDriver, useUpdateDriver } from '../api/use-driver-mutations'
@@ -67,16 +67,15 @@ export function DriverForm({ open, onClose, driver }: DriverFormProps) {
   const isPending = createMutation.isPending || updateMutation.isPending
 
   const form = useForm<DriverFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(driverSchema) as any,
+    resolver: zodResolver(driverSchema),
     defaultValues,
   })
 
   const editSource = fullDriver ?? driver
 
   useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const src = editSource as any
+    // List items carry only a subset of detail fields; read the rest optionally
+    const src: Partial<DriverDetail> | null | undefined = editSource
     if (src && isEditing) {
       form.reset({
         firstName: src.firstName ?? '',

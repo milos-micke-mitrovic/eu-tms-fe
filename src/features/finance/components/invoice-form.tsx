@@ -33,7 +33,11 @@ import {
   useCreateInvoice,
   useUpdateInvoice,
 } from '../api/use-invoice-mutations'
-import { invoiceSchema, type InvoiceFormData } from '../schemas'
+import {
+  invoiceSchema,
+  type InvoiceFormData,
+  type InvoiceFormInput,
+} from '../schemas'
 import type { InvoiceRequest } from '../types'
 
 // Accept the shape from the list query (subset of full Invoice)
@@ -92,9 +96,8 @@ export function InvoiceForm({ open, onClose, invoice }: InvoiceFormProps) {
     label: `${p.name}${p.pib ? ` (PIB: ${p.pib})` : ''}`,
   }))
 
-  const form = useForm<InvoiceFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(invoiceSchema) as any,
+  const form = useForm<InvoiceFormInput, unknown, InvoiceFormData>({
+    resolver: zodResolver(invoiceSchema),
     defaultValues,
   })
 

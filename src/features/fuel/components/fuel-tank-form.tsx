@@ -31,8 +31,7 @@ export function FuelTankForm({ open, onClose }: FuelTankFormProps) {
   const createMutation = useCreateFuelTank()
 
   const form = useForm<TankFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(tankSchema) as any,
+    resolver: zodResolver(tankSchema),
     defaultValues: {
       name: '',
       capacityLiters: undefined,

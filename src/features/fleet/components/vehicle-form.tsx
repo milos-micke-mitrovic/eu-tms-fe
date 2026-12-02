@@ -64,8 +64,7 @@ export function VehicleForm({ open, onClose, vehicleId }: VehicleFormProps) {
   const isPending = createMutation.isPending || updateMutation.isPending
 
   const form = useForm<VehicleFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(vehicleSchema) as any,
+    resolver: zodResolver(vehicleSchema),
     defaultValues,
   })
 

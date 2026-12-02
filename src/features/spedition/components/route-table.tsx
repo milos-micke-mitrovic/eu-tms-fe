@@ -41,8 +41,7 @@ type RouteTableProps = {
   onClearFilters?: () => void
   highlightId?: string | number | null
   highlightName?: string | null
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  getRowName?: (row: any) => string
+  getRowName?: (row: RouteListItem) => string
 }
 
 export function RouteTable({

@@ -59,15 +59,13 @@ export function PartnerForm({ open, onClose, partner }: PartnerFormProps) {
   const isPending = createMutation.isPending || updateMutation.isPending
 
   const form = useForm<PartnerFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(partnerSchema) as any,
+    resolver: zodResolver(partnerSchema),
     defaultValues,
   })
 
   useEffect(() => {
     if (partner) {
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const p = partner as any
+      const p = partner
       form.reset({
         name: p.name,
         pib: p.pib ?? '',

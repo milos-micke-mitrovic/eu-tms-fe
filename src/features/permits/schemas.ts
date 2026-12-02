@@ -11,8 +11,8 @@ export const permitSchema = z.object({
 })
 
 export const permitAssignSchema = z.object({
-  vehicleId: z.coerce.number().positive(),
-  routeId: z.coerce.number().positive().optional().nullable(),
+  vehicleId: z.coerce.number<number>().positive(),
+  routeId: z.coerce.number<number>().positive().optional().nullable(),
 })
 
 export type PermitFormData = z.infer<typeof permitSchema>

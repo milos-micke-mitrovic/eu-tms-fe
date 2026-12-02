@@ -16,8 +16,10 @@ export function useHighlightRow(): [
   (id: string | number | null) => void,
 ] {
   const location = useLocation()
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const state = location.state as any
+  const state = location.state as {
+    highlightId?: string | number | null
+    highlightName?: string | null
+  } | null
   const navId = state?.highlightId ?? null
   const navName = state?.highlightName ?? null
 

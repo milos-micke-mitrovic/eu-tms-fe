@@ -2,14 +2,14 @@ import { z } from 'zod'
 
 export const tachographEntrySchema = z
   .object({
-    driverId: z.coerce.number().positive(),
+    driverId: z.coerce.number<number>().positive(),
     entryDate: z.string().min(1),
-    drivingMinutes: z.coerce.number().min(0).max(1440),
-    restMinutes: z.coerce.number().min(0).max(1440),
-    otherWorkMinutes: z.coerce.number().min(0).max(1440),
-    availabilityMinutes: z.coerce.number().min(0).max(1440),
-    startOdometerKm: z.coerce.number().min(0).optional().nullable(),
-    endOdometerKm: z.coerce.number().min(0).optional().nullable(),
+    drivingMinutes: z.coerce.number<number>().min(0).max(1440),
+    restMinutes: z.coerce.number<number>().min(0).max(1440),
+    otherWorkMinutes: z.coerce.number<number>().min(0).max(1440),
+    availabilityMinutes: z.coerce.number<number>().min(0).max(1440),
+    startOdometerKm: z.coerce.number<number>().min(0).optional().nullable(),
+    endOdometerKm: z.coerce.number<number>().min(0).optional().nullable(),
     notes: z.string().max(500).optional().nullable(),
   })
   .refine(

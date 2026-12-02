@@ -30,7 +30,7 @@ import { useRecordPayment } from '../api'
 import { PAYMENT_METHOD_CONFIG } from '../constants'
 
 const paymentSchema = z.object({
-  amount: z.coerce.number().positive(),
+  amount: z.coerce.number<number>().positive(),
   paymentDate: z.string().min(1),
   paymentMethod: z.string().min(1),
   referenceNumber: z.string().optional(),
@@ -64,8 +64,7 @@ export function RecordPaymentDialog({
   const remaining = totalAmount - amountPaid
 
   const form = useForm<PaymentFormValues>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(paymentSchema) as any,
+    resolver: zodResolver(paymentSchema),
     defaultValues: {
       amount: remaining > 0 ? remaining : undefined,
       paymentDate: new Date().toISOString().split('T')[0],

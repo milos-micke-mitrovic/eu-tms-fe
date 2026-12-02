@@ -55,8 +55,7 @@ export function SalaryConfigSheet({
   const isPending = createMutation.isPending || updateMutation.isPending
 
   const form = useForm<SalaryConfigFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(salaryConfigSchema) as any,
+    resolver: zodResolver(salaryConfigSchema),
     defaultValues: {
       driverId,
       baseSalaryRsd: undefined,

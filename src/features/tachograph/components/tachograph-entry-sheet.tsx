@@ -177,8 +177,7 @@ export function TachographEntrySheet({
     confirmMutation.isPending
 
   const form = useForm<TachographEntryFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(tachographEntrySchema) as any,
+    resolver: zodResolver(tachographEntrySchema),
     defaultValues: {
       driverId: defaultDriverId ?? 0,
       entryDate: defaultDate ?? format(new Date(), 'yyyy-MM-dd'),

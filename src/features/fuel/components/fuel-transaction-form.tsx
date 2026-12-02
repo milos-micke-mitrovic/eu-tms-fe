@@ -59,8 +59,7 @@ export function FuelTransactionForm({
   }))
 
   const form = useForm<TransactionFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(transactionSchema) as any,
+    resolver: zodResolver(transactionSchema),
     defaultValues: {
       liters: undefined,
       pricePerLiter: null,

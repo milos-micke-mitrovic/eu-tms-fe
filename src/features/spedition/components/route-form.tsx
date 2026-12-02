@@ -32,10 +32,14 @@ import { useVehicles } from '@/features/fleet/api/use-vehicles'
 import { useDrivers } from '@/features/fleet/api/use-drivers'
 import { useTrailers } from '@/features/fleet/api/use-trailers'
 import { CURRENCIES, COUNTRY_CODES } from '../constants'
-import type { RouteListItem, RouteRequest } from '../types'
+import type { RouteDetail, RouteListItem, RouteRequest } from '../types'
 import { useRouteDetail } from '../api/use-route-detail'
 import { useCreateRoute, useUpdateRoute } from '../api/use-route-mutations'
-import { routeSchema, type RouteFormData } from '../schemas'
+import {
+  routeSchema,
+  type RouteFormData,
+  type RouteFormInput,
+} from '../schemas'
 
 type RouteFormProps = {
   open: boolean
@@ -102,9 +106,8 @@ export function RouteForm({ open, onClose, route }: RouteFormProps) {
   }))
   const currencyOptions = CURRENCIES.map((c) => ({ value: c, label: c }))
 
-  const form = useForm<RouteFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(routeSchema) as any,
+  const form = useForm<RouteFormInput, unknown, RouteFormData>({
+    resolver: zodResolver(routeSchema),
     defaultValues,
   })
 
@@ -123,8 +126,8 @@ export function RouteForm({ open, onClose, route }: RouteFormProps) {
   const editSource = fullRoute ?? route
 
   useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- editSource may be list item or detail, different shapes
-    const src = editSource as any
+    // List items carry only a subset of detail fields; read the rest optionally
+    const src: Partial<RouteDetail> | null | undefined = editSource
     if (src && isEditing) {
       form.reset({
         routeType: src.routeType as 'DOMESTIC' | 'INTERNATIONAL',
@@ -151,35 +154,20 @@ export function RouteForm({ open, onClose, route }: RouteFormProps) {
         currency: src.currency ?? 'EUR',
         distanceKm: src.distanceKm ?? null,
         notes: src.notes ?? '',
-        stops: (src.stops ?? []).map(
-          (s: {
-            stopOrder: number
-            stopType: string
-            address?: string
-            city?: string
-            countryCode: string
-            zipCode?: string
-            plannedArrival?: string
-            plannedDeparture?: string
-            notes?: string
-            companyName?: string | null
-            contactName?: string | null
-            contactPhone?: string | null
-          }) => ({
-            stopOrder: s.stopOrder,
-            stopType: s.stopType,
-            address: s.address ?? '',
-            city: s.city ?? '',
-            countryCode: s.countryCode,
-            zipCode: s.zipCode ?? '',
-            plannedArrival: s.plannedArrival ?? '',
-            plannedDeparture: s.plannedDeparture ?? '',
-            notes: s.notes ?? '',
-            companyName: s.companyName ?? '',
-            contactName: s.contactName ?? '',
-            contactPhone: s.contactPhone ?? '',
-          })
-        ),
+        stops: (src.stops ?? []).map((s) => ({
+          stopOrder: s.stopOrder,
+          stopType: s.stopType as RouteFormData['stops'][number]['stopType'],
+          address: s.address ?? '',
+          city: s.city ?? '',
+          countryCode: s.countryCode,
+          zipCode: s.zipCode ?? '',
+          plannedArrival: s.plannedArrival ?? '',
+          plannedDeparture: s.plannedDeparture ?? '',
+          notes: s.notes ?? '',
+          companyName: s.companyName ?? '',
+          contactName: s.contactName ?? '',
+          contactPhone: s.contactPhone ?? '',
+        })),
       })
       // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing label with route prop
       setPartnerLabel(src.partner?.name ?? '')

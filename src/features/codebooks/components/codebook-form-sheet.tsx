@@ -17,7 +17,8 @@ type CodebookFormSheetProps<TForm extends FieldValues, TReq, TItem> = {
   open: boolean
   onClose: () => void
   item: TItem | null
-  schema: ZodType<TForm>
+  /** Input and output must match (no coerce/default transforms) so fields hold TForm. */
+  schema: ZodType<TForm, TForm>
   emptyValues: TForm
   toForm: (item: TItem) => TForm
   toRequest: (data: TForm) => TReq
@@ -61,8 +62,7 @@ export function CodebookFormSheet<TForm extends FieldValues, TReq, TItem>({
   const isPending = createMutation.isPending || updateMutation.isPending
 
   const form = useForm<TForm>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(schema as any),
+    resolver: zodResolver(schema),
     defaultValues: emptyValues as never,
   })
 

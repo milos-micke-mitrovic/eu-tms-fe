@@ -126,8 +126,7 @@ export function PayrollDetailSheet({
   const downloadPayslip = usePayslipDownload()
 
   const adjustForm = useForm<PayrollAdjustmentFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(payrollAdjustmentSchema) as any,
+    resolver: zodResolver(payrollAdjustmentSchema),
     defaultValues: {
       otherBonusRsd: null,
       otherBonusDescription: null,

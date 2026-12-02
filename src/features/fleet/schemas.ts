@@ -5,16 +5,20 @@ export const vehicleSchema = z.object({
   regNumber: z.string().min(1),
   make: z.string().min(1),
   model: z.string().min(1),
-  year: z.coerce.number().min(1900).max(2100).optional().nullable(),
+  year: z.coerce.number<number>().min(1900).max(2100).optional().nullable(),
   vin: z.string().optional().nullable(),
   vehicleType: z.enum(['TRUCK', 'TRACTOR', 'TRAILER', 'SEMI_TRAILER']),
   fuelType: z.enum(['DIESEL', 'PETROL', 'LPG', 'CNG', 'ELECTRIC']),
   ownership: z.enum(['OWNED', 'LEASED', 'RENTED']).optional().nullable(),
-  cargoCapacityKg: z.coerce.number().positive().optional().nullable(),
-  cargoVolumeM3: z.coerce.number().positive().optional().nullable(),
-  avgConsumptionL100km: z.coerce.number().positive().optional().nullable(),
-  odometerKm: z.coerce.number().min(0).optional().nullable(),
-  currentDriverId: z.coerce.number().positive().optional().nullable(),
+  cargoCapacityKg: z.coerce.number<number>().positive().optional().nullable(),
+  cargoVolumeM3: z.coerce.number<number>().positive().optional().nullable(),
+  avgConsumptionL100km: z.coerce
+    .number<number>()
+    .positive()
+    .optional()
+    .nullable(),
+  odometerKm: z.coerce.number<number>().min(0).optional().nullable(),
+  currentDriverId: z.coerce.number<number>().positive().optional().nullable(),
 })
 
 export const driverSchema = z.object({
@@ -35,7 +39,7 @@ export const driverSchema = z.object({
   adrExpiry: z.string().optional().nullable(),
   healthCheckExpiry: z.string().optional().nullable(),
   employmentDate: z.string().optional().nullable(),
-  vehicleId: z.coerce.number().positive().optional().nullable(),
+  vehicleId: z.coerce.number<number>().positive().optional().nullable(),
 })
 
 export const trailerSchema = z.object({
@@ -48,9 +52,9 @@ export const trailerSchema = z.object({
     'TANK',
     'CONTAINER',
   ]),
-  lengthM: z.coerce.number().positive().optional().nullable(),
-  capacityKg: z.coerce.number().positive().optional().nullable(),
-  year: z.coerce.number().min(1900).max(2100).optional().nullable(),
+  lengthM: z.coerce.number<number>().positive().optional().nullable(),
+  capacityKg: z.coerce.number<number>().positive().optional().nullable(),
+  year: z.coerce.number<number>().min(1900).max(2100).optional().nullable(),
   ownership: z.enum(['OWNED', 'LEASED', 'RENTED']).optional().nullable(),
 })
 

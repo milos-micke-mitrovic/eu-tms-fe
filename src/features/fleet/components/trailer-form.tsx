@@ -52,8 +52,7 @@ export function TrailerForm({ open, onClose, trailer }: TrailerFormProps) {
   const isPending = createMutation.isPending || updateMutation.isPending
 
   const form = useForm<TrailerFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(trailerSchema) as any,
+    resolver: zodResolver(trailerSchema),
     defaultValues,
   })
 

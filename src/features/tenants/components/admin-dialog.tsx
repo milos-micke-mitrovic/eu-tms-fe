@@ -41,8 +41,7 @@ export function AdminDialog({
   const createMutation = useCreateTenantUser(tenantId)
 
   const form = useForm<AdminFormData>({
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: zodResolver(adminSchema) as any,
+    resolver: zodResolver(adminSchema),
     defaultValues: {
       companyId: companies[0]?.id ?? 0,
       firstName: '',

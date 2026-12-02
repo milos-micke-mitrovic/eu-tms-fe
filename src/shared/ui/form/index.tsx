@@ -18,21 +18,31 @@ import { cn } from '@/shared/utils'
 import { Label } from '../label'
 import { Caption } from '../typography'
 
-type FormProps<TFieldValues extends FieldValues = FieldValues> = Omit<
-  React.ComponentProps<'form'>,
-  'onSubmit'
-> & {
-  form: UseFormReturn<TFieldValues>
-  onSubmit: (values: TFieldValues) => void | Promise<void>
+/**
+ * `TFieldValues` is the schema input (what fields hold), `TTransformedValues`
+ * the parsed output passed to `onSubmit` — e.g.
+ * `useForm<z.input<typeof s>, unknown, z.output<typeof s>>` for schemas with `.default()`.
+ */
+type FormProps<
+  TFieldValues extends FieldValues = FieldValues,
+  TContext = unknown,
+  TTransformedValues = TFieldValues,
+> = Omit<React.ComponentProps<'form'>, 'onSubmit'> & {
+  form: UseFormReturn<TFieldValues, TContext, TTransformedValues>
+  onSubmit: (values: TTransformedValues) => void | Promise<void>
 }
 
-function Form<TFieldValues extends FieldValues = FieldValues>({
+function Form<
+  TFieldValues extends FieldValues = FieldValues,
+  TContext = unknown,
+  TTransformedValues = TFieldValues,
+>({
   form,
   onSubmit,
   children,
   className,
   ...props
-}: FormProps<TFieldValues>) {
+}: FormProps<TFieldValues, TContext, TTransformedValues>) {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     // Take the form element from the event (no ref read during render)
     const formElement = event.currentTarget
@@ -68,9 +78,10 @@ const FormFieldContext = React.createContext<FormFieldContextValue>(
 const FormField = <
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+  TTransformedValues = TFieldValues,
 >({
   ...props
-}: ControllerProps<TFieldValues, TName>) => {
+}: ControllerProps<TFieldValues, TName, TTransformedValues>) => {
   return (
     <FormFieldContext.Provider value={{ name: props.name }}>
       <Controller {...props} />

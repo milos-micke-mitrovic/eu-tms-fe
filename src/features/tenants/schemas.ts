@@ -12,6 +12,8 @@ export const tenantSchema = z.object({
 })
 
 export type TenantFormData = z.infer<typeof tenantSchema>
+/** Field values before parsing (`.default()` fields are optional here). */
+export type TenantFormInput = z.input<typeof tenantSchema>
 
 export const companySchema = z.object({
   name: z.string().min(1),
