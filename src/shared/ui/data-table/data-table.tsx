@@ -26,6 +26,7 @@ import {
 import { Spinner } from '../spinner'
 import { BodySmall, Caption } from '../typography'
 import { DataTablePagination } from './data-table-pagination'
+import { columnVisibilityClass } from './column-meta'
 
 /** Falls back to `row.id` when the page doesn't pass `getRowId`. */
 function defaultRowId(row: unknown): string | number | undefined {
@@ -195,7 +196,12 @@ export function DataTable<TData, TValue>({
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableHead
+                    key={header.id}
+                    className={columnVisibilityClass(
+                      header.column.columnDef.meta
+                    )}
+                  >
                     {header.isPlaceholder
                       ? null
                       : flexRender(
@@ -212,8 +218,11 @@ export function DataTable<TData, TValue>({
               // Skeleton rows for initial load
               Array.from({ length: skeletonRows }).map((_, i) => (
                 <TableRow key={`skeleton-${i}`}>
-                  {columns.map((_, j) => (
-                    <TableCell key={`skeleton-${i}-${j}`}>
+                  {columns.map((column, j) => (
+                    <TableCell
+                      key={`skeleton-${i}-${j}`}
+                      className={columnVisibilityClass(column.meta)}
+                    >
                       <Skeleton className="h-4 w-full" />
                     </TableCell>
                   ))}
@@ -251,7 +260,12 @@ export function DataTable<TData, TValue>({
                     onClick={() => onRowClick?.(row.original)}
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <TableCell key={cell.id}>
+                      <TableCell
+                        key={cell.id}
+                        className={columnVisibilityClass(
+                          cell.column.columnDef.meta
+                        )}
+                      >
                         {flexRender(
                           cell.column.columnDef.cell,
                           cell.getContext()

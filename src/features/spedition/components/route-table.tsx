@@ -86,6 +86,7 @@ export function RouteTable({
       },
       {
         accessorKey: 'routeType',
+        meta: { hideBelow: '2xl' },
         header: t('routes.routeType'),
         cell: ({ row }) => (
           <RouteTypeBadge routeType={row.original.routeType} />
@@ -107,6 +108,7 @@ export function RouteTable({
       },
       {
         accessorKey: 'vehicle',
+        meta: { hideBelow: '2xl' },
         header: t('routes.vehicle'),
         cell: ({ row }) => row.original.vehicle?.regNumber ?? '—',
       },
