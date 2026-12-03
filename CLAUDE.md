@@ -93,7 +93,7 @@ src/
 
 ## Conventions
 
-1. All text through `t()` — never hardcoded strings (exception: "Status" which is same in both languages)
+1. All text through `t()` — never hardcoded strings (exception: "Status" which is same in both languages). `src/i18n/keys-used.test.ts` fails if a literal `t('…')` key doesn't exist; in dev, missing keys log `[i18n] missing translation` (the e2e smoke test fails on it)
 2. Serbian is default language (`lng: 'sr'`)
 3. Forms: React Hook Form + Zod schema in `schemas.ts`, zodResolver
 4. Tables: TanStack Table with `manualPagination` + `manualSorting`, server-side

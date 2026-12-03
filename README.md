@@ -16,7 +16,9 @@ pnpm dev          # http://localhost:7445 (backend on :8080, see ../eu-tms-be)
 
 `pnpm test:e2e` logs in as the demo dispatcher (`marko@demo.rs`) and the tenant admin, opens every
 sidebar page and fails on console errors, uncaught exceptions, API responses ≥ 400, a missing page
-title or a wrong role redirect. It also checks that list state (search, open drawer) survives a reload.
+title or a wrong role redirect. It also opens every page's first row drawer and create form (nothing is saved), and checks that list
+state (search, open drawer) survives a reload. In dev builds a missing translation logs a console error,
+so this also catches raw keys built at runtime (``t(`statuses.${s}`)``).
 Screenshots of every page are in the HTML report (`pnpm exec playwright show-report`).
 
 It runs against the **real local stack**, so it is not part of CI (CI has no backend):

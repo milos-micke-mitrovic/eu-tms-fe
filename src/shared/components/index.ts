@@ -1,4 +1,4 @@
-export { DocumentsSection, FormSection } from './form'
+export { FormSection } from './form'
 export { InfoRow } from './info-row'
 export { EmptyState } from './empty-state'
 export { ExpandableChartCard, useChartExpanded } from './expandable-chart-card'

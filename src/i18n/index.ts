@@ -86,6 +86,14 @@ export const i18nReady = i18n
     interpolation: {
       escapeValue: false,
     },
+    // Dev only: log keys that don't resolve (they'd show as raw text). The e2e
+    // smoke test fails on console errors, so missing dynamic keys
+    // (t(`statuses.${s}`)) are caught there; literal keys are checked
+    // statically by keys-used.test.ts.
+    saveMissing: import.meta.env.DEV,
+    missingKeyHandler: (_lngs, ns, key) => {
+      console.error(`[i18n] missing translation: ${ns}:${key}`)
+    },
   })
 
 export default i18n
