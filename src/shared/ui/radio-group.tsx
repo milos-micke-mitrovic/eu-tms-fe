@@ -1,6 +1,6 @@
 'use client'
 
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group'
 import { CircleIcon } from 'lucide-react'
 
@@ -45,7 +45,8 @@ const RadioGroup = forwardRef<
     },
     ref
   ) => {
-    const groupId = id || props.name
+    const autoId = useId()
+    const groupId = id || props.name || autoId
 
     const handleValueChange = (value: string) => {
       onChange?.(value)

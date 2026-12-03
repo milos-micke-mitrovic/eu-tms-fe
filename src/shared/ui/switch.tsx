@@ -1,6 +1,6 @@
 'use client'
 
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 import * as SwitchPrimitive from '@radix-ui/react-switch'
 
 import { cn } from '@/shared/utils'
@@ -35,7 +35,8 @@ const Switch = forwardRef<
     },
     ref
   ) => {
-    const switchId = id || props.name
+    const autoId = useId()
+    const switchId = id || props.name || autoId
 
     const handleCheckedChange = (checked: boolean) => {
       onChange?.(checked)

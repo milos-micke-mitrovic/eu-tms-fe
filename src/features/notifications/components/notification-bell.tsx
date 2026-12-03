@@ -75,7 +75,12 @@ export function NotificationBell() {
           variant="ghost"
           size="icon"
           className="relative"
-          aria-label={t('sidebar.notifications')}
+          // Include the visible count so the name matches what's on screen.
+          aria-label={
+            unreadCount > 0
+              ? `${t('sidebar.notifications')} ${unreadCount}`
+              : t('sidebar.notifications')
+          }
         >
           <Bell className="size-5" />
           {unreadCount > 0 && (

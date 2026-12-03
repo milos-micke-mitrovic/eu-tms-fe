@@ -1,6 +1,6 @@
 'use client'
 
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox'
 import { CheckIcon } from 'lucide-react'
 
@@ -36,7 +36,10 @@ const Checkbox = forwardRef<
     },
     ref
   ) => {
-    const checkboxId = id || props.name
+    // Always have an id so the <label htmlFor> is linked (announced, and
+    // clicking the label toggles the box).
+    const autoId = useId()
+    const checkboxId = id || props.name || autoId
 
     const handleCheckedChange = (checked: CheckboxPrimitive.CheckedState) => {
       if (typeof checked === 'boolean') {

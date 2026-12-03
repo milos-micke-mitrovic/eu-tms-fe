@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { forwardRef, useState, useEffect, useRef } from 'react'
+import { forwardRef, useState, useEffect, useRef, useId } from 'react'
 import { Eye, EyeOff, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
@@ -85,7 +85,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
     const isPassword = type === 'password'
     const inputType = isPassword && showPassword ? 'text' : type
-    const inputId = id || props.name
+    const autoId = useId()
+    const inputId = id || props.name || autoId
 
     // Cleanup debounce timer on unmount
     useEffect(() => {

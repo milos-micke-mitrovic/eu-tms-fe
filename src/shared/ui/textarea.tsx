@@ -1,4 +1,4 @@
-import { forwardRef } from 'react'
+import { forwardRef, useId } from 'react'
 
 import { cn } from '@/shared/utils'
 import { Label } from './label'
@@ -12,7 +12,8 @@ type TextareaProps = React.ComponentProps<'textarea'> & {
 
 const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
   ({ className, label, helperText, error, disabled, id, ...props }, ref) => {
-    const textareaId = id || props.name
+    const autoId = useId()
+    const textareaId = id || props.name || autoId
 
     const textareaElement = (
       <textarea

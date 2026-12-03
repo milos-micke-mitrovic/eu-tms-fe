@@ -85,6 +85,7 @@ function TimeInput({
           type="number"
           min={0}
           max={24}
+          aria-label={`${label}: ${t('entry.hours')}`}
           value={h}
           onChange={(e) => {
             const newH = Math.min(24, Math.max(0, Number(e.target.value) || 0))
@@ -97,6 +98,7 @@ function TimeInput({
           type="number"
           min={0}
           max={59}
+          aria-label={`${label}: ${t('entry.minutes')}`}
           value={m}
           onChange={(e) => {
             const newM = Math.min(59, Math.max(0, Number(e.target.value) || 0))
@@ -452,7 +454,7 @@ export function TachographEntrySheet({
                 <span
                   className={
                     isValid24
-                      ? 'text-green-600 dark:text-green-400'
+                      ? 'text-green-700 dark:text-green-400'
                       : 'text-destructive'
                   }
                 >

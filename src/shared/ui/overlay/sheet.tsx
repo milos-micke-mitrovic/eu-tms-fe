@@ -4,6 +4,7 @@ import * as React from 'react'
 import * as SheetPrimitive from '@radix-ui/react-dialog'
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
 import { X } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 import { cn } from '@/shared/utils'
 
@@ -103,6 +104,7 @@ function SheetHeader({
 }: React.ComponentProps<'div'> & {
   actions?: React.ReactNode
 }) {
+  const { t } = useTranslation('common')
   return (
     <div
       data-slot="sheet-header"
@@ -112,7 +114,10 @@ function SheetHeader({
       )}
       {...props}
     >
-      <SheetPrimitive.Close className="text-muted-foreground hover:text-foreground shrink-0 rounded-sm p-1 transition-colors focus:outline-none">
+      <SheetPrimitive.Close
+        aria-label={t('aria.closePanel')}
+        className="text-muted-foreground hover:text-foreground shrink-0 rounded-sm p-1 transition-colors focus:outline-none"
+      >
         <X className="size-4" />
       </SheetPrimitive.Close>
       <div className="min-w-0 flex-1">{children}</div>

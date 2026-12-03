@@ -126,6 +126,7 @@ export function ExchangeRatesPage() {
             </Caption>
             <Input
               type="number"
+              aria-label={t('exchangeRates.converter.amount')}
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
               className="w-32"
@@ -137,6 +138,7 @@ export function ExchangeRatesPage() {
               {t('exchangeRates.converter.fromCurrency')}
             </Caption>
             <Select
+              aria-label={t('exchangeRates.converter.fromCurrency')}
               value={fromCurrency}
               onChange={(val) => setFromCurrency(val)}
               options={currencyOptions}
@@ -201,6 +203,7 @@ export function ExchangeRatesPage() {
                   {t('exchangeRates.currencyCode')}
                 </Caption>
                 <Select
+                  aria-label={t('exchangeRates.currencyCode')}
                   value={manualCurrency}
                   onChange={(val) => setManualCurrency(val)}
                   options={currencyOptions.filter((c) => c.value !== 'RSD')}
@@ -213,6 +216,7 @@ export function ExchangeRatesPage() {
                 <Input
                   type="number"
                   step="0.0001"
+                  aria-label={t('exchangeRates.rateToRsd')}
                   value={manualRate}
                   onChange={(e) => setManualRate(e.target.value)}
                   className="w-40"

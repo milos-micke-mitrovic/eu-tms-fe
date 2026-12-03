@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, ChevronDown, X, Plus } from 'lucide-react'
 
@@ -46,6 +46,8 @@ type SelectProps = {
   creatable?: boolean
   name?: string
   id?: string
+  /** Accessible name when there is no visible label (defaults to the placeholder). */
+  'aria-label'?: string
   className?: string
 }
 
@@ -66,6 +68,7 @@ function Select({
   creatable = false,
   name,
   id,
+  'aria-label': ariaLabel,
   className,
 }: SelectProps) {
   const { t } = useTranslation('common')
@@ -77,7 +80,9 @@ function Select({
   const resolvedSearchPlaceholder =
     searchPlaceholder ?? t('select.searchPlaceholder')
   const resolvedEmptyText = emptyText ?? t('select.noResults')
-  const selectId = id || name
+  const autoId = useId()
+  // Always set, so a visible label is linked via htmlFor.
+  const selectId = id || name || autoId
 
   // For creatable, also check if value matches a custom typed value
   const selectedOption = options.find((opt) => opt.value === value)
@@ -117,6 +122,11 @@ function Select({
           type="button"
           id={selectId}
           role="combobox"
+          // A combobox is not named by its content: use the visible label (via
+          // id) when there is one, else aria-label / the placeholder.
+          aria-label={
+            ariaLabel ?? (label || id ? undefined : resolvedPlaceholder)
+          }
           aria-expanded={open}
           aria-invalid={!!error}
           disabled={disabled}

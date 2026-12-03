@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, ChevronDown, X } from 'lucide-react'
 
@@ -39,6 +39,8 @@ type MultiSelectProps = {
   clearable?: boolean
   name?: string
   id?: string
+  /** Accessible name when there is no visible label (defaults to the placeholder). */
+  'aria-label'?: string
   className?: string
   maxDisplay?: number
 }
@@ -58,16 +60,20 @@ function MultiSelect({
   clearable = true,
   name,
   id,
+  'aria-label': ariaLabel,
   className,
   maxDisplay = 3,
 }: MultiSelectProps) {
   const { t } = useTranslation('common')
   const [open, setOpen] = useState(false)
   const [search, setSearch] = useState('')
-  const selectId = id || name
+  const autoId = useId()
+  // Always set, so a visible label is linked via htmlFor.
+  const selectId = id || name || autoId
 
   const resolvedPlaceholder = placeholder ?? t('select.placeholder')
-  const resolvedSearchPlaceholder = searchPlaceholder ?? t('select.searchPlaceholder')
+  const resolvedSearchPlaceholder =
+    searchPlaceholder ?? t('select.searchPlaceholder')
   const resolvedEmptyText = emptyText ?? t('select.noResults')
 
   const selectedOptions = options.filter((opt) => value.includes(opt.value))
@@ -91,15 +97,23 @@ function MultiSelect({
   }
 
   const selectElement = (
-    <Popover open={open} onOpenChange={(isOpen) => {
+    <Popover
+      open={open}
+      onOpenChange={(isOpen) => {
         setOpen(isOpen)
         if (!isOpen) setSearch('')
-      }}>
+      }}
+    >
       <PopoverTrigger asChild>
         <button
           type="button"
           id={selectId}
           role="combobox"
+          // A combobox is not named by its content: use the visible label (via
+          // id) when there is one, else aria-label / the placeholder.
+          aria-label={
+            ariaLabel ?? (label || id ? undefined : resolvedPlaceholder)
+          }
           aria-expanded={open}
           aria-invalid={!!error}
           disabled={disabled}
@@ -112,7 +126,9 @@ function MultiSelect({
         >
           <div className="flex flex-1 flex-wrap gap-1">
             {selectedOptions.length === 0 && (
-              <BodySmall as="span" color="muted">{resolvedPlaceholder}</BodySmall>
+              <BodySmall as="span" color="muted">
+                {resolvedPlaceholder}
+              </BodySmall>
             )}
             {selectedOptions.slice(0, maxDisplay).map((option) => (
               <Badge
@@ -120,7 +136,9 @@ function MultiSelect({
                 variant="secondary"
                 className="gap-1 pr-0.5"
               >
-                <BodySmall as="span" truncate>{option.label}</BodySmall>
+                <BodySmall as="span" truncate>
+                  {option.label}
+                </BodySmall>
                 <span
                   role="button"
                   tabIndex={0}
@@ -129,7 +147,10 @@ function MultiSelect({
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault()
-                      handleRemove(option.value, e as unknown as React.MouseEvent)
+                      handleRemove(
+                        option.value,
+                        e as unknown as React.MouseEvent
+                      )
                     }
                   }}
                   className="hover:bg-muted flex size-4 items-center justify-center rounded-sm"
@@ -201,7 +222,9 @@ function MultiSelect({
                       <Check className="size-3 text-white" />
                     )}
                   </div>
-                  <BodySmall as="span" truncate>{option.label}</BodySmall>
+                  <BodySmall as="span" truncate>
+                    {option.label}
+                  </BodySmall>
                 </CommandItem>
               ))}
             </CommandGroup>

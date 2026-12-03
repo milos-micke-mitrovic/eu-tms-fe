@@ -21,6 +21,9 @@ state (search, open drawer) survives a reload. In dev builds a missing translati
 so this also catches raw keys built at runtime (``t(`statuses.${s}`)``).
 Screenshots of every page are in the HTML report (`pnpm exec playwright show-report`).
 
+An axe scan (`e2e/a11y.spec.ts`) fails on any critical accessibility violation (unnamed buttons,
+unlabelled inputs, invalid ARIA) on every page, drawer and create form.
+
 It runs against the **real local stack**, so it is not part of CI (CI has no backend):
 
 1. `cd ../eu-tms-be && docker compose up -d` (dev profile, seeds the demo data)
