@@ -84,7 +84,7 @@ export function DriverProductivityTable({
                       className={cn(
                         'px-3 py-2 text-right font-medium',
                         driver.totalProfit >= 0
-                          ? 'text-green-600 dark:text-green-400'
+                          ? 'text-green-700 dark:text-green-400'
                           : 'text-destructive'
                       )}
                     >

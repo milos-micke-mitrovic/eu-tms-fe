@@ -76,7 +76,7 @@ export function VehicleProfitabilityChart({
                     <p className="mb-1 font-semibold">{item.regNumber}</p>
                     <p>
                       {t('statistics.revenue')}:{' '}
-                      <span className="text-green-600 dark:text-green-400">
+                      <span className="text-green-700 dark:text-green-400">
                         {formatCurrency(item.totalRevenue, 'RSD')}
                       </span>
                     </p>

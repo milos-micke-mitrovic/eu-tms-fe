@@ -76,7 +76,7 @@ export function TopRoutesTable({ from, to }: TopRoutesTableProps) {
                     </td>
                     <td className="px-3 py-2">{route.partnerName}</td>
                     <td className="px-3 py-2">{route.vehicleRegNumber}</td>
-                    <td className="px-3 py-2 text-right text-green-600 dark:text-green-400">
+                    <td className="px-3 py-2 text-right text-green-700 dark:text-green-400">
                       {formatCurrency(route.revenue, 'RSD')}
                     </td>
                     <td className="text-destructive px-3 py-2 text-right">
@@ -86,7 +86,7 @@ export function TopRoutesTable({ from, to }: TopRoutesTableProps) {
                       className={cn(
                         'px-3 py-2 text-right font-medium',
                         route.profit >= 0
-                          ? 'text-green-600 dark:text-green-400'
+                          ? 'text-green-700 dark:text-green-400'
                           : 'text-destructive'
                       )}
                     >

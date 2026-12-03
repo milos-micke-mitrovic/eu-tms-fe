@@ -90,7 +90,7 @@ export function usePermitColumns({
                 expired
                   ? 'text-destructive font-medium'
                   : expiring
-                    ? 'font-medium text-amber-600 dark:text-amber-400'
+                    ? 'font-medium text-amber-700 dark:text-amber-400'
                     : ''
               }
             >

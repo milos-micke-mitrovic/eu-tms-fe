@@ -253,12 +253,12 @@ export function DddUploadDialog({
                 </Caption>
               )}
               {autoMatched && (
-                <Caption className="text-success mt-1">
+                <Caption className="text-success-text mt-1">
                   {t('ddd.driverAutoMatched')}
                 </Caption>
               )}
               {!selectedDriverId && (
-                <Caption className="text-warning mt-1">
+                <Caption className="text-warning-text mt-1">
                   {t('ddd.selectDriverHint')}
                 </Caption>
               )}
@@ -333,7 +333,7 @@ export function DddUploadDialog({
               const incomplete = preview.totalDays - complete
               return (
                 <div className="flex gap-4 text-sm">
-                  <span className="text-green-600 dark:text-green-400">
+                  <span className="text-green-700 dark:text-green-400">
                     {complete} {t('ddd.daysToImport')}
                   </span>
                   <span className="text-muted-foreground">
@@ -429,7 +429,7 @@ export function DddUploadDialog({
                 <Caption className="text-muted-foreground">
                   {t('ddd.imported')}
                 </Caption>
-                <H4 className="text-green-600 dark:text-green-400">
+                <H4 className="text-green-700 dark:text-green-400">
                   {importResult.daysImported}
                 </H4>
               </div>

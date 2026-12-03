@@ -51,7 +51,7 @@ export function AlertsPanel({
       <div className="rounded-lg border p-4">
         <div className="flex flex-col items-center gap-2 py-12">
           <div className="rounded-full bg-green-100 p-3 dark:bg-green-900/30">
-            <CheckCircle className="size-6 text-green-600 dark:text-green-400" />
+            <CheckCircle className="size-6 text-green-700 dark:text-green-400" />
           </div>
           <BodySmall className="font-medium">{t('allGood')}</BodySmall>
           <Caption>{t('noAlerts')}</Caption>
@@ -98,7 +98,7 @@ export function AlertsPanel({
                     'whitespace-nowrap',
                     permit.daysUntilExpiry <= 7
                       ? 'text-destructive'
-                      : 'text-amber-500'
+                      : 'text-amber-700 dark:text-amber-500'
                   )}
                 >
                   {t('expiresIn', { days: permit.daysUntilExpiry })}
@@ -129,7 +129,7 @@ export function AlertsPanel({
                       'size-4',
                       doc.daysUntilExpiry <= 7
                         ? 'text-destructive'
-                        : 'text-amber-500'
+                        : 'text-amber-700 dark:text-amber-500'
                     )}
                   />
                   <div>
@@ -147,7 +147,7 @@ export function AlertsPanel({
                     'whitespace-nowrap',
                     doc.daysUntilExpiry <= 7
                       ? 'text-destructive'
-                      : 'text-amber-500'
+                      : 'text-amber-700 dark:text-amber-500'
                   )}
                 >
                   {t('expiresIn', { days: doc.daysUntilExpiry })}

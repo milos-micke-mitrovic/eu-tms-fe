@@ -27,11 +27,11 @@ export const COUNTRY_CODES = [
 
 export const PERMIT_TYPE_STYLES: Record<string, { className: string }> = {
   CEMT: {
-    className: 'bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-400',
+    className: 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-400',
   },
   BILATERAL: {
     className:
-      'bg-amber-100 text-amber-600 dark:bg-amber-950 dark:text-amber-400',
+      'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-400',
   },
   ECMT: {
     className:

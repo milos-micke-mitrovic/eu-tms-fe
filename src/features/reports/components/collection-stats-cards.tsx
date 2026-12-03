@@ -32,9 +32,9 @@ export function CollectionStatsCards({ from, to }: CollectionStatsCardsProps) {
 
   const collectionRateColor =
     stats.collectionRate > 80
-      ? 'text-green-600 dark:text-green-400'
+      ? 'text-green-700 dark:text-green-400'
       : stats.collectionRate >= 50
-        ? 'text-amber-600 dark:text-amber-400'
+        ? 'text-amber-700 dark:text-amber-400'
         : 'text-destructive'
 
   const cards = [
@@ -46,7 +46,7 @@ export function CollectionStatsCards({ from, to }: CollectionStatsCardsProps) {
     {
       label: t('statistics.totalCollected'),
       value: formatCurrency(stats.totalCollected, 'RSD'),
-      className: 'text-green-600 dark:text-green-400',
+      className: 'text-green-700 dark:text-green-400',
     },
     {
       label: t('statistics.overdue'),

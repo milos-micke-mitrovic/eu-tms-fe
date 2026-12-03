@@ -332,7 +332,7 @@ export function ExpenseForm({
                       />
                     </FormControl>
                     {rateUnavailable && (
-                      <Caption className="text-warning">
+                      <Caption className="text-warning-text">
                         {t('expenses.exchangeRateUnavailable')}
                       </Caption>
                     )}

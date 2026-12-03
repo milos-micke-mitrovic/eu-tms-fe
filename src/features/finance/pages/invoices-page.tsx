@@ -74,7 +74,7 @@ export function InvoicesPage() {
           <Caption className="text-muted-foreground">
             {t('invoices.statuses.PAID')}
           </Caption>
-          <H4 className="text-green-600 dark:text-green-400">
+          <H4 className="text-green-700 dark:text-green-400">
             {formatCurrency(kpis.totalPaid, 'RSD')}
           </H4>
         </div>

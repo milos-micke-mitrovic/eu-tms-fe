@@ -22,7 +22,7 @@
   --brand-warning-foreground: 0 0% 0%;
 
   /* Error/Destructive - Errors, deletions */
-  --brand-error: 0 84% 60%;
+  --brand-error: 0 72% 51%; /* red-600: >= 4.5:1 as text and under white text */
   --brand-error-foreground: 0 0% 100%;
 
   /* Info - Informational messages */

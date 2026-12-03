@@ -175,7 +175,9 @@ export function TachographPage() {
             (Date.now() - new Date(date).getTime()) / (1000 * 60 * 60 * 24)
           )
           return (
-            <span className={days > 3 ? 'text-amber-500' : ''}>
+            <span
+              className={days > 3 ? 'text-amber-700 dark:text-amber-500' : ''}
+            >
               {formatDate(date)}
             </span>
           )
@@ -231,7 +233,9 @@ export function TachographPage() {
                 <Caption className="text-muted-foreground">
                   {t('summary.warnings')}
                 </Caption>
-                <H4 className="text-amber-500">{warningCount}</H4>
+                <H4 className="text-amber-700 dark:text-amber-500">
+                  {warningCount}
+                </H4>
               </div>
               <div className="rounded-lg border p-4 text-center">
                 <Caption className="text-muted-foreground">

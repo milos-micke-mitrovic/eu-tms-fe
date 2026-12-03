@@ -51,6 +51,12 @@
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
 
+  /* Status text colours (see variables/colors.css) */
+  --color-success-text: var(--success-text);
+  --color-warning-text: var(--warning-text);
+  --color-info-text: var(--info-text);
+  --color-destructive-text: var(--destructive-text);
+
   /* Border & Input */
   --color-border: var(--border);
   --color-input: var(--input);

@@ -303,7 +303,7 @@ export function RouteDetailSheet({
                                 hasExpenses &&
                                   route.profit != null &&
                                   route.profit > 0
-                                  ? 'text-green-600 dark:text-green-400'
+                                  ? 'text-green-700 dark:text-green-400'
                                   : hasExpenses &&
                                       route.profit != null &&
                                       route.profit < 0
@@ -413,7 +413,7 @@ export function RouteDetailSheet({
                                   'dd.MM.yyyy HH:mm'
                                 )}
                                 {stop.actualArrival && (
-                                  <span className="ml-2 text-green-600 dark:text-green-400">
+                                  <span className="ml-2 text-green-700 dark:text-green-400">
                                     Actual:{' '}
                                     {formatDate(
                                       stop.actualArrival,

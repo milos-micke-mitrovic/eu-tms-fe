@@ -49,6 +49,14 @@
   --info: hsl(var(--brand-info));
   --info-foreground: hsl(var(--brand-info-foreground));
 
+  /* Status colours used as TEXT (badges, amounts, labels). The fills above are
+   * too light for text on white or on their own 10% tint (WCAG AA needs 4.5:1);
+   * these darker shades pass on both. Use text-success-text etc. */
+  --success-text: hsl(142 72% 29%); /* green-700 */
+  --warning-text: hsl(26 90% 37%); /* amber-700 */
+  --info-text: hsl(201 96% 32%); /* sky-700 */
+  --destructive-text: hsl(0 74% 42%); /* red-700 */
+
   /* Border & Input */
   --border: hsl(var(--brand-neutral-200));
   --input: hsl(var(--brand-neutral-200));
@@ -108,6 +116,12 @@
 
   --info: hsl(199 89% 48%);
   --info-foreground: hsl(var(--brand-neutral-50));
+
+  /* On dark backgrounds the bright status colours already pass. */
+  --success-text: var(--success);
+  --warning-text: var(--warning);
+  --info-text: var(--info);
+  --destructive-text: var(--destructive);
 
   --border: hsl(0 0% 18%);
   --input: hsl(0 0% 18%);

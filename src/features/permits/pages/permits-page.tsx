@@ -121,7 +121,7 @@ export function PermitsPage() {
           </div>
         </div>
         <div className="flex items-center gap-3 rounded-lg border p-4">
-          <div className="flex size-10 items-center justify-center rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400">
+          <div className="flex size-10 items-center justify-center rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-400">
             <ShieldCheck className="size-5" />
           </div>
           <div>
@@ -132,7 +132,7 @@ export function PermitsPage() {
           </div>
         </div>
         <div className="flex items-center gap-3 rounded-lg border p-4">
-          <div className="flex size-10 items-center justify-center rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">
+          <div className="flex size-10 items-center justify-center rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400">
             <Clock className="size-5" />
           </div>
           <div>

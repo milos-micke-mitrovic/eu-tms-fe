@@ -158,7 +158,9 @@ export function RecordPaymentDialog({
             />
           </div>
           {willClose && watchedAmount > 0 && (
-            <Caption className="text-success">{t('payment.willClose')}</Caption>
+            <Caption className="text-success-text">
+              {t('payment.willClose')}
+            </Caption>
           )}
         </div>
 
