@@ -188,6 +188,8 @@ export const APP_ROUTES: AppRoute[] = [
     key: 'payroll',
     icon: Banknote,
     nav: 'finance',
+    // Matches the backend: PayrollController is ADMIN/ACCOUNTING only.
+    roles: ['ADMIN', 'ACCOUNTING'],
     page: lazyPage(
       () => import('@/features/payroll/pages/payroll-page'),
       'PayrollPage'
