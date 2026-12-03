@@ -223,8 +223,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         const expiresIn = payload.exp * 1000 - Date.now()
 
-        // If token expires in less than 5 minutes, refresh it proactively
-        if (expiresIn < 5 * 60 * 1000 && expiresIn > 0) {
+        // Expiring within 5 minutes, or already expired (e.g. the laptop
+        // slept): refresh now rather than letting the next request hit a 401.
+        if (expiresIn < 5 * 60 * 1000) {
           attemptProactiveRefresh(state.refreshToken)
         }
       }

@@ -8,7 +8,9 @@ import { setContext } from '@apollo/client/link/context'
 import { onError } from '@apollo/client/link/error'
 import { CombinedGraphQLErrors } from '@apollo/client/errors'
 import { toast } from 'sonner'
+import { from, mergeMap, throwError } from 'rxjs'
 import { AUTH_STORAGE_KEY } from '@/shared/utils/constants'
+import { refreshTokens } from './http-client'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api'
 
@@ -36,7 +38,9 @@ const authLink = setContext((_, { headers }) => {
   return { headers }
 })
 
-const errorLink = onError(({ error, operation }) => {
+const logout = () => window.dispatchEvent(new CustomEvent('auth:logout'))
+
+const errorLink = onError(({ error, operation, forward }) => {
   const isMutation = operation.query.definitions.some(
     (d) => d.kind === 'OperationDefinition' && d.operation === 'mutation'
   )
@@ -59,7 +63,24 @@ const errorLink = onError(({ error, operation }) => {
   } else if (error && 'statusCode' in error) {
     const statusCode = (error as { statusCode: number }).statusCode
     if (statusCode === 401) {
-      window.dispatchEvent(new CustomEvent('auth:logout'))
+      // Expired/invalid access token: refresh (shared with the REST client)
+      // and retry once; log out only if the refresh itself fails. Before,
+      // any 401 logged out, e.g. after a laptop slept past the token expiry.
+      if (operation.getContext().retriedAfterRefresh) {
+        logout()
+        return
+      }
+      return from(refreshTokens()).pipe(
+        mergeMap((refreshed) => {
+          if (!refreshed) {
+            logout()
+            return throwError(() => error)
+          }
+          operation.setContext({ retriedAfterRefresh: true })
+          // authLink runs again on forward and reads the new token.
+          return forward(operation)
+        })
+      )
     }
   }
 })

@@ -274,4 +274,10 @@ export const httpClient = {
   },
 }
 
+/**
+ * Refreshes the access token (one shared request for concurrent callers).
+ * Resolves true on success; used by the GraphQL client on a 401 as well.
+ */
+export const refreshTokens = attemptTokenRefresh
+
 export { HttpError }
