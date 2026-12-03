@@ -53,7 +53,9 @@ export async function initMonitoring(): Promise<void> {
     s.init({
       dsn,
       environment: env.VITE_SENTRY_ENVIRONMENT || env.MODE,
-      release: `eu-tms-dashboard@${APP_VERSION}+${GIT_COMMIT}`,
+      release:
+        env.VITE_SENTRY_RELEASE ??
+        `eu-tms-dashboard@${APP_VERSION}+${GIT_COMMIT}`,
       // No automatic user info, cookies, headers, bodies or GraphQL variables:
       // those can carry names, emails and tokens.
       dataCollection: {

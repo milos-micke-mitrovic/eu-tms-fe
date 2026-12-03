@@ -13,4 +13,5 @@ interface ImportMetaEnv {
   /** Injected at build time by vite.config.ts. */
   readonly VITE_APP_VERSION?: string
   readonly VITE_GIT_COMMIT?: string
+  readonly VITE_SENTRY_RELEASE?: string
 }

@@ -5,6 +5,7 @@ import path from 'path'
 import { visualizer } from 'rollup-plugin-visualizer'
 import { execSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import { sentryVitePlugin } from '@sentry/vite-plugin'
 
 // Commit the build was made from: hosting env vars first (no .git there on some
 // hosts), then the local checkout. Used as the Sentry release and app version.
@@ -56,13 +57,23 @@ const VENDOR_CHUNKS: Record<string, string> = Object.fromEntries(
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
+  const version: string = JSON.parse(
+    readFileSync('./package.json', 'utf8')
+  ).version
+  const commit = gitCommit()
+  // Must match the release the SDK reports (see shared/monitoring).
+  const release = `eu-tms-dashboard@${version}+${commit}`
+  // Upload source maps to Sentry only when the build has credentials for it
+  // (set in the hosting env, never committed). Otherwise no maps are built.
+  const uploadSourceMaps = Boolean(
+    env.SENTRY_AUTH_TOKEN && env.SENTRY_ORG && env.SENTRY_PROJECT
+  )
 
   return {
     define: {
-      'import.meta.env.VITE_APP_VERSION': JSON.stringify(
-        JSON.parse(readFileSync('./package.json', 'utf8')).version
-      ),
-      'import.meta.env.VITE_GIT_COMMIT': JSON.stringify(gitCommit()),
+      'import.meta.env.VITE_APP_VERSION': JSON.stringify(version),
+      'import.meta.env.VITE_GIT_COMMIT': JSON.stringify(commit),
+      'import.meta.env.VITE_SENTRY_RELEASE': JSON.stringify(release),
     },
     plugins: [
       react(),
@@ -74,6 +85,17 @@ export default defineConfig(({ mode }) => {
           gzipSize: true,
           template: 'treemap',
         }),
+      // Must stay last. Maps are 'hidden' (no sourceMappingURL in the bundle)
+      // and deleted after upload, so they are never served publicly.
+      uploadSourceMaps &&
+        sentryVitePlugin({
+          org: env.SENTRY_ORG,
+          project: env.SENTRY_PROJECT,
+          authToken: env.SENTRY_AUTH_TOKEN,
+          release: { name: release },
+          sourcemaps: { filesToDeleteAfterUpload: ['./dist/**/*.map'] },
+          telemetry: false,
+        }),
     ],
     resolve: {
       alias: {
@@ -84,6 +106,7 @@ export default defineConfig(({ mode }) => {
       port: Number(env.VITE_PORT) || 7445,
     },
     build: {
+      sourcemap: uploadSourceMaps ? 'hidden' : false,
       rollupOptions: {
         output: {
           // Function form: only the listed packages themselves are pinned to a chunk.

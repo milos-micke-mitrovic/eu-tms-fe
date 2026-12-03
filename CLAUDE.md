@@ -176,7 +176,7 @@ VITE_PORT=7445
 VITE_API_URL=http://localhost:8080/api
 ```
 
-Optional: `VITE_FEEDBACK_EMAIL` shows the header "Send feedback" button (prefilled `mailto:` with page URL, version, browser, screen size, role; hidden when unset). `VITE_SENTRY_DSN` turns on error reporting (`@/shared/monitoring/monitoring`: lazy-loads Sentry, tags user id/role/tenant only, filters tokens from URLs); `VITE_SENTRY_ENVIRONMENT` defaults to the Vite mode. Release = `eu-tms-dashboard@<package version>+<git sha>` (sha from `VITE_GIT_COMMIT`, Vercel/Render/GitHub env, or `git`). Error boundaries call `reportError()`; don't import `@sentry/react` anywhere except `shared/monitoring/sentry-client.ts`.
+Optional: `VITE_FEEDBACK_EMAIL` shows the header "Send feedback" button (prefilled `mailto:` with page URL, version, browser, screen size, role; hidden when unset). `VITE_SENTRY_DSN` turns on error reporting (`@/shared/monitoring/monitoring`: lazy-loads Sentry, tags user id/role/tenant only, filters tokens from URLs); `VITE_SENTRY_ENVIRONMENT` defaults to the Vite mode. Release = `eu-tms-dashboard@<package version>+<git sha>` (sha from `VITE_GIT_COMMIT`, Vercel/Render/GitHub env, or `git`). Source maps: when `SENTRY_AUTH_TOKEN` + `SENTRY_ORG` + `SENTRY_PROJECT` are set at build time (hosting env, never committed), the build emits hidden maps, uploads them to Sentry for that release and deletes them from `dist`; otherwise no maps are built. Error boundaries call `reportError()`; don't import `@sentry/react` anywhere except `shared/monitoring/sentry-client.ts`.
 
 httpClient prepends `VITE_API_URL` — endpoints are `/vehicles`, `/auth/login` (without `/api` prefix).
 
