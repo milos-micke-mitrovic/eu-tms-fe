@@ -10,13 +10,20 @@ export function getUserInitials(user: User): string {
   return `${first}${last}`.toUpperCase()
 }
 
+/**
+ * Decodes a JWT payload (no signature check). JWTs use base64url ('-', '_',
+ * no padding) and UTF-8; plain atob() + JSON.parse threw on '-'/'_' (so the
+ * proactive refresh was silently never scheduled) and garbled non-ASCII text.
+ */
 export function decodeJwt(token: string): JwtPayload | null {
   try {
-    const base64Payload = token.split('.')[1]
-    const payload = atob(base64Payload)
-    return JSON.parse(payload)
+    const part = token.split('.')[1]
+    if (!part) return null
+    const base64 = part.replace(/-/g, '+').replace(/_/g, '/')
+    const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4)
+    const bytes = Uint8Array.from(atob(padded), (c) => c.charCodeAt(0))
+    return JSON.parse(new TextDecoder().decode(bytes))
   } catch {
-    // global error handler shows toast
     return null
   }
 }
