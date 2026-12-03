@@ -47,7 +47,6 @@ export function useRouteColumns(actions: ActionsColumnOptions<RouteListItem>) {
       },
       {
         accessorKey: 'vehicle',
-        meta: { hideBelow: '2xl' },
         header: t('routes.vehicle'),
         cell: ({ row }) => row.original.vehicle?.regNumber ?? '—',
       },
@@ -77,6 +76,7 @@ export function useRouteColumns(actions: ActionsColumnOptions<RouteListItem>) {
       },
       {
         accessorKey: 'totalExpenseRsd',
+        meta: { hideBelow: '2xl' },
         header: sortableHeader(t('expenses.total')),
         cell: ({ row }) => {
           const val = row.original.totalExpenseRsd
