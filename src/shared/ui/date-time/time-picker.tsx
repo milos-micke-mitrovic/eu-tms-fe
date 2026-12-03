@@ -104,7 +104,13 @@ function TimePicker({
   const listRef = React.useRef<HTMLDivElement>(null)
 
   const timeOptions = React.useMemo(
-    () => generateTimeOptions(step, use24Hour, t('timePicker.am'), t('timePicker.pm')),
+    () =>
+      generateTimeOptions(
+        step,
+        use24Hour,
+        t('timePicker.am'),
+        t('timePicker.pm')
+      ),
     [step, use24Hour, t]
   )
 
@@ -181,6 +187,13 @@ function TimePicker({
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <div
+            // The wrapper is only the click target; the popup semantics live
+            // on the input below (an editable combobox). Radix would put
+            // aria-expanded/haspopup/controls on this <div>,
+            // which is invalid ARIA; child props win over Slot props.
+            aria-haspopup={undefined}
+            aria-expanded={undefined}
+            aria-controls={undefined}
             className={cn(
               'border-input relative flex h-9 w-full max-w-32 items-center rounded-md border bg-transparent shadow-xs transition-[color,box-shadow]',
               'focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-[3px]',
@@ -191,6 +204,9 @@ function TimePicker({
           >
             <Clock className="text-muted-foreground pointer-events-none ml-3 size-4 shrink-0 opacity-50" />
             <input
+              role="combobox"
+              aria-haspopup="dialog"
+              aria-expanded={open}
               ref={inputRef}
               type="text"
               inputMode="numeric"

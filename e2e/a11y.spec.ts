@@ -9,8 +9,6 @@ import { SMOKE_USERS } from './users'
 // Not enforced (yet):
 // - Colour contrast ("serious"): most remaining hits are white text on the
 //   brand teal, a design decision. Status colours were fixed.
-// - Date/time picker triggers: Radix puts aria-expanded on the wrapping
-//   <div>; reworking the three pickers is tracked separately.
 const admin = SMOKE_USERS.find((u) => u.label === 'admin')!
 test.skip(!admin.password, 'no admin password')
 test.use({ storageState: admin.storageState })
@@ -24,7 +22,6 @@ const appears = (locator: Locator, timeout: number) =>
 async function criticalViolations(page: Page, where: string) {
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .exclude('div[data-slot="popover-trigger"]')
     .analyze()
   return result.violations
     .filter((v) => v.impact === 'critical')
