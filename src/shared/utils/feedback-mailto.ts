@@ -7,7 +7,7 @@ export type FeedbackContext = {
   role: string
 }
 
-type Translate = (key: string, options?: Record<string, string>) => string
+type Translate = (key: string) => string
 
 /** Builds the prefilled `mailto:` link behind the "Send feedback" button. */
 export function buildFeedbackMailto(
