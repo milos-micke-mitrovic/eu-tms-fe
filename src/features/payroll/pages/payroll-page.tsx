@@ -428,14 +428,16 @@ export function PayrollPage() {
               <BodySmall className="font-semibold">
                 {t('advance.title')}
               </BodySmall>
-              <div className="flex items-center gap-2">
+              {/* Driver on its own row, date range below: in one flex row the
+                  picker was squeezed to nothing at 1280-1366px. */}
+              <div className="grid grid-cols-2 gap-2">
                 <Select
                   options={driverOptions}
                   value={advDriverId}
                   onChange={setAdvDriverId}
                   placeholder={t('advance.selectDriver')}
                   searchable
-                  className="flex-1"
+                  className="col-span-2"
                 />
                 <DatePicker
                   value={advFrom}

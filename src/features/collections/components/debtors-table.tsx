@@ -28,6 +28,8 @@ export function DebtorsTable() {
       },
       {
         accessorKey: 'totalInvoices',
+        // Least useful for chasing debt (overdue count stays visible).
+        meta: { hideBelow: '2xl' },
         header: t('debtors.totalInvoices'),
       },
       {

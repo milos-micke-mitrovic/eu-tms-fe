@@ -91,6 +91,9 @@
     "totalAmount": "Ukupno",
     "oldestDue": "Najstarija",
     "totalRevenue": "Ukupan prihod",
-    "driver": "Vozač"
+    "driver": "Vozač",
+    "client": "Klijent",
+    "routeNumber": "Broj naloga",
+    "vehicle": "Vozilo"
   }
 }

@@ -28,19 +28,19 @@ export function TopDebtorsTable() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b">
-                <th className="text-muted-foreground px-3 py-2 text-left font-medium">
+                <th className="text-muted-foreground px-2 py-2 text-left font-medium">
                   {t('stats.client')}
                 </th>
-                <th className="text-muted-foreground px-3 py-2 text-right font-medium">
+                <th className="text-muted-foreground px-2 py-2 text-right font-medium">
                   {t('stats.totalDebt')}
                 </th>
-                <th className="text-muted-foreground px-3 py-2 text-right font-medium">
+                <th className="text-muted-foreground px-2 py-2 text-right font-medium">
                   {t('stats.invoiceCount')}
                 </th>
-                <th className="text-muted-foreground px-3 py-2 text-left font-medium">
+                <th className="text-muted-foreground px-2 py-2 text-left font-medium">
                   {t('stats.oldestDue')}
                 </th>
-                <th className="text-muted-foreground px-3 py-2 text-right font-medium">
+                <th className="text-muted-foreground px-2 py-2 text-right font-medium">
                   {t('stats.avgOverdue')}
                 </th>
               </tr>
@@ -48,21 +48,21 @@ export function TopDebtorsTable() {
             <tbody>
               {debtors.map((debtor) => (
                 <tr key={debtor.partnerId} className="border-b last:border-0">
-                  <td className="px-3 py-2 font-medium">
+                  <td className="px-2 py-2 font-medium">
                     {debtor.partnerName}
                   </td>
-                  <td className="text-destructive px-3 py-2 text-right font-medium">
+                  <td className="text-destructive px-2 py-2 text-right font-medium">
                     {formatCurrency(debtor.totalDebt, 'RSD')}
                   </td>
-                  <td className="px-3 py-2 text-right">
+                  <td className="px-2 py-2 text-right">
                     {debtor.invoiceCount}
                   </td>
-                  <td className="px-3 py-2">
+                  <td className="px-2 py-2">
                     {formatDate(debtor.oldestDueDate)}
                   </td>
                   <td
                     className={cn(
-                      'px-3 py-2 text-right',
+                      'px-2 py-2 text-right',
                       debtor.avgDaysOverdue > 30 &&
                         'text-destructive font-medium'
                     )}

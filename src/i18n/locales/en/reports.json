@@ -91,6 +91,9 @@
     "totalAmount": "Total",
     "oldestDue": "Oldest",
     "totalRevenue": "Total Revenue",
-    "driver": "Driver"
+    "driver": "Driver",
+    "client": "Client",
+    "routeNumber": "Order number",
+    "vehicle": "Vehicle"
   }
 }

@@ -87,6 +87,9 @@ export function useRouteColumns(actions: ActionsColumnOptions<RouteListItem>) {
       },
       {
         accessorKey: 'profit',
+        // Shown together with total expenses (also 2xl+); at 1280px the edit
+        // column was pushed off-screen.
+        meta: { hideBelow: '2xl' },
         header: sortableHeader(t('expenses.profit')),
         cell: ({ row }) => {
           const profit = row.original.profit
