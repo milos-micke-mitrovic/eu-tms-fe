@@ -21,8 +21,8 @@ describe('route manifest', () => {
     expect(new Set(keys).size).toBe(keys.length)
   })
 
-  it('builds the sidebar for a dispatcher (no admin entries)', () => {
-    expect(shape('DISPATCHER')).toEqual({
+  it('builds the sidebar for a dispatcher (no admin or payroll entries)', () => {
+    expect(shape('SPEDITER')).toEqual({
       main: [
         'dashboard',
         {
@@ -35,17 +35,20 @@ describe('route manifest', () => {
         },
         {
           group: 'groups.finance',
-          items: [
-            'invoices',
-            'expenses',
-            'exchangeRates',
-            'payroll',
-            'collections',
-          ],
+          items: ['invoices', 'expenses', 'exchangeRates', 'collections'],
         },
         { group: 'groups.analytics', items: ['reports', 'statistics'] },
       ],
       bottom: [],
+    })
+  })
+
+  it('shows payroll to ACCOUNTING', () => {
+    const finance = shape('ACCOUNTING').main.find(
+      (e) => typeof e === 'object' && e.group === 'groups.finance'
+    )
+    expect(finance).toMatchObject({
+      items: expect.arrayContaining(['payroll']),
     })
   })
 
@@ -61,6 +64,7 @@ describe('route manifest', () => {
       r.roles,
     ])
     expect(guarded).toEqual([
+      ['/payroll', ['ADMIN', 'ACCOUNTING']],
       ['/codebooks', ['ADMIN']],
       ['/users', ['ADMIN']],
     ])
