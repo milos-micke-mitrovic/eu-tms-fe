@@ -28,7 +28,7 @@ export function PageHeader({ title, action, tabs }: PageHeaderProps) {
       {/* min-h-9 keeps the title row the same height whether or not an action
           button (h-9) is present, so the title sits at a consistent position. */}
       <div className="flex flex-col gap-3 sm:min-h-9 sm:flex-row sm:items-center sm:justify-between">
-        <H3>{title}</H3>
+        <H3 as="h1">{title}</H3>
         {action}
       </div>
       {tabs}

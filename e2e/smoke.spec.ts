@@ -50,9 +50,9 @@ for (const user of SMOKE_USERS) {
         const finalPath = new URL(page.url()).pathname
         if (allowed) {
           expect(finalPath).toBe(route.path)
-          // Page title (PageHeader) rendered, i.e. the page didn't crash or stay blank.
+          // Page title (PageHeader's h1) rendered, i.e. the page didn't crash or stay blank.
           await expect(
-            page.getByRole('main').getByRole('heading').first()
+            page.getByRole('main').getByRole('heading', { level: 1 })
           ).toBeVisible()
         } else {
           expect(finalPath).not.toBe(route.path)

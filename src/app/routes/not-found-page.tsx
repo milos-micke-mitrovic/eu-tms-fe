@@ -14,7 +14,7 @@ export function NotFoundPage() {
         <div className="text-primary mb-6 text-[120px] leading-none font-bold tracking-tighter opacity-20">
           404
         </div>
-        <Body className="mb-2 text-xl font-semibold">
+        <Body as="h1" className="mb-2 text-xl font-semibold">
           {t('notFound.message')}
         </Body>
         <Caption className="text-muted-foreground mb-8 max-w-sm">

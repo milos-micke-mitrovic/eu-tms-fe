@@ -1,3 +1,4 @@
+import { APP_VERSION } from '@/shared/monitoring/monitoring'
 import { useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
@@ -131,7 +132,7 @@ export function LoginPage() {
                 {t('common:app.name')}
               </H4>
               <Caption className="text-primary-foreground/50 font-mono">
-                v0.1.0
+                v{APP_VERSION}
               </Caption>
             </div>
           </div>
@@ -179,7 +180,10 @@ export function LoginPage() {
         <div className="bg-background w-full max-w-[420px] rounded-2xl border p-8 shadow-xl dark:border-white/10 dark:shadow-[0_8px_40px_rgba(255,255,255,0.06)]">
           {/* Welcome */}
           <div className="mb-8">
-            <Body className="text-foreground text-2xl font-bold tracking-tight">
+            <Body
+              as="h1"
+              className="text-foreground text-2xl font-bold tracking-tight"
+            >
               {t('login.title')}
             </Body>
             <BodySmall className="text-muted-foreground mt-2">
