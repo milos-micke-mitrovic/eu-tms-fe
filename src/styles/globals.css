@@ -3,6 +3,14 @@
 @import './variables/index.css';
 
 /*
+ * `dark:` utilities follow the app's theme toggle (the `.dark` class on <html>,
+ * see theme-provider.tsx), not the OS setting. Without this, Tailwind v4 uses
+ * prefers-color-scheme, so dark: styles were applied on the light theme for
+ * users whose OS is dark (and missing on the dark theme for OS-light users).
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
  * Tailwind Theme Configuration
  * Maps CSS variables to Tailwind color utilities
  */
