@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 import { httpClient } from './http-client'
-import { AUTH_STORAGE_KEY } from '@/shared/utils'
+import { AUTH_STORAGE_KEY } from '@/shared/utils/constants'
 
 // Types
 export type DocumentType = 'company' | 'driver' | 'vehicle' | 'trailer' | 'user'

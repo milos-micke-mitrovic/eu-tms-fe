@@ -1,7 +1,7 @@
 import { MessageSquareText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/ui/button'
-import { useAuth } from '@/features/auth'
+import { useAuth } from '@/app/providers/auth-provider'
 import { buildFeedbackMailto } from '@/shared/utils/feedback-mailto'
 import { APP_VERSION, GIT_COMMIT } from '@/shared/monitoring/monitoring'
 

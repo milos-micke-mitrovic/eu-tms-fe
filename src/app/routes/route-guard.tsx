@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Navigate, useLocation } from 'react-router-dom'
-import { useAuth, getDefaultRoute } from '@/features/auth'
+import { useAuth } from '@/app/providers/auth-provider'
+import { getDefaultRoute } from '@/features/auth/utils'
 import type { User } from '@/features/auth/types'
 
 type RouteGuardProps = {

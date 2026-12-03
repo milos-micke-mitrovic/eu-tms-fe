@@ -7,7 +7,7 @@ import {
   useRef,
   type ReactNode,
 } from 'react'
-import { AUTH_STORAGE_KEY } from '@/shared/utils'
+import { AUTH_STORAGE_KEY } from '@/shared/utils/constants'
 import { decodeJwt, jwtPayloadToUser } from '@/features/auth/utils'
 import { refreshAccessToken } from '@/features/auth/api'
 import { router } from '@/app/routes/router'

@@ -1,4 +1,4 @@
-import { AUTH_STORAGE_KEY } from '@/shared/utils'
+import { AUTH_STORAGE_KEY } from '@/shared/utils/constants'
 import { refreshAccessToken } from '@/features/auth/api'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api'

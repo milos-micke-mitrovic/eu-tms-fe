@@ -12,7 +12,8 @@ import { DashboardLayout } from '@/app/layouts/dashboard-layout'
 import { NotFoundPage } from './not-found-page'
 import { ErrorBoundary } from './error-boundary'
 import { Spinner } from '@/shared/ui/spinner'
-import { useAuth, getDefaultRoute } from '@/features/auth'
+import { useAuth } from '@/app/providers/auth-provider'
+import { getDefaultRoute } from '@/features/auth/utils'
 import { reportError } from '@/shared/monitoring/monitoring'
 
 // Pages outside the dashboard layout (sidebar pages live in route-manifest.ts)

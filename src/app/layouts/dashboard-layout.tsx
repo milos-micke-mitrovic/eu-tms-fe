@@ -10,7 +10,8 @@ import { NotificationBell } from '@/features/notifications/components/notificati
 import { LanguageSwitcher } from '@/shared/components/language-switcher'
 import { ThemeToggle } from '@/shared/components/theme-toggle'
 import { FeedbackButton } from '@/shared/components/feedback-button'
-import { useAuth, isSuperAdmin } from '@/features/auth'
+import { useAuth } from '@/app/providers/auth-provider'
+import { isSuperAdmin } from '@/features/auth/utils'
 
 export function DashboardLayout() {
   const { user } = useAuth()

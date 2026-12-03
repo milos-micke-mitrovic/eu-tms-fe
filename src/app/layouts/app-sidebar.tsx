@@ -21,12 +21,9 @@ import {
   useSidebar,
 } from '@/shared/ui/sidebar'
 import { H4, Label, Caption, BodySmall } from '@/shared/ui/typography'
-import {
-  useAuth,
-  useLogout,
-  getUserDisplayName,
-  getUserInitials,
-} from '@/features/auth'
+import { useAuth } from '@/app/providers/auth-provider'
+import { useLogout } from '@/features/auth/api'
+import { getUserDisplayName, getUserInitials } from '@/features/auth/utils'
 import {
   APP_ROUTES,
   buildNav,

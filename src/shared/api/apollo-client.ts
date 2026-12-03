@@ -1,9 +1,14 @@
-import { ApolloClient, InMemoryCache, createHttpLink, ApolloLink } from '@apollo/client'
+import {
+  ApolloClient,
+  InMemoryCache,
+  createHttpLink,
+  ApolloLink,
+} from '@apollo/client'
 import { setContext } from '@apollo/client/link/context'
 import { onError } from '@apollo/client/link/error'
 import { CombinedGraphQLErrors } from '@apollo/client/errors'
 import { toast } from 'sonner'
-import { AUTH_STORAGE_KEY } from '@/shared/utils'
+import { AUTH_STORAGE_KEY } from '@/shared/utils/constants'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || '/api'
 
