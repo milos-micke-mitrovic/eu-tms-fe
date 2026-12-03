@@ -12,7 +12,7 @@ import { Inbox } from 'lucide-react'
 import { BodySmall } from '@/shared/ui/typography'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { ExpandableChartCard, useChartExpanded } from '@/shared/components'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatAxisNumber } from '@/shared/utils'
 import type { ExpenseSummaryItem } from '../types'
 
 const MONTHS: Record<string, string> = {
@@ -55,7 +55,7 @@ function TrendBarChart({
       <BarChart data={chartData}>
         <CartesianGrid strokeDasharray="3 3" />
         <XAxis dataKey="name" />
-        <YAxis tickFormatter={(v) => `${(v / 1000).toFixed(0)}K`} />
+        <YAxis tickFormatter={formatAxisNumber} />
         <Tooltip
           cursor={false}
           content={({ active, payload }) => {

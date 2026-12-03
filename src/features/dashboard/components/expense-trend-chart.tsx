@@ -11,7 +11,7 @@ import {
 import { BodySmall } from '@/shared/ui/typography'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { ExpandableChartCard } from '@/shared/components'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatAxisNumber } from '@/shared/utils'
 import type { DashboardData } from '../api/use-dashboard'
 
 const MONTH_NAMES_SR: Record<string, string> = {
@@ -36,12 +36,6 @@ function formatMonth(month: string): string {
     return `${MONTH_NAMES_SR[parts[1]] ?? parts[1]} ${parts[0]}`
   }
   return month
-}
-
-function formatYAxis(value: number): string {
-  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`
-  if (value >= 1_000) return `${(value / 1_000).toFixed(0)}k`
-  return String(value)
 }
 
 type ExpenseTrendChartProps = {
@@ -80,7 +74,7 @@ export function ExpenseTrendChart({ data }: ExpenseTrendChartProps) {
           tick={{ fontSize: 12 }}
         />
         <YAxis
-          tickFormatter={formatYAxis}
+          tickFormatter={formatAxisNumber}
           axisLine={false}
           tickLine={false}
           tick={{ fontSize: 12 }}

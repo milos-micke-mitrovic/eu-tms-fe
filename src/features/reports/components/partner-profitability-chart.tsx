@@ -9,7 +9,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatAxisNumber } from '@/shared/utils'
 import { ExpandableChartCard } from '@/shared/components'
 import { useProfitabilityByPartner } from '../api/use-statistics'
 import { Skeleton } from '@/shared/ui/skeleton'
@@ -58,12 +58,7 @@ export function PartnerProfitabilityChart({
               tickLine={false}
             />
             <YAxis
-              tickFormatter={(value: number) => {
-                if (value >= 1_000_000)
-                  return `${(value / 1_000_000).toFixed(1)}M`
-                if (value >= 1_000) return `${(value / 1_000).toFixed(0)}k`
-                return String(value)
-              }}
+              tickFormatter={formatAxisNumber}
               axisLine={false}
               tickLine={false}
               tick={{ fontSize: 12 }}

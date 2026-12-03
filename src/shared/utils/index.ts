@@ -19,6 +19,7 @@ export {
   formatDecimal,
   formatPercent,
   NUMBER_LOCALE,
+  formatAxisNumber,
 } from './format-number'
 export { downloadFile } from './download-file'
 export { downloadDocument } from './download-document'

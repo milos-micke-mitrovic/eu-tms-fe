@@ -9,7 +9,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatAxisNumber } from '@/shared/utils'
 import { ExpandableChartCard } from '@/shared/components'
 import { useMonthlyPnl } from '../api/use-advanced-stats'
 import { Skeleton } from '@/shared/ui/skeleton'
@@ -76,13 +76,7 @@ export function MonthlyPnlChart({ from, to }: MonthlyPnlChartProps) {
               tick={{ fontSize: 12 }}
             />
             <YAxis
-              tickFormatter={(value: number) => {
-                if (Math.abs(value) >= 1_000_000)
-                  return `${(value / 1_000_000).toFixed(1)}M`
-                if (Math.abs(value) >= 1_000)
-                  return `${(value / 1_000).toFixed(0)}k`
-                return String(value)
-              }}
+              tickFormatter={formatAxisNumber}
               axisLine={false}
               tickLine={false}
               tick={{ fontSize: 12 }}

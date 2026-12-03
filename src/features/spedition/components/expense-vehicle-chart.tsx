@@ -12,7 +12,7 @@ import { Inbox } from 'lucide-react'
 import { BodySmall } from '@/shared/ui/typography'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { ExpandableChartCard, useChartExpanded } from '@/shared/components'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatAxisNumber } from '@/shared/utils'
 import type { ExpenseSummaryItem } from '../types'
 
 type ExpenseVehicleChartProps = {
@@ -33,10 +33,7 @@ function VehicleBarChart({
     >
       <BarChart data={chartData} layout="vertical" margin={{ left: 20 }}>
         <CartesianGrid strokeDasharray="3 3" horizontal={false} />
-        <XAxis
-          type="number"
-          tickFormatter={(v) => `${(v / 1000).toFixed(0)}K`}
-        />
+        <XAxis type="number" tickFormatter={formatAxisNumber} />
         <YAxis
           type="category"
           dataKey="name"

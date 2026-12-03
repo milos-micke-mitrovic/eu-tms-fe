@@ -44,3 +44,17 @@ export function formatPercent(
   const formatted = formatDecimal(value, digits)
   return formatted === '—' ? formatted : `${formatted}%`
 }
+
+/**
+ * Short chart-axis label: `550`, `1,6k`, `2k`, `1,3M` (Serbian decimal comma,
+ * at most one decimal, no trailing `,0`). One decimal keeps neighbouring ticks
+ * distinct (`toFixed(0)` turned 1.612 and 2.150 both into "2k").
+ */
+export function formatAxisNumber(value: number): string {
+  const abs = Math.abs(value)
+  const short = (n: number) =>
+    getFormatter({ maximumFractionDigits: 1 }).format(n)
+  if (abs >= 1_000_000) return `${short(value / 1_000_000)}M`
+  if (abs >= 1_000) return `${short(value / 1_000)}k`
+  return short(value)
+}

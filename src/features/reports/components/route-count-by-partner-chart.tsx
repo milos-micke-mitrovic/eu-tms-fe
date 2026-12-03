@@ -10,7 +10,7 @@ import {
   Legend,
   ResponsiveContainer,
 } from 'recharts'
-import { formatCurrency } from '@/shared/utils'
+import { formatCurrency, formatAxisNumber } from '@/shared/utils'
 import { ExpandableChartCard } from '@/shared/components'
 import { useRouteCountByPartner } from '../api/use-advanced-stats'
 import { Skeleton } from '@/shared/ui/skeleton'
@@ -18,12 +18,6 @@ import { Skeleton } from '@/shared/ui/skeleton'
 type RouteCountByPartnerChartProps = {
   from: string
   to: string
-}
-
-function formatCompact(value: number): string {
-  if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`
-  if (value >= 1_000) return `${(value / 1_000).toFixed(0)}k`
-  return String(value)
 }
 
 export function RouteCountByPartnerChart({
@@ -75,7 +69,7 @@ export function RouteCountByPartnerChart({
             <YAxis
               yAxisId="right"
               orientation="right"
-              tickFormatter={formatCompact}
+              tickFormatter={formatAxisNumber}
               axisLine={false}
               tickLine={false}
               tick={{ fontSize: 12 }}
