@@ -39,7 +39,8 @@ function DayColumn({
   onAddEntry: (date: string) => void
 }) {
   const { t } = useTranslation('tachograph')
-  const dayLabel = format(parseISO(date), 'EEE')
+  // Through formatDate so the weekday follows the UI language (srLatn / enUS).
+  const dayLabel = formatDate(date, 'EEE')
   const dateLabel = format(parseISO(date), 'dd.MM')
   const hasViolations = entry?.violations && entry.violations.length > 0
 
