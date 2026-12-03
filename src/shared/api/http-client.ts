@@ -113,8 +113,11 @@ async function handleResponse<T>(
   response: Response,
   retryFn?: () => Promise<Response>
 ): Promise<T> {
-  // Handle 401/403 (Unauthorized/Forbidden) - try to refresh token
-  if ((response.status === 401 || response.status === 403) && retryFn) {
+  // 401 = missing/expired/invalid token (the backend's JwtAuthFilter): refresh
+  // once and retry. 403 is a real permission denial - refreshing can't fix it,
+  // and doing so rotated tokens on every forbidden action and logged the user
+  // out if the refresh call hit the auth rate limit.
+  if (response.status === 401 && retryFn) {
     const refreshed = await attemptTokenRefresh()
     if (refreshed) {
       // Retry the original request with new token
@@ -197,16 +200,21 @@ export const httpClient = {
     formData: FormData,
     options: RequestOptions = {}
   ): Promise<T> {
-    const headers = new Headers()
-    if (!options.skipAuth) {
-      const token = getAuthToken()
-      if (token) headers.set('Authorization', `Bearer ${token}`)
+    // Built per attempt so the retry after a token refresh sends the new
+    // token (it used to resend the expired one).
+    const formHeaders = () => {
+      const headers = new Headers()
+      if (!options.skipAuth) {
+        const token = getAuthToken()
+        if (token) headers.set('Authorization', `Bearer ${token}`)
+      }
+      return headers
     }
 
     const makeRequest = () =>
       fetch(`${API_BASE_URL}${endpoint}`, {
         method: 'POST',
-        headers,
+        headers: formHeaders(),
         body: formData,
         signal: options.signal,
       })
