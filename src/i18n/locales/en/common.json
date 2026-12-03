@@ -228,5 +228,16 @@
   },
   "badges": {
     "new": "New"
+  },
+  "feedback": {
+    "button": "Send feedback",
+    "subject": "EU TMS – feedback",
+    "bodyIntro": "Describe the problem or suggestion (what you did, what you expected, what happened):",
+    "page": "Page",
+    "version": "Version",
+    "browser": "Browser",
+    "screen": "Screen",
+    "window": "window",
+    "role": "Role"
   }
 }

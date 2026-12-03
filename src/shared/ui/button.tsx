@@ -56,11 +56,24 @@ function Button({
     prefixIcon?: React.ReactNode
     suffixIcon?: React.ReactNode
   }) {
-  const Comp = asChild ? Slot : 'button'
   const isDisabled = disabled || loading
 
+  // Slot needs exactly one child, so asChild renders the child as-is
+  // (no spinner / prefix / suffix icons).
+  if (asChild) {
+    return (
+      <Slot
+        data-slot="button"
+        className={cn(buttonVariants({ variant, size, className }))}
+        {...props}
+      >
+        {children}
+      </Slot>
+    )
+  }
+
   return (
-    <Comp
+    <button
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
       disabled={isDisabled}
@@ -69,7 +82,7 @@ function Button({
       {loading ? <Spinner size="sm" className="text-current" /> : prefixIcon}
       {children}
       {suffixIcon}
-    </Comp>
+    </button>
   )
 }
 

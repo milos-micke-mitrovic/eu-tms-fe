@@ -228,5 +228,16 @@
   },
   "badges": {
     "new": "Novo"
+  },
+  "feedback": {
+    "button": "Pošalji povratnu informaciju",
+    "subject": "EU TMS – povratna informacija",
+    "bodyIntro": "Opišite problem ili predlog (šta ste radili, šta ste očekivali, šta se desilo):",
+    "page": "Stranica",
+    "version": "Verzija",
+    "browser": "Pregledač",
+    "screen": "Ekran",
+    "window": "prozor",
+    "role": "Uloga"
   }
 }

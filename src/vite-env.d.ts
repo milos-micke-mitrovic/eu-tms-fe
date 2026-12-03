@@ -8,6 +8,8 @@ interface ImportMetaEnv {
   readonly VITE_SENTRY_DSN?: string
   /** Sentry environment name; defaults to the Vite mode. */
   readonly VITE_SENTRY_ENVIRONMENT?: string
+  /** Recipient of the header "Send feedback" email; the button is hidden when unset. */
+  readonly VITE_FEEDBACK_EMAIL?: string
   /** Injected at build time by vite.config.ts. */
   readonly VITE_APP_VERSION?: string
   readonly VITE_GIT_COMMIT?: string

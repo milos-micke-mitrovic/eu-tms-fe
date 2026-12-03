@@ -9,6 +9,7 @@ import { RouteGuard } from '@/app/routes/route-guard'
 import { NotificationBell } from '@/features/notifications/components/notification-bell'
 import { LanguageSwitcher } from '@/shared/components/language-switcher'
 import { ThemeToggle } from '@/shared/components/theme-toggle'
+import { FeedbackButton } from '@/shared/components/feedback-button'
 import { useAuth, isSuperAdmin } from '@/features/auth'
 
 export function DashboardLayout() {
@@ -27,6 +28,7 @@ export function DashboardLayout() {
           <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
             <SidebarTrigger />
             <div className="ml-auto flex items-center gap-1">
+              <FeedbackButton />
               <ThemeToggle />
               <LanguageSwitcher />
               <NotificationBell />
