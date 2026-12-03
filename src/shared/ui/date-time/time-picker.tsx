@@ -114,10 +114,13 @@ function TimePicker({
     [step, use24Hour, t]
   )
 
-  // Sync input value with prop
-  React.useEffect(() => {
+  // Re-sync the text when the value prop changes (React's "adjust state on
+  // prop change" pattern: during render, not in an effect).
+  const [syncedValue, setSyncedValue] = React.useState(value)
+  if (value !== syncedValue) {
+    setSyncedValue(value)
     setInputValue(value || '')
-  }, [value])
+  }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const formatted = formatTimeInput(e.target.value)

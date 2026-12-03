@@ -107,6 +107,9 @@ export function ExpenseForm({
   }, [expense, form])
 
   useEffect(() => {
+    // Reset the form (react-hook-form) and the rate helpers when the edited
+    // expense changes; runs once per open, not a render loop.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     handleReset()
   }, [handleReset])
 
@@ -175,6 +178,8 @@ export function ExpenseForm({
   // Fetch rate on initial load if editing with a non-RSD currency
   useEffect(() => {
     if (expense?.currency && expense.currency !== 'RSD') {
+      // Data fetch on open; its loading flag is the only synchronous update.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       fetchRate(expense.currency)
     }
     // Only run on expense change, not on every fetchRate ref change

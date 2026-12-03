@@ -202,6 +202,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // Schedule proactive refresh whenever token changes
   useEffect(() => {
     if (state.token && state.refreshToken) {
+      // scheduleRefresh only sets a timer or starts an async refresh; no state
+      // is set before its first await, so this can't cascade renders.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       scheduleRefresh(state.token, state.refreshToken)
     }
     return clearRefreshTimer

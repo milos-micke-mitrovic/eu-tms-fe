@@ -51,7 +51,7 @@ function MonthCaption({
   }
 
   return (
-    <div className="flex items-center justify-between w-full px-1">
+    <div className="flex w-full items-center justify-between px-1">
       {/* Previous month button */}
       <button
         type="button"
@@ -59,7 +59,7 @@ function MonthCaption({
         disabled={!previousMonth}
         className={cn(
           buttonVariants({ variant: 'outline' }),
-          'size-7 bg-transparent p-0 opacity-50 hover:opacity-100 cursor-pointer disabled:cursor-not-allowed disabled:opacity-30'
+          'size-7 cursor-pointer bg-transparent p-0 opacity-50 hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-30'
         )}
         aria-label={t('calendar.previousMonth')}
       >
@@ -72,7 +72,7 @@ function MonthCaption({
           <select
             value={displayMonth}
             onChange={handleMonthChange}
-            className="appearance-none text-sm font-medium bg-transparent pr-5 cursor-pointer outline-none hover:text-primary focus:text-primary"
+            className="hover:text-primary focus:text-primary cursor-pointer appearance-none bg-transparent pr-5 text-sm font-medium outline-none"
             aria-label={t('calendar.selectMonth')}
           >
             {MONTH_KEYS.map((monthKey, index) => (
@@ -81,13 +81,13 @@ function MonthCaption({
               </option>
             ))}
           </select>
-          <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 size-3.5 opacity-50 pointer-events-none" />
+          <ChevronDown className="pointer-events-none absolute top-1/2 right-0 size-3.5 -translate-y-1/2 opacity-50" />
         </div>
         <div className="relative">
           <select
             value={displayYear}
             onChange={handleYearChange}
-            className="appearance-none text-sm font-medium bg-transparent pr-5 cursor-pointer outline-none hover:text-primary focus:text-primary"
+            className="hover:text-primary focus:text-primary cursor-pointer appearance-none bg-transparent pr-5 text-sm font-medium outline-none"
             aria-label={t('calendar.selectYear')}
           >
             {years.map((year) => (
@@ -96,7 +96,7 @@ function MonthCaption({
               </option>
             ))}
           </select>
-          <ChevronDown className="absolute right-0 top-1/2 -translate-y-1/2 size-3.5 opacity-50 pointer-events-none" />
+          <ChevronDown className="pointer-events-none absolute top-1/2 right-0 size-3.5 -translate-y-1/2 opacity-50" />
         </div>
       </div>
 
@@ -107,7 +107,7 @@ function MonthCaption({
         disabled={!nextMonth}
         className={cn(
           buttonVariants({ variant: 'outline' }),
-          'size-7 bg-transparent p-0 opacity-50 hover:opacity-100 cursor-pointer disabled:cursor-not-allowed disabled:opacity-30'
+          'size-7 cursor-pointer bg-transparent p-0 opacity-50 hover:opacity-100 disabled:cursor-not-allowed disabled:opacity-30'
         )}
         aria-label={t('calendar.nextMonth')}
       >
@@ -150,7 +150,8 @@ function Calendar({
         classNames={{
           months: 'flex flex-col sm:flex-row gap-2',
           month: 'flex flex-col gap-4',
-          month_caption: 'flex justify-center pt-1 relative items-center w-full',
+          month_caption:
+            'flex justify-center pt-1 relative items-center w-full',
           caption_label: 'text-sm font-medium',
           month_grid: 'w-full border-collapse',
           weekdays: 'flex',

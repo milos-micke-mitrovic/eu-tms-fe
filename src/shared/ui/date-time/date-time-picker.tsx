@@ -116,11 +116,15 @@ function DateTimePicker({
     dateValue ? format(dateValue, 'HH:mm') : ''
   )
 
-  React.useEffect(() => {
+  // Re-sync the text when the value prop changes (React's "adjust state on
+  // prop change" pattern: during render, not in an effect).
+  const [syncedValue, setSyncedValue] = React.useState(value)
+  if (value !== syncedValue) {
+    setSyncedValue(value)
     const parsed = parseValue(value)
     setInputValue(formatForDisplay(parsed))
     setTimeInputValue(parsed ? format(parsed, 'HH:mm') : '')
-  }, [value])
+  }
 
   const emitChange = (date: Date | undefined) => {
     if (returnFormat === 'iso' && date) {

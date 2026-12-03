@@ -89,6 +89,7 @@ src/
 - `RESOURCE_SYNC` in `@/shared/api/sync.ts` is the **only** place that lists which Apollo operations / TanStack keys a resource's writes refresh (only active Apollo queries are refetched). Never call `apolloClient.refetchQueries` / `invalidateQueries` from features
 - Every Apollo `useQuery` passes both generics: `useQuery<GetXQuery, GetXQueryVariables>`
 - Apollo `errorPolicy: 'all'` — partial data renders despite field errors
+- `@apollo/client` is pinned to `~4.1.x`: 4.3 requires declaring that default (`DeclareDefaultOptions`), which types every result as partial (`DeepPartial`) — ~165 type errors to work through before upgrading
 - Mutation errors auto-toast via global QueryClient `onError`
 
 ## Conventions

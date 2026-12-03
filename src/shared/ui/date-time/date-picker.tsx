@@ -102,10 +102,13 @@ function DatePicker({
   )
   const inputRef = React.useRef<HTMLInputElement>(null)
 
-  // Sync input value with prop
-  React.useEffect(() => {
+  // Re-sync the text when the value prop changes (React's "adjust state on
+  // prop change" pattern: during render, not in an effect).
+  const [syncedValue, setSyncedValue] = React.useState(value)
+  if (value !== syncedValue) {
+    setSyncedValue(value)
     setInputValue(formatForDisplay(parseValue(value)))
-  }, [value])
+  }
 
   const emitChange = (date: Date | undefined) => {
     if (returnFormat === 'iso' && date) {
