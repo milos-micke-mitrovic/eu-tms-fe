@@ -6,6 +6,7 @@ import { Button, IconButton } from '../button'
 import { Caption } from '../typography'
 import { Spinner } from '../spinner'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../overlay/tooltip'
+import { activateOnKey } from '@/shared/utils/a11y'
 
 type FileUploadProps = {
   /** Current file name(s) to display */
@@ -196,7 +197,9 @@ export function FileUpload({
                 <FileText className="text-muted-foreground h-4 w-4 shrink-0" />
                 <Tooltip delayDuration={500}>
                   <TooltipTrigger asChild>
-                    <span className="text-sm max-w-[150px] truncate">{name}</span>
+                    <span className="max-w-[150px] truncate text-sm">
+                      {name}
+                    </span>
                   </TooltipTrigger>
                   <TooltipContent>{name}</TooltipContent>
                 </Tooltip>
@@ -206,7 +209,9 @@ export function FileUpload({
                     variant="ghost"
                     size="xs"
                     icon={<X className="h-3.5 w-3.5" />}
-                    onClick={(e) => handleRemove(e, multiple ? index : undefined)}
+                    onClick={(e) =>
+                      handleRemove(e, multiple ? index : undefined)
+                    }
                     aria-label={t('fileUpload.removeFile')}
                     className="text-muted-foreground hover:text-foreground -mr-1"
                   />
@@ -231,6 +236,10 @@ export function FileUpload({
       {fileInput}
       <div
         onClick={handleClick}
+        role="button"
+        tabIndex={disabled ? -1 : 0}
+        aria-disabled={disabled || undefined}
+        onKeyDown={(e) => activateOnKey(e, handleClick)}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
@@ -251,7 +260,7 @@ export function FileUpload({
             <Caption>{t('fileUpload.uploading')}</Caption>
           </div>
         ) : fileNames.length > 0 ? (
-          <div className="flex flex-col gap-2 w-full">
+          <div className="flex w-full flex-col gap-2">
             {fileNames.map((name, index) => (
               <div key={index} className="flex items-center gap-3">
                 <div className="bg-muted rounded-lg p-2">
@@ -259,7 +268,7 @@ export function FileUpload({
                 </div>
                 <Tooltip delayDuration={500}>
                   <TooltipTrigger asChild>
-                    <span className="text-sm font-medium truncate flex-1 min-w-0">
+                    <span className="min-w-0 flex-1 truncate text-sm font-medium">
                       {name}
                     </span>
                   </TooltipTrigger>
@@ -271,14 +280,18 @@ export function FileUpload({
                     variant="outline"
                     size="sm"
                     icon={<X className="h-4 w-4" />}
-                    onClick={(e) => handleRemove(e, multiple ? index : undefined)}
+                    onClick={(e) =>
+                      handleRemove(e, multiple ? index : undefined)
+                    }
                     aria-label={t('fileUpload.removeFile')}
                   />
                 )}
               </div>
             ))}
-            <Caption className="text-center mt-1">
-              {multiple ? t('fileUpload.clickToAddMore') : t('fileUpload.clickToReplace')}
+            <Caption className="mt-1 text-center">
+              {multiple
+                ? t('fileUpload.clickToAddMore')
+                : t('fileUpload.clickToReplace')}
             </Caption>
           </div>
         ) : (
@@ -292,7 +305,7 @@ export function FileUpload({
                   ? t('fileUpload.dropFiles', { count: multiple ? 2 : 1 })
                   : t('fileUpload.clickToUpload', { count: multiple ? 2 : 1 })}
               </Caption>
-              {hint && <Caption className="block mt-0.5">{hint}</Caption>}
+              {hint && <Caption className="mt-0.5 block">{hint}</Caption>}
             </div>
           </>
         )}

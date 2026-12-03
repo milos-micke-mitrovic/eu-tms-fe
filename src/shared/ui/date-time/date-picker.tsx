@@ -96,6 +96,7 @@ function DatePicker({
 }: DatePickerProps) {
   const { t } = useTranslation('common')
   const [open, setOpen] = React.useState(false)
+  const popupId = React.useId()
   const dateValue = parseValue(value)
   const [inputValue, setInputValue] = React.useState(
     formatForDisplay(dateValue)
@@ -211,6 +212,7 @@ function DatePicker({
               role="combobox"
               aria-haspopup="dialog"
               aria-expanded={open}
+              aria-controls={popupId}
               ref={inputRef}
               type="text"
               inputMode="numeric"
@@ -239,6 +241,7 @@ function DatePicker({
           </div>
         </PopoverTrigger>
         <PopoverContent
+          id={popupId}
           className="w-auto p-0"
           align="start"
           onOpenAutoFocus={(e) => e.preventDefault()}

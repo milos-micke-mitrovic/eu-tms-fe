@@ -63,7 +63,9 @@ function RowActionsMenu<T>({
   ].filter((a) => !a.visible || a.visible(row))
 
   return (
-    // Keep clicks inside the menu from triggering the row's onRowClick.
+    // Keep clicks inside the menu from triggering the row's onRowClick. Not
+    // itself interactive: the real control is the menu button inside.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <div onClick={(e) => e.stopPropagation()}>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>

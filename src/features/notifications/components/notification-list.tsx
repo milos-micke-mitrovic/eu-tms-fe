@@ -5,6 +5,7 @@ import { BodySmall, Caption } from '@/shared/ui/typography'
 import { formatRelative } from '@/shared/utils'
 import { useMarkAsRead } from '../api/use-notifications'
 import type { Notification, NotificationType } from '../types'
+import { activateOnKey } from '@/shared/utils/a11y'
 
 const typeIcon: Record<NotificationType, typeof AlertTriangle> = {
   DOCUMENT_EXPIRING_7: AlertTriangle,
@@ -44,6 +45,9 @@ export function NotificationList({ notifications }: NotificationListProps) {
               n.read ? 'opacity-60' : 'bg-muted/20'
             }`}
             onClick={() => !n.read && markAsRead.mutate(n.id)}
+            onKeyDown={(e) =>
+              activateOnKey(e, () => !n.read && markAsRead.mutate(n.id))
+            }
             role="button"
             tabIndex={0}
           >

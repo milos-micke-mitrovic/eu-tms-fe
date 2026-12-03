@@ -99,6 +99,7 @@ function TimePicker({
 }: TimePickerProps) {
   const { t } = useTranslation('common')
   const [open, setOpen] = React.useState(false)
+  const popupId = React.useId()
   const [inputValue, setInputValue] = React.useState(value || '')
   const inputRef = React.useRef<HTMLInputElement>(null)
   const listRef = React.useRef<HTMLDivElement>(null)
@@ -210,6 +211,7 @@ function TimePicker({
               role="combobox"
               aria-haspopup="dialog"
               aria-expanded={open}
+              aria-controls={popupId}
               ref={inputRef}
               type="text"
               inputMode="numeric"
@@ -238,6 +240,7 @@ function TimePicker({
           </div>
         </PopoverTrigger>
         <PopoverContent
+          id={popupId}
           className="w-32 p-1"
           align="start"
           onOpenAutoFocus={(e) => e.preventDefault()}

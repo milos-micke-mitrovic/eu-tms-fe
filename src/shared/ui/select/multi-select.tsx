@@ -108,6 +108,8 @@ function MultiSelect({
         <button
           type="button"
           id={selectId}
+          // aria-controls is added by Radix PopoverTrigger at runtime.
+          // eslint-disable-next-line jsx-a11y/role-has-required-aria-props
           role="combobox"
           // A combobox is not named by its content: use the visible label (via
           // id) when there is one, else aria-label / the placeholder.

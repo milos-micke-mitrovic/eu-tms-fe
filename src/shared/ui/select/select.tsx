@@ -121,6 +121,8 @@ function Select({
         <button
           type="button"
           id={selectId}
+          // aria-controls is added by Radix PopoverTrigger at runtime.
+          // eslint-disable-next-line jsx-a11y/role-has-required-aria-props
           role="combobox"
           // A combobox is not named by its content: use the visible label (via
           // id) when there is one, else aria-label / the placeholder.
@@ -152,6 +154,10 @@ function Select({
           )}
           <div className="flex items-center gap-1">
             {showClearButton && (
+              // Mouse shortcut inside the trigger (deliberately not tabbable:
+              // it would nest a control in the combobox); keyboard users
+              // clear via the open list.
+              // eslint-disable-next-line jsx-a11y/click-events-have-key-events
               <span
                 role="button"
                 tabIndex={-1}

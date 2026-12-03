@@ -16,6 +16,7 @@ import {
   useDeleteNotification,
 } from '../api/use-notifications'
 import type { Notification } from '../types'
+import { activateOnKey } from '@/shared/utils/a11y'
 
 function NotificationItem({ notification }: { notification: Notification }) {
   const { t } = useTranslation('navigation')
@@ -35,7 +36,10 @@ function NotificationItem({ notification }: { notification: Notification }) {
 
   return (
     <div
+      role="button"
+      tabIndex={0}
       onClick={handleClick}
+      onKeyDown={(e) => activateOnKey(e, handleClick)}
       className={`group relative w-full cursor-pointer border-b p-3 text-left last:border-0 ${
         notification.read ? 'opacity-60' : 'bg-muted/30'
       }`}

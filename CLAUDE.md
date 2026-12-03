@@ -116,6 +116,7 @@ src/
 20. Wide tables: mark low-priority columns with `meta: { hideBelow: 'xl' | '2xl' }` so they hide on narrower screens (DataTable still scrolls horizontally as a fallback)
 21. Enum values (statuses, types, roles) are never rendered raw — use the existing i18n label maps (e.g. `fleet:documents.vehicleTypes.*`) with `defaultValue` as fallback
 22. App shell (`src/app/**`, anything statically imported by `main.tsx`) imports shared UI from concrete modules (`@/shared/ui/button`), not barrels, to keep lazy-only code out of the entry chunk
+23. Accessibility: `pnpm lint` includes `eslint-plugin-jsx-a11y` (recommended). A clickable non-button element needs `role="button"`, `tabIndex={0}` and `onKeyDown={(e) => activateOnKey(e, action)}` (`@/shared/utils/a11y`); prefer a real `<button>`. The e2e axe check (`e2e/a11y.spec.ts`) fails on critical violations
 
 ## Routes & Sidebar
 

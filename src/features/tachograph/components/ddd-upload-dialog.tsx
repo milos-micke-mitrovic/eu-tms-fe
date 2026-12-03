@@ -19,6 +19,7 @@ import { useDrivers } from '@/features/fleet/api/use-drivers'
 import { usePreviewDdd, useImportDdd } from '../api'
 import { ACTIVITY_COLORS } from '../constants'
 import type { DddParseResult, DddImportResult } from '../types'
+import { activateOnKey } from '@/shared/utils/a11y'
 
 type DddUploadDialogProps = {
   open: boolean
@@ -144,6 +145,11 @@ export function DddUploadDialog({
               onDrop={handleDrop}
               onDragOver={(e) => e.preventDefault()}
               onClick={() => fileInputRef.current?.click()}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) =>
+                activateOnKey(e, () => fileInputRef.current?.click())
+              }
               className="border-muted-foreground/30 hover:border-primary flex cursor-pointer flex-col items-center gap-3 rounded-lg border-2 border-dashed p-8 transition-colors"
             >
               <Upload className="text-muted-foreground size-8" />

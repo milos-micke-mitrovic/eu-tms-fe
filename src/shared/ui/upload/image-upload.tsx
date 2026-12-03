@@ -4,6 +4,7 @@ import { Upload, X, ImageIcon } from 'lucide-react'
 import { cn } from '@/shared/utils'
 import { Button, IconButton } from '../button'
 import { Caption } from '../typography'
+import { activateOnKey } from '@/shared/utils/a11y'
 
 type ImageUploadProps = {
   value?: string | null
@@ -139,6 +140,10 @@ export function ImageUpload({
         <div className="relative">
           <div
             onClick={handleClick}
+            role="button"
+            tabIndex={disabled ? -1 : 0}
+            aria-disabled={disabled || undefined}
+            onKeyDown={(e) => activateOnKey(e, handleClick)}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
