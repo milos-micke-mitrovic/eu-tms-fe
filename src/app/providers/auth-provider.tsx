@@ -12,6 +12,7 @@ import { decodeJwt, jwtPayloadToUser } from '@/features/auth/utils'
 import { refreshAccessToken } from '@/features/auth/api'
 import { router } from '@/app/routes/router'
 import type { User, AuthState } from '@/features/auth/types'
+import { setMonitoringUser } from '@/shared/monitoring/monitoring'
 
 type StoredAuth = {
   user: User
@@ -168,6 +169,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     [clearRefreshTimer, attemptProactiveRefresh]
   )
+
+  // Tag error reports with who hit them (id/role/tenant only, no name or email)
+  useEffect(() => {
+    const u = state.user
+    setMonitoringUser(
+      u ? { id: u.id, role: u.role, tenantId: u.tenantId } : null
+    )
+  }, [state.user])
 
   // Listen for custom events from http-client
   useEffect(() => {

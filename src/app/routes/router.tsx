@@ -1,6 +1,11 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
-import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom'
+import {
+  createBrowserRouter,
+  Navigate,
+  Outlet,
+  useRouteError,
+} from 'react-router-dom'
 import { RouteGuard } from './route-guard'
 import { APP_ROUTES } from './route-manifest'
 import { DashboardLayout } from '@/app/layouts/dashboard-layout'
@@ -8,6 +13,7 @@ import { NotFoundPage } from './not-found-page'
 import { ErrorBoundary } from './error-boundary'
 import { Spinner } from '@/shared/ui/spinner'
 import { useAuth, getDefaultRoute } from '@/features/auth'
+import { reportError } from '@/shared/monitoring/monitoring'
 
 // Pages outside the dashboard layout (sidebar pages live in route-manifest.ts)
 const LoginPage = lazy(() =>
@@ -54,6 +60,10 @@ function LazyPage({ children }: { children: React.ReactNode }) {
 
 function RouterErrorFallback() {
   const { t } = useTranslation('common')
+  const error = useRouteError()
+  useEffect(() => {
+    reportError(error, { source: 'router' })
+  }, [error])
   return (
     <div className="flex min-h-screen flex-col items-center justify-center p-6 text-center">
       <div className="text-primary mb-6 text-[80px] leading-none font-bold opacity-20">

@@ -3,6 +3,26 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 import { visualizer } from 'rollup-plugin-visualizer'
+import { execSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+
+// Commit the build was made from: hosting env vars first (no .git there on some
+// hosts), then the local checkout. Used as the Sentry release and app version.
+function gitCommit(): string {
+  const fromEnv =
+    process.env.VITE_GIT_COMMIT ??
+    process.env.VERCEL_GIT_COMMIT_SHA ??
+    process.env.RENDER_GIT_COMMIT ??
+    process.env.GITHUB_SHA
+  if (fromEnv) return fromEnv.slice(0, 7)
+  try {
+    return execSync('git rev-parse --short HEAD', { stdio: 'pipe' })
+      .toString()
+      .trim()
+  } catch {
+    return 'unknown'
+  }
+}
 
 const VENDOR_CHUNK_PACKAGES: Record<string, string[]> = {
   'vendor-react': [
@@ -38,6 +58,12 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
 
   return {
+    define: {
+      'import.meta.env.VITE_APP_VERSION': JSON.stringify(
+        JSON.parse(readFileSync('./package.json', 'utf8')).version
+      ),
+      'import.meta.env.VITE_GIT_COMMIT': JSON.stringify(gitCommit()),
+    },
     plugins: [
       react(),
       tailwindcss(),

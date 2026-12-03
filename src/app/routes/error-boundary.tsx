@@ -1,8 +1,9 @@
-import { Component, type ReactNode } from 'react'
+import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react'
 import { Button } from '@/shared/ui/button'
 import { Body, Caption } from '@/shared/ui/typography'
+import { reportError } from '@/shared/monitoring/monitoring'
 
 type ErrorFallbackProps = {
   error: Error | null
@@ -75,6 +76,13 @@ export class ErrorBoundary extends Component<
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
     return { hasError: true, error }
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    reportError(error, {
+      componentStack: info.componentStack ?? undefined,
+      source: 'error-boundary',
+    })
   }
 
   handleRetry = () => {

@@ -7,14 +7,19 @@ import '@fontsource-variable/inter'
 import { i18nReady } from '@/i18n'
 import '@/lib/zod-i18n'
 import '@/styles/globals.css'
+import { initMonitoring } from '@/shared/monitoring/monitoring'
+import { ErrorBoundary } from '@/app/routes/error-boundary'
 
 // Render only once the active language is loaded so t() is synchronous everywhere.
-void i18nReady.finally(() =>
+// Error reporting starts in parallel (a no-op without VITE_SENTRY_DSN).
+void Promise.allSettled([i18nReady, initMonitoring()]).finally(() =>
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
-      <AppProviders>
-        <RouterProvider router={router} />
-      </AppProviders>
+      <ErrorBoundary>
+        <AppProviders>
+          <RouterProvider router={router} />
+        </AppProviders>
+      </ErrorBoundary>
     </StrictMode>
   )
 )
