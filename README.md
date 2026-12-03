@@ -1,0 +1,29 @@
+# EU TMS — Dashboard
+
+Dispatcher / accounting / admin web app for EU TMS. Developer guide: [CLAUDE.md](./CLAUDE.md).
+
+```
+pnpm install
+cp .env.example .env
+pnpm dev          # http://localhost:7445 (backend on :8080, see ../eu-tms-be)
+```
+
+## Checks
+
+`pnpm lint`, `pnpm typecheck`, `pnpm test:unit` and `pnpm build` run in CI (`.github/workflows`).
+
+## E2E smoke test (local only)
+
+`pnpm test:e2e` logs in as the demo dispatcher (`marko@demo.rs`) and the tenant admin, opens every
+sidebar page and fails on console errors, uncaught exceptions, API responses ≥ 400, a missing page
+title or a wrong role redirect. It also checks that list state (search, open drawer) survives a reload.
+Screenshots of every page are in the HTML report (`pnpm exec playwright show-report`).
+
+It runs against the **real local stack**, so it is not part of CI (CI has no backend):
+
+1. `cd ../eu-tms-be && docker compose up -d` (dev profile, seeds the demo data)
+2. `pnpm test:e2e` (reuses a running `pnpm dev`, or starts one)
+
+Needs Google Chrome installed. The admin password is never stored in this repo: set
+`E2E_ADMIN_PASSWORD`, otherwise it is read at runtime from the backend checkout next to this one.
+Other overrides: `E2E_BASE_URL`, `E2E_API_URL`, `E2E_ADMIN_EMAIL`, `TEST_USER_EMAIL`, `TEST_USER_PASSWORD`.

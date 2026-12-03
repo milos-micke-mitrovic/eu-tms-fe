@@ -27,6 +27,7 @@ pnpm build          # Type check (tsc -b) + production build (vite build)
 pnpm test:unit      # Unit tests (200+, no BE needed)
 pnpm test:api       # Integration tests (73+, needs BE on localhost:8080)
 pnpm test:all       # All tests combined
+pnpm test:e2e       # Playwright smoke test of every page (needs local docker BE; not in CI) — see README
 pnpm lint           # ESLint (runs in CI, must be clean)
 pnpm typecheck      # tsc -b --noEmit (runs in CI)
 pnpm codegen        # Regenerate types from BE schema → src/generated/graphql.ts

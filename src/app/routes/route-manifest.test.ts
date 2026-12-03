@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { APP_ROUTES, buildNav, isNavGroup } from './route-manifest'
+import { SMOKE_ROUTES } from '../../../e2e/routes'
 
 function shape(role: string | undefined) {
   const nav = buildNav(APP_ROUTES, role)
@@ -19,6 +20,14 @@ describe('route manifest', () => {
     expect(new Set(paths).size).toBe(paths.length)
     const keys = APP_ROUTES.map((r) => r.key)
     expect(new Set(keys).size).toBe(keys.length)
+  })
+
+  it('matches the page list the e2e smoke test opens', () => {
+    expect(SMOKE_ROUTES).toEqual(
+      APP_ROUTES.map((r) =>
+        r.roles ? { path: r.path, roles: r.roles } : { path: r.path }
+      )
+    )
   })
 
   it('builds the sidebar for a dispatcher (no admin or payroll entries)', () => {
