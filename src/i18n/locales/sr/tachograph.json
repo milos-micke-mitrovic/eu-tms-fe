@@ -124,7 +124,7 @@
     "driverAutoMatched": "Vozač automatski prepoznat sa kartice."
   },
   "dashboard": {
-    "title": "Dashboard",
+    "title": "Kontrolna tabla",
     "dateRange": "Period",
     "monthlyDriving": "Mesečna vožnja po vozaču",
     "compliance": "Usklađenost",

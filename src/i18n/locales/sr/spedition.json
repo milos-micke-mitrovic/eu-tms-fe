@@ -75,7 +75,7 @@
     "exchangeRate": "Kurs ({{currency}} → RSD)",
     "exchangeRateUnavailable": "Kurs nije dostupan — unesite ručno",
     "manualRate": "Ručno",
-    "autoRate": "Auto",
+    "autoRate": "Automatski",
     "categories": {
       "FUEL": "Gorivo",
       "TOLL_DOMESTIC": "Putarina (domaća)",
