@@ -83,7 +83,8 @@
   --sidebar-ring: hsl(var(--brand-primary));
 
   /* Overlay */
-  --overlay: hsl(0 0% 0% / 0.5);
+  /* Light enough that the blur behind dialogs/drawers reads as frosted glass */
+  --overlay: hsl(0 0% 0% / 0.3);
 }
 
 .dark {
@@ -149,5 +150,5 @@
   --sidebar-border: hsl(var(--brand-neutral-800));
   --sidebar-ring: hsl(173 80% 45%);
 
-  --overlay: hsl(0 0% 0% / 0.85);
+  --overlay: hsl(0 0% 0% / 0.45);
 }
