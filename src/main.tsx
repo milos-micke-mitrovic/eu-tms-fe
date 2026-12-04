@@ -9,6 +9,7 @@ import '@/lib/zod-i18n'
 import '@/styles/globals.css'
 import { initMonitoring } from '@/shared/monitoring/monitoring'
 import { ErrorBoundary } from '@/app/routes/error-boundary'
+import { RouteProgressBar } from '@/shared/ui/route-progress-bar'
 
 // Render only once the active language is loaded so t() is synchronous everywhere.
 // Error reporting starts in parallel (a no-op without VITE_SENTRY_DSN).
@@ -17,6 +18,7 @@ void Promise.allSettled([i18nReady, initMonitoring()]).finally(() =>
     <StrictMode>
       <ErrorBoundary>
         <AppProviders>
+          <RouteProgressBar />
           <RouterProvider router={router} />
         </AppProviders>
       </ErrorBoundary>

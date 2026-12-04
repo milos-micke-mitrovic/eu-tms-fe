@@ -15,24 +15,27 @@ import { TruckLoader } from '@/shared/ui/truck-loader'
 import { useAuth } from '@/app/providers/auth-provider'
 import { getDefaultRoute } from '@/features/auth/utils'
 import { reportError } from '@/shared/monitoring/monitoring'
+import { trackRouteLoad } from '@/shared/utils/route-loading'
 
 // Pages outside the dashboard layout (sidebar pages live in route-manifest.ts)
 const LoginPage = lazy(() =>
-  import('@/features/auth/pages/login-page').then((m) => ({
+  trackRouteLoad(import('@/features/auth/pages/login-page')).then((m) => ({
     default: m.LoginPage,
   }))
 )
 
 const TenantsPage = lazy(() =>
-  import('@/features/tenants/pages/tenants-page').then((m) => ({
+  trackRouteLoad(import('@/features/tenants/pages/tenants-page')).then((m) => ({
     default: m.TenantsPage,
   }))
 )
 
 const TenantLayout = lazy(() =>
-  import('@/features/tenants/layouts/tenant-layout').then((m) => ({
-    default: m.TenantLayout,
-  }))
+  trackRouteLoad(import('@/features/tenants/layouts/tenant-layout')).then(
+    (m) => ({
+      default: m.TenantLayout,
+    })
+  )
 )
 
 // Redirects to the user's default route based on role

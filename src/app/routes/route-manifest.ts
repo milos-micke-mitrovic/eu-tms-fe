@@ -21,6 +21,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import type { User } from '@/features/auth/types'
+import { trackRouteLoad } from '@/shared/utils/route-loading'
 
 /**
  * Single source of truth for the pages inside the dashboard layout: the router
@@ -37,7 +38,9 @@ function lazyPage<M extends Record<string, unknown>>(
   load: () => Promise<M>,
   name: keyof M & string
 ): LazyExoticComponent<ComponentType> {
-  return lazy(() => load().then((m) => ({ default: m[name] as ComponentType })))
+  return lazy(() =>
+    trackRouteLoad(load()).then((m) => ({ default: m[name] as ComponentType }))
+  )
 }
 
 export const NAV_GROUPS = {
