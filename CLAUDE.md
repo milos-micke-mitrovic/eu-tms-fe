@@ -191,7 +191,7 @@ httpClient prepends `VITE_API_URL` — endpoints are `/vehicles`, `/auth/login` 
 
 ## Deployment
 
-Manual, on one server (nginx serves `dist/`, proxies `/api` + `/graphql` to the backend). Full guide, incl. server access: `../info/DEPLOYMENT.md` (workspace notes, not in git). This repo is **public**: never commit server addresses, logins or tokens.
+Manual, on one small server (nginx serves `dist/`, proxies `/api` + `/graphql` to the backend). Build locally and upload `dist/`; never build on the server (no swap: a build can get the backend or database killed). Full guide, incl. server access: `../info/DEPLOYMENT.md` (workspace notes, not in git). This repo is **public**: never commit server addresses, logins or tokens.
 
 ## Known BE Bugs (flagged to colleague)
 

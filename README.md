@@ -11,9 +11,10 @@ pnpm dev          # http://localhost:7445 (backend on :8080, see ../eu-tms-be)
 ## Deploy
 
 Production is one server where nginx serves this app's `dist/` and proxies `/api` and `/graphql` to the
-backend. There is no CI/CD: on the server, `git pull && pnpm install --frozen-lockfile && pnpm build`.
+backend. There is no CI/CD. **Build locally** (`pnpm build`; the server is too small to build safely), upload
+`dist/` next to the live one and swap it in, then `git pull` on the server so its source matches.
 `.env.production` (committed) sets `VITE_API_URL=/api` and the Sentry DSN; Sentry source-map upload
-settings go in the server's gitignored `.env.production.local`.
+settings (`SENTRY_AUTH_TOKEN` / `SENTRY_ORG` / `SENTRY_PROJECT`) are exported in the shell that builds, never committed.
 Server address, access and the full procedure: `info/DEPLOYMENT.md` in the team workspace
 (kept out of this repo because it is public).
 
