@@ -12,6 +12,9 @@ const notificationKeys = {
     [...notificationKeys.all, 'list', page, size] as const,
 }
 
+/** How often the bell and the notifications page check for new ones. */
+export const NOTIFICATIONS_POLL_MS = 60_000
+
 export function useNotifications(page: number = 0, size: number = 20) {
   return useQuery({
     queryKey: notificationKeys.list(page, size),
@@ -20,6 +23,11 @@ export function useNotifications(page: number = 0, size: number = 20) {
         `/notifications?page=${page}&size=${size}`
       ),
     retry: false,
+    // Dispatchers have no live stream (SSE is driver-only), so poll. TanStack
+    // pauses this while the tab is in the background, and refetches when the
+    // dispatcher comes back to it (focus refetch is off app-wide).
+    refetchInterval: NOTIFICATIONS_POLL_MS,
+    refetchOnWindowFocus: true,
   })
 }
 
