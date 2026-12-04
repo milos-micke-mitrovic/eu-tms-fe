@@ -29,7 +29,27 @@
     "codebooks": "Šifarnici"
   },
   "notifications": {
-    "markAllRead": "Označi sve kao pročitano"
+    "markAllRead": "Označi sve kao pročitano",
+    "markRead": "Označi kao pročitano",
+    "open": "Otvori",
+    "showAll": "Prikaži sva obaveštenja",
+    "empty": "Nema obaveštenja",
+    "emptyDescription": "Ovde će se pojaviti upozorenja o dokumentima i dozvolama koji ističu.",
+    "notification": "Obaveštenje",
+    "received": "Primljeno",
+    "unread": "Nepročitano",
+    "selectAll": "Izaberi sva na strani",
+    "selectRow": "Izaberi obaveštenje",
+    "selected": "Izabrano: {{count}}",
+    "clearSelection": "Poništi izbor",
+    "deleteSelected": "Obriši izabrana",
+    "bulkLimit": "Najviše {{max}} odjednom",
+    "deleteTitle": "Obrisati obaveštenje?",
+    "deleteDescription": "Obaveštenje „{{title}}“ biće obrisano.",
+    "bulkDeleteTitle": "Obrisati izabrana obaveštenja?",
+    "bulkDeleteDescription": "Biće obrisano obaveštenja: {{count}}.",
+    "bulkDone": "Gotovo: {{count}}",
+    "bulkFailed": "Nije uspelo: {{count}}. Pokušajte ponovo."
   },
   "breadcrumbs": {
     "home": "Početna"

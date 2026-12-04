@@ -5,6 +5,7 @@ export type SmokeRole = 'ADMIN' | 'SPEDITER' | 'ACCOUNTING'
 
 export const SMOKE_ROUTES: { path: string; roles?: SmokeRole[] }[] = [
   { path: '/dashboard' },
+  { path: '/notifications' },
   { path: '/routes' },
   { path: '/partners' },
   { path: '/permits' },

@@ -55,7 +55,7 @@ src/
 │   ├── finance/    # Invoices, exchange rates
 │   ├── fleet/      # Vehicles, drivers, trailers + documents
 │   ├── fuel/       # Fuel tanks, transactions
-│   ├── notifications/ # Bell popover in header
+│   ├── notifications/ # Sidebar bell popover (latest 10) + /notifications page (bulk read/delete); click → `notificationTarget()`
 │   ├── partners/   # Clients, suppliers
 │   ├── permits/    # Transport permits (CEMT, bilateral)
 │   ├── reports/    # PDF/Excel downloads + statistics/profitability charts

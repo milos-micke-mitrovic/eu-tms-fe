@@ -1,6 +1,7 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 import {
   LayoutDashboard,
+  Bell,
   ClipboardList,
   Receipt,
   Truck,
@@ -74,6 +75,17 @@ export const APP_ROUTES: AppRoute[] = [
     page: lazyPage(
       () => import('@/features/dashboard/pages/dashboard-page'),
       'DashboardPage'
+    ),
+  },
+  // Full list behind the sidebar bell ("Show all"); not a nav entry itself.
+  {
+    path: '/notifications',
+    key: 'notifications',
+    icon: Bell,
+    nav: false,
+    page: lazyPage(
+      () => import('@/features/notifications/pages/notifications-page'),
+      'NotificationsPage'
     ),
   },
   // ── Spedition ──

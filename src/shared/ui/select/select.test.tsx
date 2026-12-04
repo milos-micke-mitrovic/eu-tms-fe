@@ -32,12 +32,9 @@ describe('Select', () => {
       />
     )
     await userEvent.click(screen.getByText('20'))
-    expect(screen.getByRole('combobox')).toHaveAttribute(
-      'aria-expanded',
+    expect(screen.getByRole('combobox').getAttribute('aria-expanded')).toBe(
       'true'
     )
-    expect(
-      await screen.findByRole('option', { name: '50' })
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('option', { name: '50' })).toBeTruthy()
   })
 })

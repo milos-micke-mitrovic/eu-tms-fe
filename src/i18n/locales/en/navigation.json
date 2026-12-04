@@ -29,7 +29,27 @@
     "codebooks": "Codebooks"
   },
   "notifications": {
-    "markAllRead": "Mark all as read"
+    "markAllRead": "Mark all as read",
+    "markRead": "Mark as read",
+    "open": "Open",
+    "showAll": "Show all notifications",
+    "empty": "No notifications",
+    "emptyDescription": "Warnings about expiring documents and permits will show up here.",
+    "notification": "Notification",
+    "received": "Received",
+    "unread": "Unread",
+    "selectAll": "Select all on this page",
+    "selectRow": "Select notification",
+    "selected": "Selected: {{count}}",
+    "clearSelection": "Clear selection",
+    "deleteSelected": "Delete selected",
+    "bulkLimit": "At most {{max}} at a time",
+    "deleteTitle": "Delete notification?",
+    "deleteDescription": "The notification “{{title}}” will be deleted.",
+    "bulkDeleteTitle": "Delete the selected notifications?",
+    "bulkDeleteDescription": "Notifications to delete: {{count}}.",
+    "bulkDone": "Done: {{count}}",
+    "bulkFailed": "Failed: {{count}}. Please try again."
   },
   "breadcrumbs": {
     "home": "Home"
