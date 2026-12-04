@@ -109,6 +109,28 @@ describe('useCrudPage', () => {
     expect(result.current.form).toMatchObject({ open: true, item: rows[0] })
   })
 
+  it('closing a form opened from the drawer brings the drawer back', () => {
+    const { result, search } = setup('/x?id=a')
+    act(() => result.current.detail.edit())
+    act(() => result.current.form.close())
+    expect(result.current.form.open).toBe(false)
+    expect(search()).toBe('?id=a')
+    expect(result.current.detail.item).toEqual(rows[0])
+  })
+
+  it('closing a form opened from the table does not open a drawer', () => {
+    const { result, search } = setup('/x?id=a')
+    act(() => result.current.detail.edit())
+    act(() => result.current.form.close())
+    act(() => result.current.detail.close())
+    // Row-menu edit / create: no drawer to return to.
+    act(() => result.current.form.openEdit(rows[1]))
+    act(() => result.current.form.close())
+    act(() => result.current.form.openCreate())
+    act(() => result.current.form.close())
+    expect(search()).toBe('')
+  })
+
   it('formById: edit from a deep-linked drawer opens the form by id', () => {
     const { result } = setup('/x?id=zzz', { formById: true })
     act(() => result.current.detail.edit())

@@ -107,7 +107,7 @@ export function RoutesPage() {
         open={!!crud.detail.id}
         onClose={crud.detail.close}
         routeId={crud.detail.id}
-        onEdit={crud.form.openEdit}
+        onEdit={crud.detail.edit}
       />
       <ConfirmDialog {...crud.deleteDialogProps} />
     </div>

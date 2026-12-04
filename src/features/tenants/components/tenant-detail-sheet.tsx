@@ -38,7 +38,7 @@ export function TenantDetailSheet({
       <SheetContent className="overflow-y-auto sm:max-w-lg">
         <SheetHeader
           actions={
-            <Button variant="outline" size="sm" onClick={onEdit}>
+            <Button variant="outline" size="sm" onClick={() => onEdit?.()}>
               <Pencil className="mr-1 size-3.5" />
               {t('common:actions.edit')}
             </Button>

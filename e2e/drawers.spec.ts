@@ -64,3 +64,37 @@ for (const route of SMOKE_ROUTES) {
     expect(problems).toEqual([])
   })
 }
+
+// Edit from a drawer swaps it for the form; closing the form (✕, nothing
+// saved) must bring the same drawer back instead of dropping to the table.
+for (const path of ['/routes', '/vehicles', '/partners']) {
+  test(`${path}: closing edit from a drawer returns to the drawer`, async ({
+    page,
+  }) => {
+    await page.goto(path, { waitUntil: 'domcontentloaded' })
+    await page.waitForTimeout(2000)
+    await page
+      .locator('main table tbody tr')
+      .filter({ hasNot: page.locator('[data-slot=skeleton]') })
+      .first()
+      .click({ position: { x: 30, y: 10 } })
+    const title = page.getByRole('dialog').locator('[data-slot=sheet-title]')
+    // Wait for the record to load (the title is "..." until then).
+    await expect(title.first()).not.toHaveText(/^(\.\.\.)?$/)
+    const recordTitle = await title.first().innerText()
+
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /izmeni|edit/i })
+      .first()
+      .click()
+    await expect(title.first()).not.toHaveText(recordTitle)
+    await page
+      .getByRole('dialog')
+      .getByRole('button', { name: /zatvori|close/i })
+      .first()
+      .click()
+
+    await expect(title.first()).toHaveText(recordTitle)
+  })
+}

@@ -98,7 +98,15 @@ export function useCrudPage<T extends Identified, F extends FilterSchema>(
     closeDetailId()
   }, [closeDetailId, state.detailId, detailItem])
 
+  // An edit started from a detail drawer returns to that drawer when the form
+  // closes (saved or cancelled), so ✕ goes one step back instead of dropping
+  // the user at the table.
+  const [returnToDetailId, setReturnToDetailId] = useState<
+    string | number | null
+  >(null)
+
   const openCreate = useCallback(() => {
+    setReturnToDetailId(null)
     setEditing(null)
     setEditingId(null)
     setFormOpen(true)
@@ -116,7 +124,11 @@ export function useCrudPage<T extends Identified, F extends FilterSchema>(
     setFormOpen(false)
     setEditing(null)
     setEditingId(null)
-  }, [])
+    if (returnToDetailId != null) {
+      openDetailId(returnToDetailId)
+      setReturnToDetailId(null)
+    }
+  }, [returnToDetailId, openDetailId])
 
   // ── Delete ──
   const [deleteTarget, setDeleteTarget] = useState<T | null>(null)
@@ -197,16 +209,23 @@ export function useCrudPage<T extends Identified, F extends FilterSchema>(
       item: detailItem,
       open: openDetail,
       close: closeDetail,
-      /** Close the drawer and open the edit form for its row. */
-      edit: () => {
-        if (detailItem) {
-          openEdit(detailItem)
+      /**
+       * Swap the drawer for the edit form of its row. Closing the form
+       * (saved or cancelled) brings the drawer back. A drawer that loaded
+       * the full record can pass it as `row`.
+       */
+      edit: (row?: T) => {
+        setReturnToDetailId(state.detailId)
+        const target = row ?? detailItem
+        if (target) {
+          openEdit(target)
         } else if (formById && state.detailId != null) {
           setEditing(null)
           setEditingId(state.detailId)
           setFormOpen(true)
           closeDetailId()
         } else {
+          setReturnToDetailId(null)
           closeDetailId()
         }
       },
