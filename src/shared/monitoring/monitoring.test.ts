@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   initMonitoring,
   isMonitoringEnabled,
@@ -26,6 +26,10 @@ describe('scrubUrl', () => {
 })
 
 describe('without a DSN', () => {
+  // A developer's .env.local may set a real DSN; Vite loads it in tests too.
+  beforeEach(() => vi.stubEnv('VITE_SENTRY_DSN', ''))
+  afterEach(() => vi.unstubAllEnvs())
+
   it('is disabled and every call is a safe no-op', async () => {
     expect(isMonitoringEnabled()).toBe(false)
     await expect(initMonitoring()).resolves.toBeUndefined()
