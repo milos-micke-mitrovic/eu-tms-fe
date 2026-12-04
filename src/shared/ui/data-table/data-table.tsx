@@ -26,7 +26,7 @@ import {
 import { Spinner } from '../spinner'
 import { BodySmall, Caption } from '../typography'
 import { DataTablePagination } from './data-table-pagination'
-import { columnVisibilityClass } from './column-meta'
+import { columnPin, columnPinClass, columnVisibilityClass } from './column-meta'
 
 /** Falls back to `row.id` when the page doesn't pass `getRowId`. */
 function defaultRowId(row: unknown): string | number | undefined {
@@ -68,6 +68,20 @@ type DataTableProps<TData, TValue> = {
   getRowName?: (row: TData) => string
   /** Accessible label for the table */
   'aria-label'?: string
+}
+
+/**
+ * True for a plain click on the row itself. Clicks on controls inside the row
+ * (buttons, links, inputs, menus) and clicks bubbling from portals (a menu or
+ * dialog opened from the row: React propagates those through the row even
+ * though they are elsewhere in the DOM) must not open the row's drawer.
+ */
+export function isRowClick(e: React.MouseEvent<HTMLElement>): boolean {
+  const target = e.target as Element | null
+  if (!target || !e.currentTarget.contains(target)) return false
+  return !target.closest(
+    'button, a, input, select, textarea, label, [role="menuitem"], [role="checkbox"], [role="switch"], [data-no-row-click]'
+  )
 }
 
 export function DataTable<TData, TValue>({
@@ -203,11 +217,15 @@ export function DataTable<TData, TValue>({
           <TableHeader className="bg-background sticky top-0 z-10">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header) => (
+                {headerGroup.headers.map((header, index) => (
                   <TableHead
                     key={header.id}
-                    className={columnVisibilityClass(
-                      header.column.columnDef.meta
+                    className={cn(
+                      columnVisibilityClass(header.column.columnDef.meta),
+                      columnPinClass(
+                        columnPin(header.column.columnDef.meta, index),
+                        'head'
+                      )
                     )}
                   >
                     {header.isPlaceholder
@@ -229,7 +247,10 @@ export function DataTable<TData, TValue>({
                   {columns.map((column, j) => (
                     <TableCell
                       key={`skeleton-${i}-${j}`}
-                      className={columnVisibilityClass(column.meta)}
+                      className={cn(
+                        columnVisibilityClass(column.meta),
+                        columnPinClass(columnPin(column.meta, j), 'cell')
+                      )}
                     >
                       <Skeleton className="h-4 w-full" />
                     </TableCell>
@@ -257,21 +278,31 @@ export function DataTable<TData, TValue>({
                     key={row.id}
                     data-state={row.getIsSelected() && 'selected'}
                     className={cn(
+                      // --row-bg mirrors the row's background so frozen
+                      // cells (opaque) can show the same colour.
+                      'hover:[--row-bg:color-mix(in_oklab,var(--muted)_50%,transparent)]',
                       onRowClick && 'hover:bg-muted/50 cursor-pointer',
                       isHighlighted &&
                         !fading &&
-                        'bg-primary/15 ring-primary/30 ring-1 ring-inset',
+                        'bg-primary/15 ring-primary/30 ring-1 [--row-bg:color-mix(in_oklab,var(--primary)_15%,transparent)] ring-inset',
                       isHighlighted &&
                         fading &&
-                        'bg-primary/5 ring-primary/10 ring-1 transition-all duration-1000 ring-inset'
+                        'bg-primary/5 ring-primary/10 ring-1 transition-all duration-1000 [--row-bg:color-mix(in_oklab,var(--primary)_5%,transparent)] ring-inset'
                     )}
-                    onClick={() => onRowClick?.(row.original)}
+                    onClick={(e) => {
+                      if (!onRowClick || !isRowClick(e)) return
+                      onRowClick(row.original)
+                    }}
                   >
-                    {row.getVisibleCells().map((cell) => (
+                    {row.getVisibleCells().map((cell, index) => (
                       <TableCell
                         key={cell.id}
-                        className={columnVisibilityClass(
-                          cell.column.columnDef.meta
+                        className={cn(
+                          columnVisibilityClass(cell.column.columnDef.meta),
+                          columnPinClass(
+                            columnPin(cell.column.columnDef.meta, index),
+                            'cell'
+                          )
                         )}
                       >
                         {flexRender(

@@ -42,6 +42,8 @@ export function usePermitColumns({
       {
         accessorKey: 'permitType',
         header: sortableHeader(t('permitType')),
+        // The permit number (below) is the identifier that stays visible.
+        meta: { pin: false },
         cell: ({ row }) => {
           const type = row.original.permitType
           return (
@@ -66,6 +68,7 @@ export function usePermitColumns({
       {
         accessorKey: 'permitNumber',
         header: sortableHeader(t('number')),
+        meta: { pin: 'left' },
         cell: ({ row }) => (
           <BodySmall className="font-medium">
             {row.original.permitNumber}

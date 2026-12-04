@@ -110,5 +110,7 @@ export function actionsColumn<T>(
     cell: ({ row }) => <RowActionsMenu row={row.original} {...options} />,
     size: 50,
     enableSorting: false,
+    // Row actions stay reachable while a wide table scrolls sideways.
+    meta: { pin: 'right' },
   }
 }

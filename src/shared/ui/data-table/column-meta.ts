@@ -12,7 +12,46 @@ declare module '@tanstack/react-table' {
      * scrolls horizontally if it remains too wide.
      */
     hideBelow?: ColumnHideBreakpoint
+    /**
+     * Freeze the column while the table scrolls sideways (md and up).
+     * Default: the first column is frozen on the left (the record's
+     * identifier), and `actionsColumn` on the right. `false` opts out.
+     */
+    pin?: ColumnPin | false
   }
+}
+
+export type ColumnPin = 'left' | 'right'
+
+/** Effective pin of the column at `index` (see `ColumnMeta.pin`). */
+export function columnPin(
+  meta: { pin?: ColumnPin | false } | undefined,
+  index: number
+): ColumnPin | undefined {
+  if (meta?.pin === false) return undefined
+  if (meta?.pin) return meta.pin
+  return index === 0 ? 'left' : undefined
+}
+
+// Frozen cells must be opaque, yet show the row's hover/highlight colour:
+// rows publish it as --row-bg (see DataTable) and frozen cells paint it as an
+// image layer over the solid page background. Literal strings for Tailwind.
+const PIN_CLASS: Record<ColumnPin, { head: string; cell: string }> = {
+  left: {
+    head: 'md:sticky md:left-0 md:z-[2] bg-background md:shadow-[inset_-1px_0_0_var(--border)]',
+    cell: 'md:sticky md:left-0 md:z-[1] bg-background bg-[image:linear-gradient(var(--row-bg,transparent),var(--row-bg,transparent))] md:shadow-[inset_-1px_0_0_var(--border)]',
+  },
+  right: {
+    head: 'md:sticky md:right-0 md:z-[2] bg-background md:shadow-[inset_1px_0_0_var(--border)]',
+    cell: 'md:sticky md:right-0 md:z-[1] bg-background bg-[image:linear-gradient(var(--row-bg,transparent),var(--row-bg,transparent))] md:shadow-[inset_1px_0_0_var(--border)]',
+  },
+}
+
+export function columnPinClass(
+  pin: ColumnPin | undefined,
+  part: 'head' | 'cell'
+): string | undefined {
+  return pin ? PIN_CLASS[pin][part] : undefined
 }
 
 // Literal class strings so Tailwind generates them.
