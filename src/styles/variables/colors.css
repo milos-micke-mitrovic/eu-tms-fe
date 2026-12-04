@@ -63,6 +63,8 @@
   /* Border & Input */
   --border: hsl(var(--brand-neutral-200));
   --input: hsl(var(--brand-neutral-200));
+  /* Checkbox/radio outline: ≥ 3:1 against white (WCAG non-text contrast). */
+  --control: hsl(var(--brand-neutral-500));
   --ring: hsl(var(--brand-primary));
 
   /* Chart colors - for data visualization */
@@ -132,7 +134,11 @@
   ); /* red-400: the button red is only 3.5:1 as text here */
 
   --border: hsl(0 0% 18%);
-  --input: hsl(0 0% 18%);
+  /* Field borders sit on the 10% drawer/card surface: 18% (the divider
+   * grey) almost vanished there, so fields are a step lighter. */
+  --input: hsl(0 0% 30%);
+  /* Checkbox/radio outline: ≥ 3:1 against the card/drawer surface. */
+  --control: hsl(0 0% 45%);
   --ring: hsl(173 80% 45%);
 
   --chart-1: hsl(173 80% 45%);

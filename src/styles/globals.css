@@ -69,6 +69,7 @@
   /* Border & Input */
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-control: var(--control);
   --color-ring: var(--ring);
 
   /* Chart colors */
