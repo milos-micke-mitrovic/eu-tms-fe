@@ -8,6 +8,15 @@ cp .env.example .env
 pnpm dev          # http://localhost:7445 (backend on :8080, see ../eu-tms-be)
 ```
 
+## Deploy
+
+Production is one server where nginx serves this app's `dist/` and proxies `/api` and `/graphql` to the
+backend. There is no CI/CD: on the server, `git pull && pnpm install --frozen-lockfile && pnpm build`.
+`.env.production` (committed) sets `VITE_API_URL=/api` and the Sentry DSN; Sentry source-map upload
+settings go in the server's gitignored `.env.production.local`.
+Server address, access and the full procedure: `info/DEPLOYMENT.md` in the team workspace
+(kept out of this repo because it is public).
+
 ## Checks
 
 `pnpm lint`, `pnpm typecheck`, `pnpm test:unit` and `pnpm build` run in CI (`.github/workflows`).

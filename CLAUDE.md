@@ -183,6 +183,10 @@ Sentry project: `sky-hard/eu-tms-dashboard` (EU region, sky-hard.sentry.io). Its
 
 httpClient prepends `VITE_API_URL` — endpoints are `/vehicles`, `/auth/login` (without `/api` prefix).
 
+## Deployment
+
+Manual, on one server (nginx serves `dist/`, proxies `/api` + `/graphql` to the backend). Full guide, incl. server access: `../info/DEPLOYMENT.md` (workspace notes, not in git). This repo is **public**: never commit server addresses, logins or tokens.
+
 ## Known BE Bugs (flagged to colleague)
 
 - `POST /api/fuel-tanks/transactions` returns 500
