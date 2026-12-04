@@ -6,9 +6,109 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>EU TMS</title>
+    <!-- Boot screen until React mounts (replaced by createRoot). Same truck as
+         src/shared/ui/truck-loader.tsx; the app CSS isn't loaded yet, so the
+         styles are inline here. -->
+    <style>
+      .boot {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+      }
+      .boot svg {
+        color: #0d776b;
+      }
+      .boot .w {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: boot-w 0.6s linear infinite;
+        fill: #374151;
+      }
+      .boot .b {
+        animation: boot-b 0.3s ease-in-out infinite alternate;
+      }
+      .boot .r {
+        animation: boot-r 0.5s linear infinite;
+        fill: #9ca3af;
+      }
+      .boot .win {
+        fill: #fff;
+        opacity: 0.9;
+      }
+      @keyframes boot-w {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes boot-b {
+        to {
+          transform: translateY(-0.75px);
+        }
+      }
+      @keyframes boot-r {
+        to {
+          transform: translateX(-24px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot .w,
+        .boot .b,
+        .boot .r {
+          animation: none;
+        }
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0a0a0a;
+        }
+        .boot svg {
+          color: #17cfb8;
+        }
+        .boot .w {
+          fill: #a3a3a3;
+        }
+        .boot .win {
+          fill: #0a0a0a;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot" role="status" aria-label="EU TMS">
+        <svg viewBox="0 0 120 64" width="120" height="64" aria-hidden="true">
+          <g class="b">
+            <rect
+              x="6"
+              y="12"
+              width="66"
+              height="30"
+              rx="3"
+              fill="currentColor"
+            />
+            <path
+              d="M76 20h18l12 12v10H76z"
+              fill="currentColor"
+              opacity="0.85"
+            />
+            <path class="win" d="M80 24h12l7 8H80z" />
+          </g>
+          <circle class="w" cx="22" cy="46" r="6" />
+          <circle class="w" cx="40" cy="46" r="6" />
+          <circle class="w" cx="92" cy="46" r="6" />
+          <g class="r">
+            <rect x="0" y="58" width="12" height="2" rx="1" />
+            <rect x="24" y="58" width="12" height="2" rx="1" />
+            <rect x="48" y="58" width="12" height="2" rx="1" />
+            <rect x="72" y="58" width="12" height="2" rx="1" />
+            <rect x="96" y="58" width="12" height="2" rx="1" />
+            <rect x="120" y="58" width="12" height="2" rx="1" />
+            <rect x="144" y="58" width="12" height="2" rx="1" />
+          </g>
+        </svg>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

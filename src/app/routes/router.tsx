@@ -11,7 +11,7 @@ import { APP_ROUTES } from './route-manifest'
 import { DashboardLayout } from '@/app/layouts/dashboard-layout'
 import { NotFoundPage } from './not-found-page'
 import { ErrorBoundary } from './error-boundary'
-import { Spinner } from '@/shared/ui/spinner'
+import { TruckLoader } from '@/shared/ui/truck-loader'
 import { useAuth } from '@/app/providers/auth-provider'
 import { getDefaultRoute } from '@/features/auth/utils'
 import { reportError } from '@/shared/monitoring/monitoring'
@@ -45,7 +45,7 @@ function DefaultRedirect() {
 function PageLoadingFallback() {
   return (
     <div className="flex min-h-[400px] items-center justify-center">
-      <Spinner size="lg" />
+      <TruckLoader />
     </div>
   )
 }

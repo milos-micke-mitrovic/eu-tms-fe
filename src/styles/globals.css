@@ -195,3 +195,51 @@
     cursor: pointer;
   }
 }
+
+/*
+ * Truck loader (TruckLoader component + the boot screen in index.html):
+ * wheels spin, the body bobs, lane markings scroll left. Still when the user
+ * prefers reduced motion.
+ */
+@layer components {
+  .truck-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .truck-loader__wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: truck-wheel 0.6s linear infinite;
+  }
+  .truck-loader__body {
+    animation: truck-bob 0.3s ease-in-out infinite alternate;
+  }
+  .truck-loader__road {
+    animation: truck-road 0.5s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .truck-loader__wheel,
+    .truck-loader__body,
+    .truck-loader__road {
+      animation: none;
+    }
+  }
+}
+
+@keyframes truck-wheel {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes truck-bob {
+  to {
+    transform: translateY(-0.75px);
+  }
+}
+@keyframes truck-road {
+  to {
+    transform: translateX(-24px);
+  }
+}
