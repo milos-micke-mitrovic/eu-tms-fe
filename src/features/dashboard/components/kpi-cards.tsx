@@ -59,7 +59,7 @@ export function KpiCards({ data }: KpiCardsProps) {
   const profitPositive = data.profitThisMonth >= 0
   const profitColor = profitPositive
     ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-    : 'bg-destructive/10 text-destructive'
+    : 'bg-destructive/10 text-destructive-text'
 
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -73,7 +73,7 @@ export function KpiCards({ data }: KpiCardsProps) {
         title={t('monthlyExpenses')}
         value={formatCurrency(data.monthlyExpenseTotal, 'RSD')}
         icon={TrendingDown}
-        color="bg-destructive/10 text-destructive"
+        color="bg-destructive/10 text-destructive-text"
       />
       <KpiCard
         title={t('monthlyRevenue')}

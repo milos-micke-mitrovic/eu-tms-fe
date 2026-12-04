@@ -233,7 +233,10 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <Label htmlFor={inputId} className={cn(error && 'text-destructive')}>
+          <Label
+            htmlFor={inputId}
+            className={cn(error && 'text-destructive-text')}
+          >
             {label}
           </Label>
         )}

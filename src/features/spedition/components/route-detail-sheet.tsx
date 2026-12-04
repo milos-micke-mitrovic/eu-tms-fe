@@ -573,7 +573,7 @@ export function RouteDetailSheet({
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="text-destructive size-7"
+                              className="text-destructive-text size-7"
                               onClick={() => setDeleteExpenseTarget(exp)}
                               aria-label={t('common:aria.deleteItem')}
                             >

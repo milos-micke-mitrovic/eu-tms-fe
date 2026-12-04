@@ -180,7 +180,7 @@ export function DddUploadDialog({
               </div>
             )}
             {previewMutation.isError && (
-              <BodySmall className="text-destructive">
+              <BodySmall className="text-destructive-text">
                 {t('ddd.parseError')}
               </BodySmall>
             )}
@@ -241,7 +241,7 @@ export function DddUploadDialog({
             <div>
               <Caption className="text-muted-foreground mb-1">
                 {t('ddd.selectDriver')}{' '}
-                <span className="text-destructive">*</span>
+                <span className="text-destructive-text">*</span>
               </Caption>
               <Select
                 options={driverOptions}
@@ -422,7 +422,7 @@ export function DddUploadDialog({
               {importResult.daysImported > 0 ? (
                 <CheckCircle2 className="size-8 text-green-500" />
               ) : (
-                <AlertTriangle className="text-destructive size-8" />
+                <AlertTriangle className="text-destructive-text size-8" />
               )}
               <BodySmall className="font-medium">
                 {t('ddd.step3Title')}
@@ -455,7 +455,7 @@ export function DddUploadDialog({
                   <Caption className="text-muted-foreground">
                     {t('ddd.errors')}
                   </Caption>
-                  <H4 className="text-destructive">
+                  <H4 className="text-destructive-text">
                     {importResult.daysWithErrors}
                   </H4>
                 </div>
@@ -492,7 +492,7 @@ export function DddUploadDialog({
               )
               if (totalViolations === 0) return null
               return (
-                <BodySmall className="text-destructive">
+                <BodySmall className="text-destructive-text">
                   {t('ddd.violationsDetected')}: {totalViolations}
                 </BodySmall>
               )

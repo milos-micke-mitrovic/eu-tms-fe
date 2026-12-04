@@ -168,10 +168,7 @@ export function CollectionRulesSettings() {
                   <Badge
                     color={
                       (typeCfg?.color as
-                        | 'info'
-                        | 'warning'
-                        | 'destructive'
-                        | 'muted') ?? 'muted'
+                        'info' | 'warning' | 'destructive' | 'muted') ?? 'muted'
                     }
                   >
                     {typeCfg
@@ -195,7 +192,7 @@ export function CollectionRulesSettings() {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="text-destructive size-7"
+                    className="text-destructive-text size-7"
                     onClick={() => deleteRule.mutate(rule.id)}
                     disabled={deleteRule.isPending}
                     aria-label={t('common:aria.deleteItem')}

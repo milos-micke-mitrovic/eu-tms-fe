@@ -41,7 +41,7 @@ export function FuelTankCard({
             className={cn(
               'size-5',
               isLow
-                ? 'text-destructive'
+                ? 'text-destructive-text'
                 : isMid
                   ? 'text-yellow-600'
                   : 'text-primary'
@@ -79,7 +79,7 @@ export function FuelTankCard({
         <Caption
           className={cn(
             'mt-1',
-            isLow ? 'text-destructive' : 'text-muted-foreground'
+            isLow ? 'text-destructive-text' : 'text-muted-foreground'
           )}
         >
           {pct}%

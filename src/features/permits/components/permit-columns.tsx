@@ -88,7 +88,7 @@ export function usePermitColumns({
             <span
               className={
                 expired
-                  ? 'text-destructive font-medium'
+                  ? 'text-destructive-text font-medium'
                   : expiring
                     ? 'font-medium text-amber-700 dark:text-amber-400'
                     : ''

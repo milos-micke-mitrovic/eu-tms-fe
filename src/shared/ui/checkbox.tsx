@@ -87,7 +87,10 @@ const Checkbox = forwardRef<
               {label && (
                 <Label
                   htmlFor={checkboxId}
-                  className={cn('leading-tight', error && 'text-destructive')}
+                  className={cn(
+                    'leading-tight',
+                    error && 'text-destructive-text'
+                  )}
                 >
                   {label}
                 </Label>

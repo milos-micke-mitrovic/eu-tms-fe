@@ -97,7 +97,7 @@ export function AlertsPanel({
                   className={cn(
                     'whitespace-nowrap',
                     permit.daysUntilExpiry <= 7
-                      ? 'text-destructive'
+                      ? 'text-destructive-text'
                       : 'text-amber-700 dark:text-amber-500'
                   )}
                 >
@@ -128,7 +128,7 @@ export function AlertsPanel({
                     className={cn(
                       'size-4',
                       doc.daysUntilExpiry <= 7
-                        ? 'text-destructive'
+                        ? 'text-destructive-text'
                         : 'text-amber-700 dark:text-amber-500'
                     )}
                   />
@@ -146,7 +146,7 @@ export function AlertsPanel({
                   className={cn(
                     'whitespace-nowrap',
                     doc.daysUntilExpiry <= 7
-                      ? 'text-destructive'
+                      ? 'text-destructive-text'
                       : 'text-amber-700 dark:text-amber-500'
                   )}
                 >
@@ -183,7 +183,7 @@ export function AlertsPanel({
                   <BodySmall className="font-medium whitespace-nowrap">
                     {formatCurrency(invoice.total, invoice.currency)}
                   </BodySmall>
-                  <Caption className="text-destructive whitespace-nowrap">
+                  <Caption className="text-destructive-text whitespace-nowrap">
                     {t('overdueDays', { days: invoice.daysOverdue })}
                   </Caption>
                 </div>

@@ -55,7 +55,7 @@ function NotificationItem({ notification }: { notification: Notification }) {
       </div>
       <button
         onClick={handleDelete}
-        className="text-muted-foreground hover:text-destructive absolute top-2 right-2 rounded-sm p-1 opacity-0 transition-opacity group-hover:opacity-100"
+        className="text-muted-foreground hover:text-destructive-text absolute top-2 right-2 rounded-sm p-1 opacity-0 transition-opacity group-hover:opacity-100"
         aria-label={t('common:actions.delete')}
       >
         <X className="size-3.5" />

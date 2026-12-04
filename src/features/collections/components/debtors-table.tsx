@@ -53,7 +53,7 @@ export function DebtorsTable() {
         accessorKey: 'overdueDebt',
         header: t('debtors.overdueDebt'),
         cell: ({ row }) => (
-          <span className="text-destructive font-medium">
+          <span className="text-destructive-text font-medium">
             {formatCurrency(row.original.overdueDebt, 'RSD')}
           </span>
         ),

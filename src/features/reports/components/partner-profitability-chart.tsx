@@ -81,7 +81,7 @@ export function PartnerProfitabilityChart({
                     </p>
                     <p>
                       {t('statistics.expenses')}:{' '}
-                      <span className="text-destructive">
+                      <span className="text-destructive-text">
                         {formatCurrency(item.totalExpenses, 'RSD')}
                       </span>
                     </p>

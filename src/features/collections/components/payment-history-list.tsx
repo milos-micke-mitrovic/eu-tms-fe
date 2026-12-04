@@ -82,7 +82,7 @@ export function PaymentHistoryList({ invoiceId, onClose }: Props) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="text-destructive size-7"
+                    className="text-destructive-text size-7"
                     onClick={() => deletePayment.mutate(Number(p.id))}
                     disabled={deletePayment.isPending}
                     aria-label={t('common:aria.deletePayment')}

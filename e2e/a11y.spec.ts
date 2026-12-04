@@ -4,11 +4,8 @@ import { SMOKE_ROUTES } from './routes'
 import { SMOKE_USERS } from './users'
 
 // Accessibility: no *critical* axe violations (unnamed buttons, unlabelled
-// inputs, invalid ARIA) on any page, row drawer or create form.
-//
-// Not enforced (yet):
-// - Colour contrast ("serious"): most remaining hits are white text on the
-//   brand teal, a design decision. Status colours were fixed.
+// inputs, invalid ARIA) and no colour-contrast failures on any page, row
+// drawer or create form. Other "serious"/"moderate" rules are not enforced.
 const admin = SMOKE_USERS.find((u) => u.label === 'admin')!
 test.skip(!admin.password, 'no admin password')
 test.use({ storageState: admin.storageState })
@@ -19,15 +16,25 @@ const appears = (locator: Locator, timeout: number) =>
     .then(() => true)
     .catch(() => false)
 
-async function criticalViolations(page: Page, where: string) {
-  const result = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze()
+async function enforcedViolations(
+  page: Page,
+  where: 'page' | 'drawer' | 'form'
+) {
+  const builder = new AxeBuilder({ page }).withTags([
+    'wcag2a',
+    'wcag2aa',
+    'wcag21a',
+    'wcag21aa',
+  ])
+  // Drawers/forms: only the dialog. The page behind was checked on its own,
+  // and its just-closed row is mid-way through the highlight fade.
+  if (where !== 'page') builder.include('[role="dialog"]')
+  const result = await builder.analyze()
   return result.violations
-    .filter((v) => v.impact === 'critical')
+    .filter((v) => v.impact === 'critical' || v.id === 'color-contrast')
     .map(
       (v) =>
-        `${where}: ${v.id} (${v.nodes.length}) e.g. ${v.nodes[0].html.slice(0, 160)}`
+        `${where}: ${v.id} (${v.nodes.length}) e.g. ${v.nodes[0].html.slice(0, 160)} ${v.nodes[0].any[0]?.message ?? ''}`
     )
 }
 
@@ -38,7 +45,7 @@ for (const route of SMOKE_ROUTES) {
     const found: string[] = []
     await page.goto(route.path, { waitUntil: 'domcontentloaded' })
     await page.waitForTimeout(2000)
-    found.push(...(await criticalViolations(page, 'page')))
+    found.push(...(await enforcedViolations(page, 'page')))
 
     const row = page
       .locator('main table tbody tr')
@@ -48,7 +55,7 @@ for (const route of SMOKE_ROUTES) {
       await row.click({ position: { x: 30, y: 10 }, timeout: 5000 })
       if (await appears(page.getByRole('dialog'), 5000)) {
         await page.waitForTimeout(1200)
-        found.push(...(await criticalViolations(page, 'drawer')))
+        found.push(...(await enforcedViolations(page, 'drawer')))
         await page.keyboard.press('Escape')
         await expect(page.getByRole('dialog')).toBeHidden()
       }
@@ -63,7 +70,7 @@ for (const route of SMOKE_ROUTES) {
       await create.click()
       if (await appears(page.getByRole('dialog'), 5000)) {
         await page.waitForTimeout(1200)
-        found.push(...(await criticalViolations(page, 'form')))
+        found.push(...(await enforcedViolations(page, 'form')))
       }
     }
 

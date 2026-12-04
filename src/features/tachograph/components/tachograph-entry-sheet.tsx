@@ -342,7 +342,7 @@ export function TachographEntrySheet({
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="text-destructive"
+                      className="text-destructive-text"
                       onClick={() => setDeleteConfirmOpen(true)}
                     >
                       <Trash2 className="mr-1 size-3.5" />
@@ -455,13 +455,13 @@ export function TachographEntrySheet({
                   className={
                     isValid24
                       ? 'text-green-700 dark:text-green-400'
-                      : 'text-destructive'
+                      : 'text-destructive-text'
                   }
                 >
                   {t('entry.total')}: {totalHM.h}h {totalHM.m}min / 24h 00min
                 </span>
                 {!isValid24 && (
-                  <span className="text-destructive text-xs">
+                  <span className="text-destructive-text text-xs">
                     {remaining > 0
                       ? `${t('entry.remaining')}: ${remaining} min`
                       : `${t('entry.excess')}: ${Math.abs(remaining)} min`}

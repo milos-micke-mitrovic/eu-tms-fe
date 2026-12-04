@@ -214,7 +214,7 @@ export function AppSidebar() {
             <SidebarMenuButton
               onClick={handleLogout}
               tooltip={t('auth:logout')}
-              className="text-destructive hover:bg-destructive/10 hover:text-destructive"
+              className="text-destructive-text hover:bg-destructive/10 hover:text-destructive-text"
             >
               <LogOut className="size-4" />
               <BodySmall as="span">{t('auth:logout')}</BodySmall>

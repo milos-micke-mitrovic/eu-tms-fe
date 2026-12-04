@@ -169,7 +169,7 @@ export function TravelOrderSection({
             : t('travelOrder.create')}
         </Button>
         {!canCreate && (
-          <Caption className="text-destructive">
+          <Caption className="text-destructive-text">
             {t('travelOrder.driverAndVehicleRequired')}
           </Caption>
         )}
@@ -278,7 +278,7 @@ export function TravelOrderSection({
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="text-destructive size-8"
+                      className="text-destructive-text size-8"
                       onClick={() => setDeleteTarget(order.id)}
                       aria-label={t('common:aria.deleteItem')}
                     >

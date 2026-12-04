@@ -48,7 +48,9 @@ export function useInvoiceColumns(
             new Date(row.original.dueDate) < new Date() &&
             row.original.paymentStatus !== 'PAID'
           return (
-            <span className={cn(isPastDue && 'text-destructive font-medium')}>
+            <span
+              className={cn(isPastDue && 'text-destructive-text font-medium')}
+            >
               {formatDate(row.original.dueDate)}
             </span>
           )

@@ -50,7 +50,7 @@ export function CollectionsDashboardCards() {
       <MetricCard
         label={t('dashboard.totalOverdue')}
         value={formatCurrency(dashboard?.totalOverdue ?? 0, 'RSD')}
-        icon={<AlertTriangle className="text-destructive size-4" />}
+        icon={<AlertTriangle className="text-destructive-text size-4" />}
         loading={loading}
       />
       <MetricCard

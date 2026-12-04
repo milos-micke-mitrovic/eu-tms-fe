@@ -58,7 +58,7 @@ export function ProfitabilityTable({ from, to }: ProfitabilityTableProps) {
     columnHelper.accessor('expenses', {
       header: t('statistics.expenses'),
       cell: (info) => (
-        <span className="text-destructive">
+        <span className="text-destructive-text">
           {formatCurrency(info.getValue(), 'RSD')}
         </span>
       ),
@@ -73,7 +73,7 @@ export function ProfitabilityTable({ from, to }: ProfitabilityTableProps) {
               'font-medium',
               value >= 0
                 ? 'text-green-700 dark:text-green-400'
-                : 'text-destructive'
+                : 'text-destructive-text'
             )}
           >
             {formatCurrency(value, 'RSD')}

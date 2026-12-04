@@ -159,7 +159,7 @@ export function TachographPage() {
         cell: ({ row }) => {
           const count = row.original.openViolationCount
           return count > 0 ? (
-            <span className="text-destructive font-medium">{count}</span>
+            <span className="text-destructive-text font-medium">{count}</span>
           ) : (
             <span className="text-muted-foreground">0</span>
           )
@@ -241,7 +241,7 @@ export function TachographPage() {
                 <Caption className="text-muted-foreground">
                   {t('summary.violations')}
                 </Caption>
-                <H4 className="text-destructive">{violationCount}</H4>
+                <H4 className="text-destructive-text">{violationCount}</H4>
               </div>
             </div>
             <DataTable

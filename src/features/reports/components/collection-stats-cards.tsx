@@ -35,7 +35,7 @@ export function CollectionStatsCards({ from, to }: CollectionStatsCardsProps) {
       ? 'text-green-700 dark:text-green-400'
       : stats.collectionRate >= 50
         ? 'text-amber-700 dark:text-amber-400'
-        : 'text-destructive'
+        : 'text-destructive-text'
 
   const cards = [
     {
@@ -51,7 +51,7 @@ export function CollectionStatsCards({ from, to }: CollectionStatsCardsProps) {
     {
       label: t('statistics.overdue'),
       value: formatCurrency(stats.totalOverdue, 'RSD'),
-      className: 'text-destructive',
+      className: 'text-destructive-text',
       badge: stats.overdueCount,
     },
     {

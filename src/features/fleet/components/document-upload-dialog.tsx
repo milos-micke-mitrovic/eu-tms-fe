@@ -207,7 +207,9 @@ export function DocumentUploadDialog({
               </label>
             )}
             {uploadError && (
-              <Caption className="text-destructive mt-1">{uploadError}</Caption>
+              <Caption className="text-destructive-text mt-1">
+                {uploadError}
+              </Caption>
             )}
           </div>
 

@@ -186,7 +186,7 @@ function DatePicker({
       {label && (
         <Label>
           {label}
-          {required && <span className="text-destructive ml-1">*</span>}
+          {required && <span className="text-destructive-text ml-1">*</span>}
         </Label>
       )}
       <Popover open={open} onOpenChange={setOpen}>

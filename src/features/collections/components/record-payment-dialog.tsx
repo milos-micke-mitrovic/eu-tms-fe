@@ -146,7 +146,7 @@ export function RecordPaymentDialog({
             <Caption className="text-muted-foreground">
               {t('payment.remaining')}
             </Caption>
-            <BodySmall className="text-destructive font-medium">
+            <BodySmall className="text-destructive-text font-medium">
               {formatCurrency(remaining, currency)}
             </BodySmall>
           </div>

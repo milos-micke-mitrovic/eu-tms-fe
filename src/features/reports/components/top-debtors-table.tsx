@@ -51,7 +51,7 @@ export function TopDebtorsTable() {
                   <td className="px-2 py-2 font-medium">
                     {debtor.partnerName}
                   </td>
-                  <td className="text-destructive px-2 py-2 text-right font-medium">
+                  <td className="text-destructive-text px-2 py-2 text-right font-medium">
                     {formatCurrency(debtor.totalDebt, 'RSD')}
                   </td>
                   <td className="px-2 py-2 text-right">
@@ -64,7 +64,7 @@ export function TopDebtorsTable() {
                     className={cn(
                       'px-2 py-2 text-right',
                       debtor.avgDaysOverdue > 30 &&
-                        'text-destructive font-medium'
+                        'text-destructive-text font-medium'
                     )}
                   >
                     {debtor.avgDaysOverdue} {t('stats.days')}

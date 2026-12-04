@@ -244,7 +244,10 @@ function MultiSelect({
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>
       {label && (
-        <Label htmlFor={selectId} className={cn(error && 'text-destructive')}>
+        <Label
+          htmlFor={selectId}
+          className={cn(error && 'text-destructive-text')}
+        >
           {label}
         </Label>
       )}

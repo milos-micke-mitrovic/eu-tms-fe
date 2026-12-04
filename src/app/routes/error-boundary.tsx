@@ -16,7 +16,7 @@ function ErrorFallback({ error, onRetry }: ErrorFallbackProps) {
   return (
     <div className="flex min-h-[400px] flex-col items-center justify-center p-8 text-center">
       <div className="bg-destructive/10 mb-6 rounded-2xl p-5">
-        <AlertTriangle className="text-destructive size-10" />
+        <AlertTriangle className="text-destructive-text size-10" />
       </div>
       <Body className="mb-2 text-xl font-semibold">
         {t('errorBoundary.title')}

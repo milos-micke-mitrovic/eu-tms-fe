@@ -85,7 +85,7 @@ export function DriverProductivityTable({
                         'px-3 py-2 text-right font-medium',
                         driver.totalProfit >= 0
                           ? 'text-green-700 dark:text-green-400'
-                          : 'text-destructive'
+                          : 'text-destructive-text'
                       )}
                     >
                       {formatCurrency(driver.totalProfit, 'RSD')}

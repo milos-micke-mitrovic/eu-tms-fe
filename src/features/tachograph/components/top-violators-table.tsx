@@ -45,7 +45,7 @@ export function TopViolatorsTable({ from, to }: TopViolatorsTableProps) {
                   <span
                     className={
                       v.totalViolations > 0
-                        ? 'text-destructive font-bold'
+                        ? 'text-destructive-text font-bold'
                         : 'text-muted-foreground'
                     }
                   >

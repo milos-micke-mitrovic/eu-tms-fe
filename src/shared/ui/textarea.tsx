@@ -47,7 +47,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         {label && (
           <Label
             htmlFor={textareaId}
-            className={cn(error && 'text-destructive')}
+            className={cn(error && 'text-destructive-text')}
           >
             {label}
           </Label>

@@ -98,7 +98,7 @@ export function MonthlyPnlChart({ from, to }: MonthlyPnlChartProps) {
                     </p>
                     <p>
                       {t('stats.expenses')}:{' '}
-                      <span className="text-destructive">
+                      <span className="text-destructive-text">
                         {formatCurrency(item.expenses, 'RSD')}
                       </span>
                     </p>

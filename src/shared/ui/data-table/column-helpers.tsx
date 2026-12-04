@@ -82,7 +82,7 @@ function RowActionsMenu<T>({
           {items.map(({ label, icon: Icon, onSelect, destructive }) => (
             <DropdownMenuItem
               key={label}
-              className={cn(destructive && 'text-destructive')}
+              className={cn(destructive && 'text-destructive-text')}
               onClick={() => onSelect(row)}
             >
               {Icon && <Icon className="mr-2 size-4" />}

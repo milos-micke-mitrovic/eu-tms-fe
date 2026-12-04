@@ -34,7 +34,7 @@ export function TenantLayout() {
           variant="ghost"
           size="sm"
           onClick={handleLogout}
-          className="text-destructive"
+          className="text-destructive-text"
         >
           <LogOut className="mr-2 size-4" />
           {t('auth:logout')}

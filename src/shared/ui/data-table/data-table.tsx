@@ -304,7 +304,7 @@ export function DataTable<TData, TValue>({
           >
             <div className="flex flex-col items-center gap-2">
               <div className="bg-destructive/10 mb-1 rounded-full p-3">
-                <AlertTriangle className="text-destructive size-6" />
+                <AlertTriangle className="text-destructive-text size-6" />
               </div>
               <BodySmall className="font-medium">
                 {t('table.loadError')}

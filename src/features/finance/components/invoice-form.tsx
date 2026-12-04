@@ -406,7 +406,7 @@ export function InvoiceForm({ open, onClose, invoice }: InvoiceFormProps) {
                               type="button"
                               variant="ghost"
                               size="icon"
-                              className="text-destructive mt-1 size-7"
+                              className="text-destructive-text mt-1 size-7"
                               onClick={() => remove(index)}
                               aria-label={t('common:aria.deleteItem')}
                             >

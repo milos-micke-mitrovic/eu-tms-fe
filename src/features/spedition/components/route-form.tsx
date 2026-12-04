@@ -561,7 +561,7 @@ export function RouteForm({ open, onClose, route }: RouteFormProps) {
                   >
                     <button
                       type="button"
-                      className="text-destructive hover:bg-destructive/10 absolute top-2 right-2 rounded-sm p-1"
+                      className="text-destructive-text hover:bg-destructive/10 absolute top-2 right-2 rounded-sm p-1"
                       onClick={() => removeStop(index)}
                     >
                       <Trash2 className="size-3.5" />

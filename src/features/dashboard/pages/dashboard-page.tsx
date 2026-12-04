@@ -23,7 +23,9 @@ export function DashboardPage() {
       <div className="space-y-6">
         <PageHeader title={t('title')} />
         <div className="flex flex-col items-center gap-4 py-12">
-          <BodySmall className="text-destructive">{error.message}</BodySmall>
+          <BodySmall className="text-destructive-text">
+            {error.message}
+          </BodySmall>
           <button
             onClick={() => refetch()}
             className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors"

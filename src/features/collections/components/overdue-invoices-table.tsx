@@ -131,7 +131,7 @@ export function OverdueInvoicesTable() {
         accessorKey: 'amountRemaining',
         header: t('invoices.amountRemaining'),
         cell: ({ row }) => (
-          <span className="text-destructive font-medium">
+          <span className="text-destructive-text font-medium">
             {formatCurrency(
               row.original.amountRemaining ?? 0,
               row.original.currency

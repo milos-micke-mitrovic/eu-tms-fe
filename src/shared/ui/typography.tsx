@@ -2,17 +2,12 @@ import type { ElementType, ReactNode } from 'react'
 import { cn } from '@/shared/utils'
 
 export type TextColor =
-  | 'default'
-  | 'muted'
-  | 'error'
-  | 'success'
-  | 'warning'
-  | 'info'
+  'default' | 'muted' | 'error' | 'success' | 'warning' | 'info'
 
 const colorClasses: Record<TextColor, string> = {
   default: '',
   muted: 'text-muted-foreground',
-  error: 'text-destructive',
+  error: 'text-destructive-text',
   success: 'text-success-text',
   warning: 'text-warning-text',
   info: 'text-info-text',

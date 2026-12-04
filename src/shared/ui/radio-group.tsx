@@ -56,7 +56,9 @@ const RadioGroup = forwardRef<
     return (
       <div className="flex flex-col gap-2">
         {label && (
-          <Label className={cn(error && 'text-destructive')}>{label}</Label>
+          <Label className={cn(error && 'text-destructive-text')}>
+            {label}
+          </Label>
         )}
 
         <RadioGroupPrimitive.Root
@@ -99,7 +101,7 @@ const RadioGroup = forwardRef<
                   htmlFor={`${groupId}-${option.value}`}
                   className={cn(
                     'leading-tight font-normal',
-                    error && 'text-destructive'
+                    error && 'text-destructive-text'
                   )}
                 >
                   {option.label}

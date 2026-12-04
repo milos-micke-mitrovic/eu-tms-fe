@@ -144,7 +144,7 @@ export function SalaryConfigSheet({
                       type="button"
                       variant="ghost"
                       size="sm"
-                      className="text-destructive"
+                      className="text-destructive-text"
                       onClick={() => setDeleteConfirmOpen(true)}
                     >
                       <Trash2 className="mr-1 size-3.5" />

@@ -219,7 +219,7 @@ export function AdvanceDialog({
                 <Button
                   type="button"
                   variant="ghost"
-                  className="text-destructive mr-auto"
+                  className="text-destructive-text mr-auto"
                   onClick={() => setDeleteConfirmOpen(true)}
                 >
                   <Trash2 className="mr-1 size-3.5" />
