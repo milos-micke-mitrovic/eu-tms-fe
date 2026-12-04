@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
-  ChevronsUpDown,
+  ChevronRight,
   Languages,
   LogOut,
   MessageSquareText,
@@ -75,7 +75,8 @@ export function UserMenu() {
                   {user?.email}
                 </Caption>
               </div>
-              <ChevronsUpDown className="text-muted-foreground ml-auto size-4" />
+              {/* Same chevron as the nav groups: the menu opens to the right. */}
+              <ChevronRight className="text-muted-foreground ml-auto size-3.5" />
             </>
           )}
         </SidebarMenuButton>
