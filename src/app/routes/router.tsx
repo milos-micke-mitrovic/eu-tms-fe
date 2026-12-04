@@ -44,8 +44,10 @@ function DefaultRedirect() {
 // Loading fallback for lazy-loaded pages
 function PageLoadingFallback() {
   return (
-    <div className="flex min-h-[400px] items-center justify-center">
-      <TruckLoader />
+    // Screen-centred, exactly where the boot screen's truck (index.html) was,
+    // so a refresh hands over without the truck jumping.
+    <div className="pointer-events-none fixed inset-0 grid place-items-center">
+      <TruckLoader showLabel={false} />
     </div>
   )
 }
