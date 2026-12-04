@@ -14,6 +14,8 @@ import {
   type UseFormReturn,
 } from 'react-hook-form'
 
+import { HttpError } from '@/shared/api/http-client'
+import { reportError } from '@/shared/monitoring/monitoring'
 import { cn } from '@/shared/utils'
 import { Label } from '../label'
 import { Caption } from '../typography'
@@ -46,13 +48,24 @@ function Form<
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     // Take the form element from the event (no ref read during render)
     const formElement = event.currentTarget
-    void form.handleSubmit(onSubmit, () => {
-      // Auto-scroll to first error field
-      requestAnimationFrame(() => {
-        const firstError = formElement.querySelector('[aria-invalid="true"]')
-        firstError?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    form
+      .handleSubmit(onSubmit, () => {
+        // Auto-scroll to first error field
+        requestAnimationFrame(() => {
+          const firstError = formElement.querySelector('[aria-invalid="true"]')
+          firstError?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        })
+      })(event)
+      // react-hook-form rethrows what onSubmit throws. A failed save
+      // (HttpError) was already toasted by the QueryClient onError, and the
+      // form stays open since the code after `await mutateAsync` never ran -
+      // don't also surface it as an unhandled rejection. Anything else is a
+      // bug in the submit code: report it.
+      .catch((error: unknown) => {
+        if (error instanceof HttpError) return
+        console.error(error)
+        reportError(error, { source: 'form-submit' })
       })
-    })(event)
   }
 
   return (
