@@ -8,7 +8,7 @@ import { useAuth } from '@/features/auth'
 import { PageHeader } from '@/shared/components'
 import { Button } from '@/shared/ui/button'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/shared/ui/tabs'
-import { DataTableColumnHeader } from '@/shared/ui/data-table/data-table-column-header'
+import { sortableHeader } from '@/shared/ui/data-table/column-helpers'
 import {
   trailerTypesApi,
   vehicleTypesApi,
@@ -66,16 +66,12 @@ export function CodebooksPage() {
   const trailerColumns: ColumnDef<TrailerType>[] = [
     {
       accessorKey: 'code',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('fields.code')} />
-      ),
+      header: sortableHeader(t('fields.code')),
       cell: ({ row }) => codeCell(row.original.code),
     },
     {
       accessorKey: 'name',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('fields.name')} />
-      ),
+      header: sortableHeader(t('fields.name')),
     },
     {
       accessorKey: 'description',
@@ -91,49 +87,34 @@ export function CodebooksPage() {
   const vehicleColumns: ColumnDef<VehicleType>[] = [
     {
       accessorKey: 'code',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('fields.code')} />
-      ),
+      header: sortableHeader(t('fields.code')),
       cell: ({ row }) => codeCell(row.original.code),
     },
     {
       accessorKey: 'name',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('fields.name')} />
-      ),
+      header: sortableHeader(t('fields.name')),
     },
   ]
 
   const cargoColumns: ColumnDef<CargoType>[] = [
     {
       accessorKey: 'code',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('fields.code')} />
-      ),
+      header: sortableHeader(t('fields.code')),
       cell: ({ row }) => codeCell(row.original.code),
     },
     {
       accessorKey: 'name',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('fields.name')} />
-      ),
+      header: sortableHeader(t('fields.name')),
     },
     {
       accessorKey: 'adr',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('cargoTypes.adr')} />
-      ),
+      header: sortableHeader(t('cargoTypes.adr')),
       cell: ({ row }) => <BoolCell value={row.original.adr} />,
       size: 90,
     },
     {
       accessorKey: 'gmpFood',
-      header: ({ column }) => (
-        <DataTableColumnHeader
-          column={column}
-          title={t('cargoTypes.gmpFood')}
-        />
-      ),
+      header: sortableHeader(t('cargoTypes.gmpFood')),
       cell: ({ row }) => <BoolCell value={row.original.gmpFood} />,
       size: 120,
     },
@@ -142,25 +123,16 @@ export function CodebooksPage() {
   const placeColumns: ColumnDef<Place>[] = [
     {
       accessorKey: 'name',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('fields.name')} />
-      ),
+      header: sortableHeader(t('fields.name')),
     },
     {
       accessorKey: 'postalCode',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('places.postalCode')} />
-      ),
+      header: sortableHeader(t('places.postalCode')),
       cell: ({ row }) => row.original.postalCode || '—',
     },
     {
       accessorKey: 'countryCode',
-      header: ({ column }) => (
-        <DataTableColumnHeader
-          column={column}
-          title={t('places.countryCode')}
-        />
-      ),
+      header: sortableHeader(t('places.countryCode')),
       cell: ({ row }) => codeCell(row.original.countryCode),
       size: 120,
     },
@@ -169,16 +141,12 @@ export function CodebooksPage() {
   const nhmColumns: ColumnDef<NhmCode>[] = [
     {
       accessorKey: 'code',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('fields.code')} />
-      ),
+      header: sortableHeader(t('fields.code')),
       cell: ({ row }) => codeCell(row.original.code),
     },
     {
       accessorKey: 'name',
-      header: ({ column }) => (
-        <DataTableColumnHeader column={column} title={t('fields.name')} />
-      ),
+      header: sortableHeader(t('fields.name')),
     },
     {
       accessorKey: 'description',

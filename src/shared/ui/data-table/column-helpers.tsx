@@ -11,11 +11,15 @@ import {
 } from '../overlay/dropdown-menu'
 import { DataTableColumnHeader } from './data-table-column-header'
 
-/** `header` for a server-sortable column: `{ accessorKey: 'make', header: sortableHeader(t('make')) }`. */
+/**
+ * `header` for a sortable column: `{ accessorKey: 'make', header: sortableHeader(t('make')) }`.
+ * Carries its title as `label`, so the table's "Display" menu can name the column.
+ */
 export function sortableHeader<TData, TValue = unknown>(title: string) {
-  return ({ column }: HeaderContext<TData, TValue>) => (
+  const header = ({ column }: HeaderContext<TData, TValue>) => (
     <DataTableColumnHeader column={column} title={title} />
   )
+  return Object.assign(header, { label: title })
 }
 
 export type RowAction<T> = {

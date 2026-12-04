@@ -18,6 +18,8 @@ declare module '@tanstack/react-table' {
      * identifier), and `actionsColumn` on the right. `false` opts out.
      */
     pin?: ColumnPin | false
+    /** Name in the table's "Display" menu when the header isn't plain text. */
+    label?: string
   }
 }
 
@@ -65,4 +67,16 @@ export function columnVisibilityClass(
   meta: { hideBelow?: ColumnHideBreakpoint } | undefined
 ) {
   return meta?.hideBelow ? HIDE_BELOW_CLASS[meta.hideBelow] : undefined
+}
+
+/** Human name of a column for menus: meta.label, a text header, or a sortableHeader's title. */
+export function columnLabel(column: {
+  id: string
+  columnDef: { header?: unknown; meta?: { label?: string } }
+}): string {
+  const { header, meta } = column.columnDef
+  if (meta?.label) return meta.label
+  if (typeof header === 'string') return header
+  const label = (header as { label?: unknown } | undefined)?.label
+  return typeof label === 'string' ? label : column.id
 }

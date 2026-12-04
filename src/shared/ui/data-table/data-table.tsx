@@ -10,7 +10,7 @@ import {
   type ColumnFiltersState,
   type PaginationState,
 } from '@tanstack/react-table'
-import { useState, useRef, useEffect, type ReactNode } from 'react'
+import { useMemo, useState, useRef, useEffect, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { AlertTriangle, Inbox, SearchX } from 'lucide-react'
 import { cn } from '@/shared/utils'
@@ -26,7 +26,16 @@ import {
 import { Spinner } from '../spinner'
 import { BodySmall, Caption } from '../typography'
 import { DataTablePagination } from './data-table-pagination'
-import { columnPin, columnPinClass, columnVisibilityClass } from './column-meta'
+import {
+  columnLabel,
+  columnPin,
+  columnPinClass,
+  columnVisibilityClass,
+  type ColumnPin,
+} from './column-meta'
+import { TableViewMenu } from './table-view-menu'
+import { useTableView } from './use-table-view'
+import { useBreakpoints } from './use-breakpoints'
 
 /** Falls back to `row.id` when the page doesn't pass `getRowId`. */
 function defaultRowId(row: unknown): string | number | undefined {
@@ -146,6 +155,43 @@ export function DataTable<TData, TValue>({
   const displayData =
     isTableLoading && data.length === 0 ? previousDataRef.current : data
 
+  // Pins by column id, from the column's position in the full definition
+  // (not among visible columns: hiding one must not move the frozen one).
+  const columnIds = useMemo(
+    () =>
+      columns.map(
+        (c) =>
+          c.id ??
+          (c as { accessorKey?: string }).accessorKey ??
+          String(c.header)
+      ),
+    [columns]
+  )
+  const pinById = useMemo(() => {
+    const map: Record<string, ColumnPin | undefined> = {}
+    columns.forEach((c, i) => (map[columnIds[i]] = columnPin(c.meta, i)))
+    return map
+  }, [columns, columnIds])
+
+  // The user's view (hidden columns, density), remembered per user + table.
+  const tableView = useTableView(columnIds)
+  const columnVisibility = useMemo(
+    () => Object.fromEntries(tableView.view.hidden.map((id) => [id, false])),
+    [tableView.view.hidden]
+  )
+  const compact = tableView.view.density === 'compact'
+  const breakpoints = useBreakpoints()
+  const shown = new Set(tableView.view.shown)
+  /** Responsive hiding, unless the user chose to show this column anyway. */
+  const hideClass = (
+    id: string,
+    meta: Parameters<typeof columnVisibilityClass>[0]
+  ) => (shown.has(id) ? undefined : columnVisibilityClass(meta))
+  const isAutoHidden = (
+    id: string,
+    meta: { hideBelow?: keyof typeof breakpoints } | undefined
+  ) => !shown.has(id) && !!meta?.hideBelow && !breakpoints[meta.hideBelow]
+
   const table = useReactTable({
     data: displayData,
     columns,
@@ -169,12 +215,54 @@ export function DataTable<TData, TValue>({
     manualPagination,
     manualSorting,
     pageCount: manualPagination ? pageCount : undefined,
+    onColumnVisibilityChange: (updater) => {
+      const next =
+        typeof updater === 'function' ? updater(columnVisibility) : updater
+      tableView.setHidden(
+        Object.entries(next)
+          .filter(([, visible]) => !visible)
+          .map(([id]) => id)
+      )
+    },
     state: {
       sorting,
       columnFilters,
       pagination: paginationState,
+      columnVisibility,
     },
   })
+
+  // Frozen columns (identifier, actions) always stay; the rest can be hidden.
+  const viewColumns = table
+    .getAllLeafColumns()
+    .filter((c) => !pinById[c.id] && c.getCanHide())
+    .map((c) => ({
+      id: c.id,
+      label: columnLabel(c),
+      // What is actually on screen: responsive hiding counts as hidden.
+      visible: c.getIsVisible() && !isAutoHidden(c.id, c.columnDef.meta),
+    }))
+  const viewMenu = (
+    <TableViewMenu
+      columns={viewColumns}
+      onToggleColumn={(id, visible) =>
+        tableView.setColumn(
+          id,
+          visible,
+          isAutoHidden(id, table.getColumn(id)?.columnDef.meta)
+        )
+      }
+      density={tableView.view.density}
+      onDensityChange={tableView.setDensity}
+      onReset={tableView.reset}
+      isCustomized={
+        tableView.view.hidden.length > 0 ||
+        tableView.view.shown.length > 0 ||
+        compact
+      }
+    />
+  )
+  const visibleColumnCount = table.getVisibleLeafColumns().length
 
   // Highlight row — from navigation or drawer close. Fades after 2s.
   const [activeHighlightId, setActiveHighlightId] = useState(highlightId)
@@ -213,29 +301,44 @@ export function DataTable<TData, TValue>({
   return (
     <div className="flex max-h-full min-h-0 flex-col gap-4">
       <div className="relative min-h-0 overflow-auto rounded-md border">
-        <Table aria-label={ariaLabel}>
+        <Table
+          aria-label={ariaLabel}
+          className={cn(compact && '[&_td]:py-1 [&_th]:h-8')}
+        >
           <TableHeader className="bg-background sticky top-0 z-10">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
-                {headerGroup.headers.map((header, index) => (
-                  <TableHead
-                    key={header.id}
-                    className={cn(
-                      columnVisibilityClass(header.column.columnDef.meta),
-                      columnPinClass(
-                        columnPin(header.column.columnDef.meta, index),
-                        'head'
+                {headerGroup.headers.map((header, index, all) => {
+                  const content = header.isPlaceholder
+                    ? null
+                    : flexRender(
+                        header.column.columnDef.header,
+                        header.getContext()
                       )
-                    )}
-                  >
-                    {header.isPlaceholder
-                      ? null
-                      : flexRender(
-                          header.column.columnDef.header,
-                          header.getContext()
-                        )}
-                  </TableHead>
-                ))}
+                  return (
+                    <TableHead
+                      key={header.id}
+                      className={cn(
+                        hideClass(
+                          header.column.id,
+                          header.column.columnDef.meta
+                        ),
+                        columnPinClass(pinById[header.column.id], 'head')
+                      )}
+                    >
+                      {/* The "Display" menu sits in the last (usually
+                          frozen actions) header cell, top right. */}
+                      {index === all.length - 1 ? (
+                        <div className="flex items-center justify-between gap-1">
+                          {content}
+                          {viewMenu}
+                        </div>
+                      ) : (
+                        content
+                      )}
+                    </TableHead>
+                  )
+                })}
               </TableRow>
             ))}
           </TableHeader>
@@ -244,12 +347,12 @@ export function DataTable<TData, TValue>({
               // Skeleton rows for initial load
               Array.from({ length: skeletonRows }).map((_, i) => (
                 <TableRow key={`skeleton-${i}`}>
-                  {columns.map((column, j) => (
+                  {table.getVisibleLeafColumns().map((column) => (
                     <TableCell
-                      key={`skeleton-${i}-${j}`}
+                      key={`skeleton-${i}-${column.id}`}
                       className={cn(
-                        columnVisibilityClass(column.meta),
-                        columnPinClass(columnPin(column.meta, j), 'cell')
+                        hideClass(column.id, column.columnDef.meta),
+                        columnPinClass(pinById[column.id], 'cell')
                       )}
                     >
                       <Skeleton className="h-4 w-full" />
@@ -294,15 +397,12 @@ export function DataTable<TData, TValue>({
                       onRowClick(row.original)
                     }}
                   >
-                    {row.getVisibleCells().map((cell, index) => (
+                    {row.getVisibleCells().map((cell) => (
                       <TableCell
                         key={cell.id}
                         className={cn(
-                          columnVisibilityClass(cell.column.columnDef.meta),
-                          columnPinClass(
-                            columnPin(cell.column.columnDef.meta, index),
-                            'cell'
-                          )
+                          hideClass(cell.column.id, cell.column.columnDef.meta),
+                          columnPinClass(pinById[cell.column.id], 'cell')
                         )}
                       >
                         {flexRender(
@@ -316,7 +416,7 @@ export function DataTable<TData, TValue>({
               })
             ) : (
               <TableRow>
-                <TableCell colSpan={columns.length} className="h-48" />
+                <TableCell colSpan={visibleColumnCount} className="h-48" />
               </TableRow>
             )}
           </TableBody>

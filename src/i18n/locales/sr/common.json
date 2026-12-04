@@ -70,7 +70,13 @@
     "loading": "Učitavanje podataka...",
     "noResults": "Nema rezultata.",
     "loadError": "Podaci nisu učitani",
-    "loadErrorDescription": "Došlo je do greške pri učitavanju. Pokušajte ponovo."
+    "loadErrorDescription": "Došlo je do greške pri učitavanju. Pokušajte ponovo.",
+    "view": "Prikaz",
+    "columns": "Kolone",
+    "density": "Gustina redova",
+    "densityNormal": "Normalno",
+    "densityCompact": "Kompaktno",
+    "resetView": "Vrati podrazumevano"
   },
   "errors": {
     "generic": "Došlo je do greške. Pokušajte ponovo.",

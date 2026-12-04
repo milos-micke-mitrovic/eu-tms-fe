@@ -70,7 +70,13 @@
     "loading": "Loading data...",
     "noResults": "No results.",
     "loadError": "Could not load data",
-    "loadErrorDescription": "Something went wrong while loading. Please try again."
+    "loadErrorDescription": "Something went wrong while loading. Please try again.",
+    "view": "Display",
+    "columns": "Columns",
+    "density": "Row density",
+    "densityNormal": "Normal",
+    "densityCompact": "Compact",
+    "resetView": "Reset to default"
   },
   "errors": {
     "generic": "An error occurred. Please try again.",

@@ -28,3 +28,24 @@ test('vehicles search and open drawer survive a reload', async ({ page }) => {
   await page.waitForTimeout(1500)
   await expect(page.getByRole('dialog')).toBeVisible()
 })
+
+// The table's "Display" menu: a hidden column and compact rows are
+// remembered across a reload, and "Reset" brings the defaults back.
+test('table display settings survive a reload and reset', async ({ page }) => {
+  await page.goto('/routes', { waitUntil: 'domcontentloaded' })
+  await page.waitForTimeout(1500)
+  const header = page.locator('main table thead')
+  await expect(header).toContainText('Klijent')
+
+  await page.getByRole('button', { name: 'Prikaz' }).click()
+  await page.getByRole('menuitemcheckbox', { name: 'Klijent' }).click()
+  await page.getByRole('menuitemradio', { name: 'Kompaktno' }).click()
+  await page.keyboard.press('Escape')
+  await page.reload()
+  await page.waitForTimeout(1500)
+  await expect(header).not.toContainText('Klijent')
+
+  await page.getByRole('button', { name: 'Prikaz' }).click()
+  await page.getByRole('menuitem', { name: 'Vrati podrazumevano' }).click()
+  await expect(header).toContainText('Klijent')
+})
