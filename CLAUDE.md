@@ -59,6 +59,7 @@ src/
 │   ├── partners/   # Clients, suppliers
 │   ├── permits/    # Transport permits (CEMT, bilateral)
 │   ├── reports/    # PDF/Excel downloads + statistics/profitability charts
+│   ├── search/     # Global search palette (Ctrl/⌘+K)
 │   └── spedition/  # Routes, expenses, stops
 │   └── {feature}/
 │       ├── api/        # GraphQL queries (Apollo) + REST mutations (TanStack)
@@ -117,6 +118,11 @@ src/
 21. Enum values (statuses, types, roles) are never rendered raw — use the existing i18n label maps (e.g. `fleet:documents.vehicleTypes.*`) with `defaultValue` as fallback
 22. App shell (`src/app/**`, anything statically imported by `main.tsx`) imports shared UI from concrete modules (`@/shared/ui/button`), not barrels, to keep lazy-only code out of the entry chunk
 23. Accessibility: `pnpm lint` includes `eslint-plugin-jsx-a11y` (recommended). A clickable non-button element needs `role="button"`, `tabIndex={0}` and `onKeyDown={(e) => activateOnKey(e, action)}` (`@/shared/utils/a11y`); prefer a real `<button>`. The e2e axe check (`e2e/a11y.spec.ts`) fails on critical violations and on any colour-contrast failure (pages, drawers, create forms; light theme). Coloured text uses the `-text` tokens (`text-destructive-text`, `text-success-text`, …), never the fill colour (`text-destructive`), so it stays ≥ 4.5:1 in both themes
+24. Layout: no desktop top bar. The sidebar holds search (Ctrl/⌘+K, `features/search`), notifications (`<NotificationBell variant="sidebar" />`) and, in its footer, the profile menu (`app/layouts/user-menu.tsx`: theme, language, feedback, logout). Phones get a slim top bar with the sidebar trigger
+25. Global search: one GraphQL query (`features/search/api/use-global-search.ts`) searches orders, vehicles, drivers, partners and invoices, and each hit links to `/<page>?id=<id>` (opens the drawer). To add a record type, add it to that query + `SearchGroup` + the i18n `search.*` keys; pages come from the route manifest automatically
+26. Detail drawer → edit: pass `onEdit={crud.detail.edit}` (never `crud.form.openEdit`) so closing the form returns to the drawer; a drawer that loaded the full record may call `onEdit(record)`. Call `onEdit()` with no arguments from buttons (no `onClick={onEdit}`, it would pass the click event)
+27. Loading: skeletons for content, `Spinner` inside buttons/overlays, `TruckLoader` (`@/shared/ui/truck-loader`) only for whole-page waits. The boot screen in `index.html` is the same truck; keep them in sync
+28. Glass (`glass` utility in `globals.css`) only on floating layers (popovers, menus, lists). Never on the sidebar, tables, forms or drawers. Primary buttons darken on hover (`hover:bg-primary-hover`), never fade (fading broke contrast)
 
 ## Routes & Sidebar
 

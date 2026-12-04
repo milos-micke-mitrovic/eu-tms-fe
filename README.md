@@ -26,7 +26,8 @@ Server address, access and the full procedure: `info/DEPLOYMENT.md` in the team 
 `pnpm test:e2e` logs in as the demo dispatcher (`marko@demo.rs`) and the tenant admin, opens every
 sidebar page and fails on console errors, uncaught exceptions, API responses ≥ 400, a missing page
 title or a wrong role redirect. It also opens every page's first row drawer and create form (nothing is saved), and checks that list
-state (search, open drawer) survives a reload. In dev builds a missing translation logs a console error,
+state (search, open drawer) survives a reload, closing an edit form returns to its drawer, and global
+search (Ctrl/⌘+K) reaches pages and records. In dev builds a missing translation logs a console error,
 so this also catches raw keys built at runtime (``t(`statuses.${s}`)``).
 Screenshots of every page are in the HTML report (`pnpm exec playwright show-report`).
 
