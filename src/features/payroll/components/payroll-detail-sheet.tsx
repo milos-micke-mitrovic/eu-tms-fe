@@ -233,7 +233,7 @@ export function PayrollDetailSheet({
                       size="sm"
                       onClick={openAdjust}
                     >
-                      <Pencil className="mr-1 size-3.5" />
+                      <Pencil className="size-3.5" />
                       {t('actions.adjust')}
                     </Button>
                     <Button
@@ -243,7 +243,7 @@ export function PayrollDetailSheet({
                       onClick={handleRecalculate}
                       disabled={recalculateMutation.isPending}
                     >
-                      <RefreshCw className="mr-1 size-3.5" />
+                      <RefreshCw className="size-3.5" />
                       {t('actions.recalculate')}
                     </Button>
                     <Button
@@ -251,7 +251,7 @@ export function PayrollDetailSheet({
                       size="sm"
                       onClick={() => setConfirmOpen(true)}
                     >
-                      <CheckCircle2 className="mr-1 size-3.5" />
+                      <CheckCircle2 className="size-3.5" />
                       {t('actions.confirm')}
                     </Button>
                   </>
@@ -263,7 +263,7 @@ export function PayrollDetailSheet({
                     onClick={handleMarkPaid}
                     disabled={markPaidMutation.isPending}
                   >
-                    <Wallet className="mr-1 size-3.5" />
+                    <Wallet className="size-3.5" />
                     {t('actions.markPaid')}
                   </Button>
                 )}
@@ -273,7 +273,7 @@ export function PayrollDetailSheet({
                   size="sm"
                   onClick={handleDownload}
                 >
-                  <Download className="mr-1 size-3.5" />
+                  <Download className="size-3.5" />
                   {t('actions.downloadPdf')}
                 </Button>
               </div>

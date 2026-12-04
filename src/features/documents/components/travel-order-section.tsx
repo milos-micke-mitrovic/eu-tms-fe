@@ -163,7 +163,7 @@ export function TravelOrderSection({
           onClick={handleCreate}
           disabled={createMutation.isPending || !canCreate}
         >
-          <Plus className="mr-2 size-4" />
+          <Plus className="size-4" />
           {createMutation.isPending
             ? t('common:app.loading')
             : t('travelOrder.create')}
@@ -272,7 +272,7 @@ export function TravelOrderSection({
                         downloadTravelOrderPdf(order.id, order.orderNumber)
                       }
                     >
-                      <FileText className="mr-1 size-4" />
+                      <FileText className="size-4" />
                       {t('travelOrder.download')}
                     </Button>
                     <Button

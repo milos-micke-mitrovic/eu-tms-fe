@@ -24,9 +24,9 @@ export function NhmImportButton() {
         disabled={importMutation.isPending}
       >
         {importMutation.isPending ? (
-          <Spinner className="mr-2 size-4" />
+          <Spinner className="size-4" />
         ) : (
-          <Upload className="mr-2 size-4" />
+          <Upload className="size-4" />
         )}
         {t('nhm.import')}
       </Button>

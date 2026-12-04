@@ -70,7 +70,7 @@ export function InvoiceDetailSheet({
                     onEdit()
                   }}
                 >
-                  <Pencil className="mr-1 size-3.5" />
+                  <Pencil className="size-3.5" />
                   {t('common:actions.edit')}
                 </Button>
               }
@@ -208,7 +208,7 @@ export function InvoiceDetailSheet({
                     )
                   }
                 >
-                  <FileText className="mr-2 size-4" />
+                  <FileText className="size-4" />
                   {t('invoices.downloadPdf')}
                 </Button>
                 <Button
@@ -220,7 +220,7 @@ export function InvoiceDetailSheet({
                     )
                   }
                 >
-                  <FileCode className="mr-2 size-4" />
+                  <FileCode className="size-4" />
                   {t('invoices.downloadXml')}
                 </Button>
               </div>

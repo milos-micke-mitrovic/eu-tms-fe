@@ -187,7 +187,7 @@ export function ExchangeRatesPage() {
               }}
               disabled={fetchNbsMutation.isPending}
             >
-              <RefreshCw className="mr-2 size-4" />
+              <RefreshCw className="size-4" />
               {fetchNbsMutation.isPending
                 ? t('common:app.loading')
                 : t('exchangeRates.admin.fetchNbs')}
@@ -255,7 +255,7 @@ export function ExchangeRatesPage() {
                 }}
                 disabled={manualRateMutation.isPending || !manualRate}
               >
-                <Plus className="mr-2 size-4" />
+                <Plus className="size-4" />
                 {manualRateMutation.isPending
                   ? t('common:app.loading')
                   : t('common:actions.add')}

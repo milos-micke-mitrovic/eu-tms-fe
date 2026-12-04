@@ -52,7 +52,7 @@ export function PartnerDetailSheet({
                   onEdit()
                 }}
               >
-                <Pencil className="mr-1 size-3.5" />
+                <Pencil className="size-3.5" />
                 {t('common:actions.edit')}
               </Button>
             )

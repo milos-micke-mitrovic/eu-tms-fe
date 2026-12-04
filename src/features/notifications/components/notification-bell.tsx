@@ -137,7 +137,7 @@ export function NotificationBell({ variant = 'icon' }: NotificationBellProps) {
               onClick={() => markAllAsRead.mutate()}
               disabled={markAllAsRead.isPending}
             >
-              <CheckCheck className="mr-1 size-3.5" />
+              <CheckCheck className="size-3.5" />
               {t('notifications.markAllRead')}
             </Button>
           )}

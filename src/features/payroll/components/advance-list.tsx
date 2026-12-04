@@ -38,7 +38,7 @@ export function AdvanceList({
       <div className="flex items-center justify-between">
         <BodySmall className="font-semibold">{t('advance.title')}</BodySmall>
         <Button type="button" variant="outline" size="sm" onClick={onAddClick}>
-          <Plus className="mr-1 size-3.5" />
+          <Plus className="size-3.5" />
           {t('actions.addAdvance')}
         </Button>
       </div>

@@ -302,7 +302,7 @@ export function InvoiceForm({ open, onClose, invoice }: InvoiceFormProps) {
                   size="sm"
                   onClick={() => append(makeEmptyItem())}
                 >
-                  <Plus className="mr-1 size-4" />
+                  <Plus className="size-4" />
                   {t('invoices.addItem')}
                 </Button>
               </div>

@@ -31,11 +31,11 @@ function ErrorFallback({ error, onRetry }: ErrorFallbackProps) {
             window.location.href = '/'
           }}
         >
-          <Home className="mr-2 size-4" />
+          <Home className="size-4" />
           {t('notFound.goHome')}
         </Button>
         <Button onClick={onRetry}>
-          <RefreshCw className="mr-2 size-4" />
+          <RefreshCw className="size-4" />
           {t('errorBoundary.retry')}
         </Button>
       </div>

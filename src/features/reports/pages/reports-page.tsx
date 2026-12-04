@@ -101,9 +101,9 @@ export function ReportsPage() {
               className="flex-1"
             >
               {loading === 'expense-pdf' ? (
-                <Loader2 className="mr-2 size-4 animate-spin" />
+                <Loader2 className="size-4 animate-spin" />
               ) : (
-                <FileDown className="mr-2 size-4" />
+                <FileDown className="size-4" />
               )}
               {loading === 'expense-pdf' ? t('generating') : t('downloadPdf')}
             </Button>
@@ -114,9 +114,9 @@ export function ReportsPage() {
               className="flex-1"
             >
               {loading === 'expense-xlsx' ? (
-                <Loader2 className="mr-2 size-4 animate-spin" />
+                <Loader2 className="size-4 animate-spin" />
               ) : (
-                <FileDown className="mr-2 size-4" />
+                <FileDown className="size-4" />
               )}
               {loading === 'expense-xlsx'
                 ? t('generating')
@@ -164,9 +164,9 @@ export function ReportsPage() {
               className="w-full"
             >
               {loading === 'profitability' ? (
-                <Loader2 className="mr-2 size-4 animate-spin" />
+                <Loader2 className="size-4 animate-spin" />
               ) : (
-                <FileDown className="mr-2 size-4" />
+                <FileDown className="size-4" />
               )}
               {loading === 'profitability' ? t('generating') : t('downloadPdf')}
             </Button>
@@ -206,9 +206,9 @@ export function ReportsPage() {
               className="w-full"
             >
               {loading === 'fleet' ? (
-                <Loader2 className="mr-2 size-4 animate-spin" />
+                <Loader2 className="size-4 animate-spin" />
               ) : (
-                <FileDown className="mr-2 size-4" />
+                <FileDown className="size-4" />
               )}
               {loading === 'fleet' ? t('generating') : t('downloadExcel')}
             </Button>

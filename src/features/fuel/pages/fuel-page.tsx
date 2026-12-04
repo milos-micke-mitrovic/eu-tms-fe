@@ -44,7 +44,7 @@ export function FuelPage() {
         title={t('title')}
         action={
           <Button onClick={() => setTankFormOpen(true)}>
-            <Plus className="mr-2 size-4" />
+            <Plus className="size-4" />
             {t('addTank')}
           </Button>
         }
@@ -58,7 +58,7 @@ export function FuelPage() {
           description={t('common:actions.addFirst')}
           action={
             <Button size="sm" onClick={() => setTankFormOpen(true)}>
-              <Plus className="mr-2 size-4" />
+              <Plus className="size-4" />
               {t('addTank')}
             </Button>
           }

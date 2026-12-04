@@ -63,7 +63,7 @@ export function CmrSection({ routeId }: CmrSectionProps) {
           </div>
           <BodySmall className="font-medium">{t('cmr.noDocuments')}</BodySmall>
           <Button size="sm" onClick={() => setDialogOpen(true)}>
-            <Plus className="mr-2 size-4" />
+            <Plus className="size-4" />
             {t('cmr.generate')}
           </Button>
         </div>
@@ -71,7 +71,7 @@ export function CmrSection({ routeId }: CmrSectionProps) {
         <div className="space-y-3">
           <div className="flex justify-end">
             <Button size="sm" onClick={() => setDialogOpen(true)}>
-              <Plus className="mr-2 size-4" />
+              <Plus className="size-4" />
               {t('cmr.generate')}
             </Button>
           </div>
@@ -99,7 +99,7 @@ export function CmrSection({ routeId }: CmrSectionProps) {
                 size="sm"
                 onClick={() => downloadCmrPdf(cmr.id, cmr.cmrNumber)}
               >
-                <FileText className="mr-1 size-4" />
+                <FileText className="size-4" />
                 {t('cmr.download')}
               </Button>
             </div>

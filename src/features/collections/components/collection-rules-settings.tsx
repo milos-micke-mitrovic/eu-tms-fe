@@ -125,7 +125,7 @@ export function CollectionRulesSettings() {
       <div className="flex items-center justify-between">
         <BodySmall className="font-semibold">{t('rules.title')}</BodySmall>
         <Button variant="outline" size="sm" onClick={openCreate}>
-          <Plus className="mr-1 size-3.5" />
+          <Plus className="size-3.5" />
           {t('rules.add')}
         </Button>
       </div>
@@ -143,7 +143,7 @@ export function CollectionRulesSettings() {
             {t('rules.empty')}
           </Caption>
           <Button variant="outline" size="sm" onClick={openCreate}>
-            <Plus className="mr-1 size-3.5" />
+            <Plus className="size-3.5" />
             {t('rules.add')}
           </Button>
         </div>

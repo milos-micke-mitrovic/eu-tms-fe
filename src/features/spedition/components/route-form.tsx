@@ -703,7 +703,7 @@ export function RouteForm({ open, onClose, route }: RouteFormProps) {
                     })
                   }
                 >
-                  <Plus className="mr-2 size-4" />
+                  <Plus className="size-4" />
                   {t('stops.addNew')}
                 </Button>
               </div>

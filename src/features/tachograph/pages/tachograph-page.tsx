@@ -199,11 +199,11 @@ export function TachographPage() {
           action={
             <div className="flex gap-2">
               <Button variant="outline" onClick={() => setDddDialogOpen(true)}>
-                <Upload className="mr-2 size-4" />
+                <Upload className="size-4" />
                 {t('ddd.uploadButton')}
               </Button>
               <Button onClick={handleNewEntry}>
-                <Plus className="mr-2 size-4" />
+                <Plus className="size-4" />
                 {t('entry.addTitle')}
               </Button>
             </div>
@@ -315,7 +315,7 @@ export function TachographPage() {
                     downloadPdf(selectedDriverId, weekStartStr, weekEndStr)
                   }
                 >
-                  <FileDown className="mr-2 size-4" />
+                  <FileDown className="size-4" />
                   {t('report.downloadPdf')}
                 </Button>
               )}
@@ -329,7 +329,7 @@ export function TachographPage() {
                   onAddEntry={handleAddEntry}
                 />
                 <Button variant="outline" onClick={handleAddToday}>
-                  <Plus className="mr-2 size-4" />
+                  <Plus className="size-4" />
                   {t('entry.addToday')}
                 </Button>
               </>

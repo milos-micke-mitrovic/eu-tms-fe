@@ -132,7 +132,7 @@ export function VehicleDetailSheet({
                     onEdit()
                   }}
                 >
-                  <Pencil className="mr-1 size-3.5" />
+                  <Pencil className="size-3.5" />
                   {t('common:actions.edit')}
                 </Button>
               )
@@ -199,7 +199,7 @@ export function VehicleDetailSheet({
               <TabsContent value="documents" className="mt-4 space-y-4">
                 <div className="flex justify-end">
                   <Button size="sm" onClick={() => setUploadOpen(true)}>
-                    <Plus className="mr-2 size-4" />
+                    <Plus className="size-4" />
                     {t('documents.upload')}
                   </Button>
                 </div>

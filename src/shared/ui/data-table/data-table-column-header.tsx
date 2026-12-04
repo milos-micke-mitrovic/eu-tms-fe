@@ -40,11 +40,11 @@ export function DataTableColumnHeader<TData, TValue>({
       >
         <span>{title}</span>
         {column.getIsSorted() === 'desc' ? (
-          <ArrowDown className="ml-2 size-4" />
+          <ArrowDown className="size-4" />
         ) : column.getIsSorted() === 'asc' ? (
-          <ArrowUp className="ml-2 size-4" />
+          <ArrowUp className="size-4" />
         ) : (
-          <ChevronsUpDown className="text-muted-foreground/70 ml-2 size-4" />
+          <ChevronsUpDown className="text-muted-foreground/70 size-4" />
         )}
       </Button>
     </div>

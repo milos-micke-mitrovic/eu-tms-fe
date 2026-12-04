@@ -175,7 +175,7 @@ export function CodebooksPage() {
             <div className="flex gap-2">
               {tab === 'nhm-codes' && <NhmImportButton />}
               <Button onClick={() => setCreateOpen(true)}>
-                <Plus className="mr-2 size-4" />
+                <Plus className="size-4" />
                 {t('common:actions.add')}
               </Button>
             </div>

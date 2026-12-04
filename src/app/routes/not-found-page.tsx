@@ -22,11 +22,11 @@ export function NotFoundPage() {
         </Caption>
         <div className="flex items-center justify-center gap-3">
           <Button variant="outline" onClick={() => navigate(-1)}>
-            <ArrowLeft className="mr-2 size-4" />
+            <ArrowLeft className="size-4" />
             {t('actions.back')}
           </Button>
           <Button onClick={() => navigate('/')}>
-            <Home className="mr-2 size-4" />
+            <Home className="size-4" />
             {t('notFound.goHome')}
           </Button>
         </div>

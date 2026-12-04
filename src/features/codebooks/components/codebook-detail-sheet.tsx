@@ -46,7 +46,7 @@ export function CodebookDetailSheet({
           actions={
             onEdit && (
               <Button variant="outline" size="sm" onClick={() => onEdit?.()}>
-                <Pencil className="mr-1 size-3.5" />
+                <Pencil className="size-3.5" />
                 {t('common:actions.edit')}
               </Button>
             )

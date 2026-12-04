@@ -345,7 +345,7 @@ export function TachographEntrySheet({
                       className="text-destructive-text"
                       onClick={() => setDeleteConfirmOpen(true)}
                     >
-                      <Trash2 className="mr-1 size-3.5" />
+                      <Trash2 className="size-3.5" />
                       {t('entry.delete')}
                     </Button>
                   )}
@@ -357,7 +357,7 @@ export function TachographEntrySheet({
                       onClick={handleConfirm}
                       disabled={confirmMutation.isPending}
                     >
-                      <CheckCircle2 className="mr-1 size-3.5" />
+                      <CheckCircle2 className="size-3.5" />
                       {t('entry.confirm')}
                     </Button>
                   )}

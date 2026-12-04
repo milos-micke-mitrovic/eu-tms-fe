@@ -115,7 +115,7 @@ export function TenantForm({ open, onClose, tenant }: TenantFormProps) {
                       className="text-destructive-text"
                       onClick={() => setDeleteConfirmOpen(true)}
                     >
-                      <Trash2 className="mr-1 size-3.5" />
+                      <Trash2 className="size-3.5" />
                       {t('sheet.delete')}
                     </Button>
                   )}
@@ -212,7 +212,7 @@ export function TenantForm({ open, onClose, tenant }: TenantFormProps) {
                     size="sm"
                     onClick={() => setCompanyDialogOpen(true)}
                   >
-                    <Plus className="mr-2 size-4" />
+                    <Plus className="size-4" />
                     {t('companies.addCompany')}
                   </Button>
                 </>
@@ -271,7 +271,7 @@ export function TenantForm({ open, onClose, tenant }: TenantFormProps) {
                         : undefined
                     }
                   >
-                    <Plus className="mr-2 size-4" />
+                    <Plus className="size-4" />
                     {t('admins.addAdmin')}
                   </Button>
                 </>

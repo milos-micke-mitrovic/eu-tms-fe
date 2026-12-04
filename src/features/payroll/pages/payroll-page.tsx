@@ -416,7 +416,7 @@ export function PayrollPage() {
                     className="w-full"
                     onClick={() => openConfigSheet(activeConfigDriverId, null)}
                   >
-                    <Plus className="mr-1 size-3.5" />
+                    <Plus className="size-3.5" />
                     {t('actions.addConfig')}
                   </Button>
                 </div>

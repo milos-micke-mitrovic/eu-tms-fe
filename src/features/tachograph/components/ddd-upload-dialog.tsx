@@ -191,7 +191,7 @@ export function DddUploadDialog({
               >
                 {previewMutation.isPending ? (
                   <>
-                    <Spinner className="mr-2 size-4" />
+                    <Spinner className="size-4" />
                     {t('ddd.reading')}
                   </>
                 ) : (
@@ -404,7 +404,7 @@ export function DddUploadDialog({
               >
                 {importMutation.isPending ? (
                   <>
-                    <Spinner className="mr-2 size-4" />
+                    <Spinner className="size-4" />
                     {t('ddd.importing')}
                   </>
                 ) : (

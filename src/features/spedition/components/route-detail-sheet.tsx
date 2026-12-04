@@ -129,7 +129,7 @@ export function RouteDetailSheet({
                         onEdit(route as unknown as RouteListItem)
                       }}
                     >
-                      <Pencil className="mr-1 size-3.5" />
+                      <Pencil className="size-3.5" />
                       {t('common:actions.edit')}
                     </Button>
                   </div>
@@ -508,7 +508,7 @@ export function RouteDetailSheet({
                       variant="outline"
                       onClick={() => setPerDiemConfirmOpen(true)}
                     >
-                      <Calculator className="mr-2 size-4" />
+                      <Calculator className="size-4" />
                       {t('perDiem.calculate')}
                     </Button>
                     <Button
@@ -518,7 +518,7 @@ export function RouteDetailSheet({
                         setExpenseFormOpen(true)
                       }}
                     >
-                      <Plus className="mr-2 size-4" />
+                      <Plus className="size-4" />
                       {t('expenses.addNew')}
                     </Button>
                   </div>
