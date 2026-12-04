@@ -282,7 +282,7 @@ function AutocompleteInput({
       {showDropdown && (
         <div
           ref={listRef}
-          className="border-border bg-popover absolute top-full right-0 left-0 z-50 mt-1 max-h-48 overflow-y-auto rounded-md border p-1 shadow-md"
+          className="border-border glass absolute top-full right-0 left-0 z-50 mt-1 max-h-48 overflow-y-auto rounded-md border p-1 shadow-md"
         >
           {(isSearchPending || loading) && (
             <div className="text-muted-foreground flex items-center justify-center gap-2 px-2 py-3 text-sm">

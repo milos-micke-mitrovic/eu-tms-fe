@@ -243,3 +243,24 @@
     transform: translateX(-24px);
   }
 }
+
+/*
+ * Glass: floating layers only (popovers, menus, select/autocomplete lists).
+ * Big or always-visible surfaces (sidebar, tables, forms, drawers) stay solid
+ * for readability and speed. Solid where blur is unsupported or the user
+ * asks for less transparency.
+ */
+@utility glass {
+  background-color: color-mix(in oklab, var(--popover) 82%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+
+  @supports not (backdrop-filter: blur(1px)) {
+    background-color: var(--popover);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--popover);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
