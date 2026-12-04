@@ -132,6 +132,45 @@ describe('useApiMutation', () => {
     await expect(act(() => result.current.mutateAsync())).rejects.toThrow()
     expect(toastSuccess).not.toHaveBeenCalled()
   })
+
+  it("keeps the QueryClient's default onError (the global error toast)", async () => {
+    const globalOnError = vi.fn()
+    const queryClient = new QueryClient({
+      defaultOptions: { mutations: { onError: globalOnError } },
+    })
+    const Wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    )
+    const { result } = renderHook(
+      () =>
+        useApiMutation({ mutationFn: () => Promise.reject(new Error('x')) }),
+      { wrapper: Wrapper }
+    )
+    await expect(act(() => result.current.mutateAsync())).rejects.toThrow()
+    expect(globalOnError).toHaveBeenCalledTimes(1)
+  })
+
+  it('a caller onError replaces the global one', async () => {
+    const globalOnError = vi.fn()
+    const own = vi.fn()
+    const queryClient = new QueryClient({
+      defaultOptions: { mutations: { onError: globalOnError } },
+    })
+    const Wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    )
+    const { result } = renderHook(
+      () =>
+        useApiMutation({
+          mutationFn: () => Promise.reject(new Error('x')),
+          onError: own,
+        }),
+      { wrapper: Wrapper }
+    )
+    await expect(act(() => result.current.mutateAsync())).rejects.toThrow()
+    expect(own).toHaveBeenCalledTimes(1)
+    expect(globalOnError).not.toHaveBeenCalled()
+  })
 })
 
 describe('createCrudMutations', () => {

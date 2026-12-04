@@ -9,9 +9,7 @@ import { httpClient } from './http-client'
 import { syncResources, type SyncSpec } from './sync'
 
 type SuccessMessage<TData, TVars> =
-  | string
-  | false
-  | ((data: TData, vars: TVars) => string)
+  string | false | ((data: TData, vars: TVars) => string)
 
 export type ApiMutationOptions<TData, TVars> = {
   mutationFn: (vars: TVars) => Promise<TData>
@@ -46,7 +44,9 @@ export function useApiMutation<TData = unknown, TVars = void>({
       }
       return onSuccess?.(data, vars, ...rest)
     },
-    onError,
+    // Only when given: TanStack spreads these options over the QueryClient
+    // defaults, so `onError: undefined` would erase the global error toast.
+    ...(onError && { onError }),
   })
 }
 
