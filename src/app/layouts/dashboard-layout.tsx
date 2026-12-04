@@ -7,9 +7,7 @@ import {
 import { AppSidebar } from './app-sidebar'
 import { RouteGuard } from '@/app/routes/route-guard'
 import { NotificationBell } from '@/features/notifications/components/notification-bell'
-import { LanguageSwitcher } from '@/shared/components/language-switcher'
-import { ThemeToggle } from '@/shared/components/theme-toggle'
-import { FeedbackButton } from '@/shared/components/feedback-button'
+import { Logo } from '@/shared/components/logo'
 import { useAuth } from '@/app/providers/auth-provider'
 import { isSuperAdmin } from '@/features/auth/utils'
 
@@ -26,16 +24,16 @@ export function DashboardLayout() {
       <SidebarProvider>
         <AppSidebar />
         <SidebarInset className="overflow-hidden">
-          <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4">
+          {/* Phones/tablets only: the sidebar is off-canvas there and needs a
+              trigger. On desktop everything lives in the sidebar. */}
+          <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4 md:hidden">
             <SidebarTrigger />
-            <div className="ml-auto flex items-center gap-1">
-              <FeedbackButton />
-              <ThemeToggle />
-              <LanguageSwitcher />
+            <Logo size="md" />
+            <div className="ml-auto">
               <NotificationBell />
             </div>
           </header>
-          <div className="relative min-h-0 min-w-0 flex-1 overflow-auto p-4">
+          <div className="relative min-h-0 min-w-0 flex-1 overflow-auto p-4 md:px-6 md:pt-6">
             <Outlet />
           </div>
         </SidebarInset>

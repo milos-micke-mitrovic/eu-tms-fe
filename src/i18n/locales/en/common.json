@@ -239,5 +239,29 @@
     "screen": "Screen",
     "window": "window",
     "role": "Role"
+  },
+  "search": {
+    "button": "Search",
+    "title": "Search",
+    "description": "Search orders, vehicles, drivers, partners, invoices and pages",
+    "placeholder": "Search orders, vehicles, drivers, partners…",
+    "pages": "Pages",
+    "routes": "Orders",
+    "vehicles": "Vehicles",
+    "drivers": "Drivers",
+    "partners": "Partners",
+    "invoices": "Invoices",
+    "empty": "No results",
+    "loading": "Searching…",
+    "hintNavigate": "navigate",
+    "hintOpen": "open",
+    "hintClose": "close"
+  },
+  "userMenu": {
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "language": "Language",
+    "account": "Account"
   }
 }

@@ -2,6 +2,7 @@ import { Bell, CheckCheck, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/shared/ui/button'
 import { Badge } from '@/shared/ui/badge'
+import { SidebarMenuButton } from '@/shared/ui/sidebar'
 import {
   Popover,
   PopoverContent,
@@ -64,40 +65,66 @@ function NotificationItem({ notification }: { notification: Notification }) {
   )
 }
 
-export function NotificationBell() {
+type NotificationBellProps = {
+  /** `sidebar`: a full-width sidebar row (desktop); `icon`: a top-bar button. */
+  variant?: 'sidebar' | 'icon'
+}
+
+export function NotificationBell({ variant = 'icon' }: NotificationBellProps) {
   const { t } = useTranslation('navigation')
   const { data, isError } = useNotifications(0, 20)
   const markAllAsRead = useMarkAllAsRead()
 
   const notifications = !isError && data?.content ? data.content : []
   const unreadCount = notifications.filter((n) => !n.read).length
+  // Include the visible count so the name matches what's on screen.
+  const label =
+    unreadCount > 0
+      ? `${t('sidebar.notifications')} ${unreadCount}`
+      : t('sidebar.notifications')
 
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="relative"
-          // Include the visible count so the name matches what's on screen.
-          aria-label={
-            unreadCount > 0
-              ? `${t('sidebar.notifications')} ${unreadCount}`
-              : t('sidebar.notifications')
-          }
-        >
-          <Bell className="size-5" />
-          {unreadCount > 0 && (
-            <Badge
-              variant="destructive"
-              className="absolute -top-1 -right-1 flex size-5 items-center justify-center p-0 text-[10px]"
-            >
-              {unreadCount}
-            </Badge>
-          )}
-        </Button>
+        {variant === 'sidebar' ? (
+          <SidebarMenuButton tooltip={label} aria-label={label}>
+            <Bell className="size-4" />
+            <span>{t('sidebar.notifications')}</span>
+            {unreadCount > 0 && (
+              <Badge
+                variant="destructive"
+                // Collapsed sidebar: a dot on the icon instead of the count.
+                className="ml-auto h-5 min-w-5 justify-center px-1.5 text-[10px] group-data-[collapsible=icon]:absolute group-data-[collapsible=icon]:top-1 group-data-[collapsible=icon]:right-1 group-data-[collapsible=icon]:size-2 group-data-[collapsible=icon]:min-w-0 group-data-[collapsible=icon]:p-0 group-data-[collapsible=icon]:text-[0px]"
+              >
+                {unreadCount}
+              </Badge>
+            )}
+          </SidebarMenuButton>
+        ) : (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="relative"
+            aria-label={label}
+          >
+            <Bell className="size-5" />
+            {unreadCount > 0 && (
+              <Badge
+                variant="destructive"
+                className="absolute -top-1 -right-1 flex size-5 items-center justify-center p-0 text-[10px]"
+              >
+                {unreadCount}
+              </Badge>
+            )}
+          </Button>
+        )}
       </PopoverTrigger>
-      <PopoverContent align="end" className="w-80 p-0">
+      <PopoverContent
+        side={variant === 'sidebar' ? 'right' : 'bottom'}
+        align={variant === 'sidebar' ? 'start' : 'end'}
+        sideOffset={8}
+        className="w-80 p-0"
+      >
         <div className="flex items-center justify-between border-b p-3">
           <BodySmall className="font-medium">
             {t('sidebar.notifications')}

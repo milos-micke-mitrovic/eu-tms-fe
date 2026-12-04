@@ -20,6 +20,8 @@
   /* Primary - main interactive elements */
   --primary: hsl(var(--brand-primary));
   --primary-foreground: hsl(var(--brand-primary-foreground));
+  /* Hover darkens (more contrast with white text), never lightens. */
+  --primary-hover: hsl(173 80% 21%);
 
   /* Secondary - less prominent actions */
   --secondary: hsl(var(--brand-neutral-100));
@@ -96,6 +98,8 @@
 
   --primary: hsl(173 80% 45%);
   --primary-foreground: hsl(0 0% 0%);
+  /* Dark mode text is black: hover lightens for more contrast. */
+  --primary-hover: hsl(173 80% 52%);
 
   --secondary: hsl(var(--brand-neutral-800));
   --secondary-foreground: hsl(var(--brand-neutral-50));

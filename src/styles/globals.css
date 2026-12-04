@@ -30,6 +30,7 @@
   /* Primary */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
 
   /* Secondary */
   --color-secondary: var(--secondary);

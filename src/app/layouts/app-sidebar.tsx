@@ -1,7 +1,7 @@
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import * as Collapsible from '@radix-ui/react-collapsible'
-import { LogOut, ChevronRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import {
   Popover,
   PopoverTrigger,
@@ -18,12 +18,14 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarHeader,
+  SidebarTrigger,
   useSidebar,
 } from '@/shared/ui/sidebar'
-import { H4, Label, Caption, BodySmall } from '@/shared/ui/typography'
+import { H4, BodySmall } from '@/shared/ui/typography'
 import { useAuth } from '@/app/providers/auth-provider'
-import { useLogout } from '@/features/auth/api'
-import { getUserDisplayName, getUserInitials } from '@/features/auth/utils'
+import { GlobalSearch } from '@/features/search/components/global-search'
+import { NotificationBell } from '@/features/notifications/components/notification-bell'
+import { UserMenu } from './user-menu'
 import {
   APP_ROUTES,
   buildNav,
@@ -35,21 +37,9 @@ import {
 export function AppSidebar() {
   const { t } = useTranslation('navigation')
   const { state } = useSidebar()
-  const { user, logout } = useAuth()
-  const logoutMutation = useLogout()
-  const navigate = useNavigate()
+  const { user } = useAuth()
   const { pathname } = useLocation()
   const isCollapsed = state === 'collapsed'
-
-  const handleLogout = async () => {
-    try {
-      await logoutMutation.mutateAsync()
-    } catch {
-      // Continue with local logout even if API call fails
-    }
-    logout()
-    navigate('/login')
-  }
 
   const renderItem = ({ key, path, icon: Icon }: NavItem) => (
     <SidebarMenuItem key={key}>
@@ -80,16 +70,31 @@ export function AppSidebar() {
   return (
     <Sidebar>
       <SidebarHeader
-        className={`h-14 justify-center border-b ${isCollapsed ? 'px-1' : 'px-4'}`}
+        className={`h-14 flex-row items-center border-b ${isCollapsed ? 'justify-center px-1' : 'gap-2 px-4'}`}
       >
-        <div
-          className={`flex items-center ${isCollapsed ? 'justify-center' : 'gap-2'}`}
-        >
-          <Logo size={isCollapsed ? 'md' : 'lg'} className="shrink-0" />
-          {!isCollapsed && <H4>{t('common:app.name')}</H4>}
-        </div>
+        {isCollapsed ? (
+          <SidebarTrigger />
+        ) : (
+          <>
+            <Logo size="lg" className="shrink-0" />
+            <H4>{t('common:app.name')}</H4>
+            <SidebarTrigger className="text-muted-foreground ml-auto" />
+          </>
+        )}
       </SidebarHeader>
       <SidebarContent className="py-2">
+        <SidebarGroup className="py-1">
+          <SidebarGroupContent>
+            <SidebarMenu className="gap-1">
+              <SidebarMenuItem>
+                <GlobalSearch />
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <NotificationBell variant="sidebar" />
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
         {nav.main.map((entry) => {
           if (isNavGroup(entry)) {
             const active = isGroupActive(entry)
@@ -190,35 +195,10 @@ export function AppSidebar() {
           </SidebarGroup>
         )}
       </SidebarContent>
-      <SidebarFooter className="border-primary/20 border-t p-2">
+      <SidebarFooter className="border-t p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton
-              tooltip={user ? getUserDisplayName(user) : undefined}
-              className={`hover:bg-sidebar-accent ${isCollapsed ? 'justify-center' : ''}`}
-            >
-              <div className="bg-primary text-primary-foreground flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
-                {user ? getUserInitials(user) : '?'}
-              </div>
-              {!isCollapsed && (
-                <div className="flex flex-1 flex-col overflow-hidden">
-                  <Label truncate>{user ? getUserDisplayName(user) : ''}</Label>
-                  <Caption truncate className="text-muted-foreground">
-                    {user?.email}
-                  </Caption>
-                </div>
-              )}
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              onClick={handleLogout}
-              tooltip={t('auth:logout')}
-              className="text-destructive-text hover:bg-destructive/10 hover:text-destructive-text"
-            >
-              <LogOut className="size-4" />
-              <BodySmall as="span">{t('auth:logout')}</BodySmall>
-            </SidebarMenuButton>
+            <UserMenu />
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>

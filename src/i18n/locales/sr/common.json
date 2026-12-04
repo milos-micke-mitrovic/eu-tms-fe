@@ -239,5 +239,29 @@
     "screen": "Ekran",
     "window": "prozor",
     "role": "Uloga"
+  },
+  "search": {
+    "button": "Pretraga",
+    "title": "Pretraga",
+    "description": "Pretražite naloge, vozila, vozače, partnere, fakture i stranice",
+    "placeholder": "Pretražite naloge, vozila, vozače, partnere…",
+    "pages": "Stranice",
+    "routes": "Nalozi",
+    "vehicles": "Vozila",
+    "drivers": "Vozači",
+    "partners": "Partneri",
+    "invoices": "Fakture",
+    "empty": "Nema rezultata",
+    "loading": "Pretraga…",
+    "hintNavigate": "kretanje",
+    "hintOpen": "otvori",
+    "hintClose": "zatvori"
+  },
+  "userMenu": {
+    "theme": "Tema",
+    "light": "Svetla",
+    "dark": "Tamna",
+    "language": "Jezik",
+    "account": "Nalog"
   }
 }

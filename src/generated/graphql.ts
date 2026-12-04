@@ -1776,6 +1776,42 @@ export type InvoiceCollectionStatsQuery = {
   }
 }
 
+export type GlobalSearchQueryVariables = Exact<{
+  q: Scalars['String']['input']
+  size: Scalars['Int']['input']
+}>
+
+export type GlobalSearchQuery = {
+  routes: {
+    content: Array<{
+      id: string
+      internalNumber: string
+      partner?: { name: string } | null
+    }>
+  }
+  vehicles: {
+    content: Array<{
+      id: string
+      regNumber: string
+      make?: string | null
+      model?: string | null
+    }>
+  }
+  drivers: {
+    content: Array<{ id: string; firstName: string; lastName: string }>
+  }
+  partners: {
+    content: Array<{ id: string; name: string; city?: string | null }>
+  }
+  invoices: {
+    content: Array<{
+      id: string
+      invoiceNumber: string
+      partner?: { name: string } | null
+    }>
+  }
+}
+
 export type ExpenseSummaryQueryVariables = Exact<{
   from: Scalars['Date']['input']
   to: Scalars['Date']['input']

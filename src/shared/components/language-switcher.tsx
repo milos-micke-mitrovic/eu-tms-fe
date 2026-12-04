@@ -9,19 +9,25 @@ import {
 } from '@/shared/ui/overlay/dropdown-menu'
 import { BodySmall } from '@/shared/ui/typography'
 
-const languages = [
+export const LANGUAGES = [
   { code: 'sr', label: 'Srpski' },
   { code: 'en', label: 'English' },
 ] as const
+
+/** Switches the UI language and remembers it. */
+export function changeLanguage(
+  i18n: { changeLanguage: (lng: string) => unknown },
+  code: string
+) {
+  void i18n.changeLanguage(code)
+  localStorage.setItem('i18n-lang', code)
+}
 
 export function LanguageSwitcher() {
   const { t, i18n } = useTranslation('common')
   const currentLang = i18n.language
 
-  const handleChange = (code: string) => {
-    i18n.changeLanguage(code)
-    localStorage.setItem('i18n-lang', code)
-  }
+  const handleChange = (code: string) => changeLanguage(i18n, code)
 
   return (
     <DropdownMenu>
@@ -35,7 +41,7 @@ export function LanguageSwitcher() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        {languages.map(({ code, label }) => (
+        {LANGUAGES.map(({ code, label }) => (
           <DropdownMenuItem
             key={code}
             onClick={() => handleChange(code)}

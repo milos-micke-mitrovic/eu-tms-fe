@@ -12,13 +12,15 @@ const FEEDBACK_EMAIL = import.meta.env.VITE_FEEDBACK_EMAIL
  * app version, browser, screen size and role. Hidden when VITE_FEEDBACK_EMAIL
  * is unset.
  */
-export function FeedbackButton() {
+/**
+ * Builds the feedback `mailto:` link (page, app version, browser, screen
+ * size, role). Null when VITE_FEEDBACK_EMAIL is unset.
+ */
+export function useFeedbackMailto(): (() => string) | null {
   const { t } = useTranslation('common')
   const { user } = useAuth()
-
   if (!FEEDBACK_EMAIL) return null
-
-  const mailto = () =>
+  return () =>
     buildFeedbackMailto(
       FEEDBACK_EMAIL,
       {
@@ -31,6 +33,16 @@ export function FeedbackButton() {
       },
       t
     )
+}
+
+/**
+ * Icon button that opens a prefilled feedback email. Hidden when
+ * VITE_FEEDBACK_EMAIL is unset.
+ */
+export function FeedbackButton() {
+  const { t } = useTranslation('common')
+  const mailto = useFeedbackMailto()
+  if (!mailto) return null
 
   return (
     <Button variant="ghost" size="icon" asChild>
