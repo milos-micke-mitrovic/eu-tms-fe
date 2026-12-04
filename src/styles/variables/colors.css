@@ -27,7 +27,8 @@
 
   /* Muted - subdued backgrounds and text */
   --muted: hsl(var(--brand-neutral-100));
-  --muted-foreground: hsl(var(--brand-neutral-500));
+  /* 42%, not neutral-500 (45%): keeps 4.5:1 on muted/tinted badge backgrounds */
+  --muted-foreground: hsl(0 0% 42%);
 
   /* Accent - highlights, hover states */
   --accent: hsl(var(--brand-neutral-100));
@@ -117,11 +118,13 @@
   --info: hsl(199 89% 48%);
   --info-foreground: hsl(var(--brand-neutral-50));
 
-  /* On dark backgrounds the bright status colours already pass. */
+  /* On dark backgrounds the bright status colours pass, except red (below). */
   --success-text: var(--success);
   --warning-text: var(--warning);
   --info-text: var(--info);
-  --destructive-text: var(--destructive);
+  --destructive-text: hsl(
+    0 91% 71%
+  ); /* red-400: the button red is only 3.5:1 as text here */
 
   --border: hsl(0 0% 18%);
   --input: hsl(0 0% 18%);

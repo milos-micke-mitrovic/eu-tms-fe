@@ -57,7 +57,7 @@ function VehicleBarChart({
             )
           }}
         />
-        <Bar dataKey="total" fill="hsl(173, 80%, 40%)" radius={[0, 4, 4, 0]} />
+        <Bar dataKey="total" fill="var(--chart-1)" radius={[0, 4, 4, 0]} />
       </BarChart>
     </ResponsiveContainer>
   )

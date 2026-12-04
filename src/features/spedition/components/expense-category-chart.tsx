@@ -15,7 +15,7 @@ import { formatCurrency } from '@/shared/utils'
 import type { ExpenseSummaryItem } from '../types'
 
 const COLORS = [
-  'hsl(173, 80%, 40%)',
+  'var(--chart-1)',
   'hsl(220, 70%, 50%)',
   'hsl(280, 60%, 55%)',
   'hsl(340, 75%, 55%)',

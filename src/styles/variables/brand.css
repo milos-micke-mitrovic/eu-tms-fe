@@ -6,7 +6,7 @@
 
 :root {
   /* Primary - Main brand color (teal) */
-  --brand-primary: 173 80% 40%;
+  --brand-primary: 173 80% 26%; /* #0d776b: 5.4:1 with white text (was 40% = #14b8a5, 2.5:1) */
   --brand-primary-foreground: 0 0% 100%;
 
   /* Secondary - Complementary color (dark slate) */
