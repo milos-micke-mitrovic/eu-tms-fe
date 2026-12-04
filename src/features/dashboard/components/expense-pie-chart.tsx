@@ -4,23 +4,15 @@ import { BodySmall } from '@/shared/ui/typography'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { ExpandableChartCard } from '@/shared/components'
 import { formatCurrency } from '@/shared/utils'
+import { EXPENSE_CATEGORY_COLORS } from '@/features/spedition/constants'
 import type { DashboardData } from '../api/use-dashboard'
 
-const CATEGORY_COLORS: Record<string, string> = {
-  FUEL: '#3B82F6',
-  TOLL_DOMESTIC: '#8B5CF6',
-  TOLL_INTERNATIONAL: '#7C3AED',
-  PER_DIEM: '#F59E0B',
-  PARKING: '#6B7280',
-  VIGNETTE: '#10B981',
-  CUSTOMS: '#EF4444',
-  BORDER_FEE: '#F97316',
-  FERRY: '#06B6D4',
-  MAINTENANCE: '#8B5CF6',
-  WASH: '#14B8A6',
-  PHONE: '#A855F7',
-  FINE: '#DC2626',
-  OTHER: '#9CA3AF',
+/** Same colours as the expense charts on the routes pages. */
+function categoryColor(category: string): string {
+  return (
+    EXPENSE_CATEGORY_COLORS[category as keyof typeof EXPENSE_CATEGORY_COLORS] ??
+    EXPENSE_CATEGORY_COLORS.OTHER
+  )
 }
 
 type ExpensePieChartProps = {
@@ -55,10 +47,7 @@ function PieChartContent({
           label={false}
         >
           {chartData.map((entry) => (
-            <Cell
-              key={entry.category}
-              fill={CATEGORY_COLORS[entry.category] ?? '#9CA3AF'}
-            />
+            <Cell key={entry.category} fill={categoryColor(entry.category)} />
           ))}
         </Pie>
         <Tooltip
@@ -89,7 +78,7 @@ function Legend({ chartData }: { chartData: ChartEntry[] }) {
           <span
             className="size-2.5 shrink-0 rounded-sm"
             style={{
-              backgroundColor: CATEGORY_COLORS[entry.category] ?? '#9CA3AF',
+              backgroundColor: categoryColor(entry.category),
             }}
           />
           <span className="text-muted-foreground truncate">{entry.name}</span>

@@ -98,7 +98,7 @@ export function ExpenseTrendChart({ data }: ExpenseTrendChartProps) {
         />
         <Bar
           dataKey="totalAmountRsd"
-          fill="#3B82F6"
+          fill="var(--chart-1)"
           radius={[4, 4, 0, 0]}
           maxBarSize={60}
         />
