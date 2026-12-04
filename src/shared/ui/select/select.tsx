@@ -142,7 +142,7 @@ function Select({
         >
           {displayLabel ? (
             <Tooltip delayDuration={500}>
-              <TooltipTrigger asChild onClick={(e) => e.preventDefault()}>
+              <TooltipTrigger asChild>
                 <span className="min-w-0 truncate text-sm">{displayLabel}</span>
               </TooltipTrigger>
               <TooltipContent>{displayLabel}</TooltipContent>
