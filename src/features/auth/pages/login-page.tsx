@@ -30,10 +30,6 @@ import { ThemeToggle } from '@/shared/components/theme-toggle'
 import { LanguageSwitcher } from '@/shared/components/language-switcher'
 import {
   Button,
-  H4,
-  Body,
-  BodySmall,
-  Caption,
   Form,
   FormField,
   FormItem,
@@ -102,105 +98,88 @@ export function LoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen">
-      {/* Background pattern — subtle grid */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#d1d5db_1px,transparent_1px)] [background-size:24px_24px] opacity-40 dark:bg-[radial-gradient(#4b5563_1px,transparent_1px)]" />
+    <div className="bg-background flex min-h-screen">
+      {/* Left: brand panel. Fixed deep-teal stops (not --primary, which is
+          light in dark mode) so it reads the same in both themes. */}
+      <aside className="relative hidden w-1/2 flex-col overflow-hidden bg-[linear-gradient(150deg,#05211f_0%,#0a3f3a_45%,#0d6b61_100%)] text-white lg:flex xl:w-[55%]">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(60rem_40rem_at_85%_-10%,rgba(45,212,191,0.22),transparent_60%),radial-gradient(40rem_30rem_at_-10%_110%,rgba(45,212,191,0.12),transparent_60%)]"
+        />
+        <RouteLine />
 
-      {/* Top-right controls */}
-      <div className="absolute top-4 right-4 z-10 flex items-center gap-1">
-        <ThemeToggle />
-        <LanguageSwitcher />
-      </div>
-
-      {/* Left side - Branding hero */}
-      <div className="relative hidden w-[55%] flex-col overflow-hidden lg:flex">
-        {/* Gradient background */}
-        <div className="from-primary via-primary/95 to-primary/80 absolute inset-0 bg-gradient-to-br" />
-        {/* Decorative circles */}
-        <div className="bg-primary-foreground/5 absolute -top-32 -right-32 size-96 rounded-full" />
-        <div className="bg-primary-foreground/5 absolute -bottom-24 -left-24 size-72 rounded-full" />
-        <div className="bg-primary-foreground/5 absolute right-24 bottom-32 size-48 rounded-full" />
-
-        <div className="relative flex flex-1 flex-col justify-between p-12">
-          {/* Logo */}
+        <div className="relative flex flex-1 flex-col justify-between p-12 xl:p-16">
           <div className="flex items-center gap-3">
-            <div className="bg-primary-foreground/15 flex size-12 items-center justify-center rounded-2xl backdrop-blur-sm">
-              <Logo size="md" className="text-primary-foreground" />
+            <div className="flex size-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15">
+              <Logo size="md" />
             </div>
-            <div>
-              <H4 className="text-primary-foreground tracking-tight">
-                {t('common:app.name')}
-              </H4>
-              <Caption className="text-primary-foreground/50 font-mono">
-                v{APP_VERSION}
-              </Caption>
-            </div>
+            <span className="text-lg font-semibold tracking-tight">
+              {t('common:app.name')}
+            </span>
           </div>
 
-          {/* Hero card */}
-          <div className="max-w-xl rounded-2xl border border-white/10 bg-white/10 p-10 shadow-2xl shadow-black/20 backdrop-blur-md">
-            <Body className="text-primary-foreground text-2xl leading-snug font-bold tracking-tight">
+          <div className="max-w-lg">
+            <p className="text-4xl leading-[1.15] font-semibold tracking-tight text-balance xl:text-5xl">
+              {t('login.branding.headline')}
+            </p>
+            <p className="mt-5 text-lg leading-relaxed text-white/70">
               {t('login.branding.description')}
-            </Body>
+            </p>
 
-            <div className="mt-8 grid grid-cols-2 gap-4">
+            <ul className="mt-10 grid grid-cols-2 gap-x-8 gap-y-5">
               {features.map(({ icon: Icon, labelKey }) => (
-                <div
-                  key={labelKey}
-                  className="flex items-center gap-3 rounded-xl bg-white/10 p-4 transition-colors hover:bg-white/15"
-                >
-                  <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/15">
-                    <Icon className="text-primary-foreground size-4.5" />
-                  </div>
-                  <BodySmall className="text-primary-foreground/90 font-medium">
-                    {t(labelKey, { defaultValue: labelKey.split('.').pop() })}
-                  </BodySmall>
-                </div>
+                <li key={labelKey} className="flex items-center gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/10 ring-1 ring-white/10">
+                    <Icon className="size-4 text-teal-200" aria-hidden />
+                  </span>
+                  <span className="text-sm font-medium text-white/85">
+                    {t(labelKey)}
+                  </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Footer */}
-          <Caption className="text-primary-foreground/40">
+          <p className="text-xs text-white/45">
             &copy; {new Date().getFullYear()} Skyhard
-          </Caption>
+            <span className="mx-2">·</span>
+            <span className="font-mono">v{APP_VERSION}</span>
+          </p>
         </div>
-      </div>
+      </aside>
 
-      {/* Right side - Login form */}
-      <div className="relative flex w-full flex-col items-center justify-center px-6 py-12 lg:w-[45%] lg:px-12">
-        {/* Mobile logo */}
-        <div className="mb-12 flex items-center gap-3 lg:hidden">
-          <div className="bg-primary flex size-12 items-center justify-center rounded-2xl">
-            <Logo size="md" className="text-primary-foreground" />
-          </div>
-          <H4 className="tracking-tight">{t('common:app.name')}</H4>
+      {/* Right: the form, flat on the page background */}
+      <main className="relative flex flex-1 flex-col items-center justify-center px-6 py-16">
+        <div className="absolute top-4 right-4 flex items-center gap-1">
+          <ThemeToggle />
+          <LanguageSwitcher />
         </div>
 
-        <div className="bg-background w-full max-w-[420px] rounded-2xl border p-8 shadow-xl dark:border-white/10 dark:shadow-[0_8px_40px_rgba(255,255,255,0.06)]">
-          {/* Welcome */}
-          <div className="mb-8">
-            <Body
-              as="h1"
-              className="text-foreground text-2xl font-bold tracking-tight"
-            >
-              {t('login.title')}
-            </Body>
-            <BodySmall className="text-muted-foreground mt-2">
-              {t('login.subtitle')}
-            </BodySmall>
+        <div className="w-full max-w-sm">
+          {/* Logo on small screens, where the brand panel is hidden */}
+          <div className="mb-10 flex items-center gap-3 lg:hidden">
+            <div className="bg-primary flex size-10 items-center justify-center rounded-xl">
+              <Logo size="sm" className="text-primary-foreground" />
+            </div>
+            <span className="text-lg font-semibold tracking-tight">
+              {t('common:app.name')}
+            </span>
           </div>
 
-          {/* Form */}
-          <Form form={form} onSubmit={onSubmit} className="space-y-5">
+          <h1 className="text-foreground text-2xl font-semibold tracking-tight">
+            {t('login.title')}
+          </h1>
+          <p className="text-muted-foreground mt-2 text-sm">
+            {t('login.subtitle')}
+          </p>
+
+          <Form form={form} onSubmit={onSubmit} className="mt-8 space-y-5">
             <FormField
               control={form.control}
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
-                    {t('login.email')}
-                  </FormLabel>
+                  <FormLabel>{t('login.email')}</FormLabel>
                   <FormControl>
                     <Input
                       type="email"
@@ -222,9 +201,7 @@ export function LoginPage() {
               name="password"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
-                    {t('login.password')}
-                  </FormLabel>
+                  <FormLabel>{t('login.password')}</FormLabel>
                   <FormControl>
                     <Input
                       type="password"
@@ -256,14 +233,41 @@ export function LoginPage() {
             </Button>
           </Form>
 
-          {/* Hint */}
-          <div className="mt-10 rounded-xl border border-dashed p-4 text-center">
-            <Caption className="text-muted-foreground">
-              {t('login.info.hint')}
-            </Caption>
-          </div>
+          <p className="text-muted-foreground mt-8 text-center text-xs leading-relaxed">
+            {t('login.info.hint')}
+          </p>
         </div>
-      </div>
+      </main>
     </div>
+  )
+}
+
+/** A faint dashed route with stops: the brand panel's only decoration. */
+function RouteLine() {
+  return (
+    <svg
+      aria-hidden
+      className="pointer-events-none absolute inset-0 size-full"
+      viewBox="0 0 800 900"
+      preserveAspectRatio="xMidYMid slice"
+      fill="none"
+    >
+      <path
+        d="M 560 960 C 600 840, 780 780, 720 640 S 580 420, 690 300 S 820 140, 860 60"
+        stroke="rgba(255,255,255,0.14)"
+        strokeWidth="2"
+        strokeDasharray="2 10"
+        strokeLinecap="round"
+      />
+      {[
+        [720, 640],
+        [690, 300],
+      ].map(([cx, cy]) => (
+        <g key={cx}>
+          <circle cx={cx} cy={cy} r="14" fill="rgba(45,212,191,0.10)" />
+          <circle cx={cx} cy={cy} r="5" fill="rgba(153,246,228,0.55)" />
+        </g>
+      ))}
+    </svg>
   )
 }

@@ -285,3 +285,18 @@
     backdrop-filter: none;
   }
 }
+
+/* Browser autofill: keep our input colours instead of Chrome's light-blue
+   fill, which glares in dark mode. The fill can't be overridden directly
+   (UA !important), so its transition is stretched to never finish.
+   Unlayered on purpose: it must beat the input's `transition-*` utility. */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  transition:
+    background-color 9999s ease-out 0s,
+    color 150ms,
+    box-shadow 150ms;
+}
