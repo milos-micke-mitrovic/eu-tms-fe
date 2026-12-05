@@ -76,7 +76,12 @@
     "density": "Row density",
     "densityNormal": "Normal",
     "densityCompact": "Compact",
-    "resetView": "Reset to default"
+    "resetView": "Reset to default",
+    "export": "Export",
+    "exporting": "Preparing export…",
+    "exported": "Exported rows: {{count}}. The CSV file opens in Excel.",
+    "exportTruncated": "Exported the first {{count}} of {{total}} rows. Narrow the filters for the rest.",
+    "exportFailed": "Export failed. Please try again."
   },
   "errors": {
     "generic": "An error occurred. Please try again.",

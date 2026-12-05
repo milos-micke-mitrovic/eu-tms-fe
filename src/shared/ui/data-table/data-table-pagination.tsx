@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Table } from '@tanstack/react-table'
 import {
   ChevronLeft,
@@ -14,12 +15,15 @@ type DataTablePaginationProps<TData> = {
   table: Table<TData>
   pageSizeOptions?: number[]
   totalCount?: number
+  /** Next to the row count (e.g. the table's Export button). */
+  extra?: ReactNode
 }
 
 export function DataTablePagination<TData>({
   table,
   pageSizeOptions = [10, 20, 50, 100],
   totalCount,
+  extra,
 }: DataTablePaginationProps<TData>) {
   const { t } = useTranslation('common')
   const { pageIndex, pageSize } = table.getState().pagination
@@ -44,9 +48,12 @@ export function DataTablePagination<TData>({
   return (
     <div className="flex items-center justify-between gap-2">
       {/* Stats - left side */}
-      <BodySmall color="muted" className="shrink-0">
-        {getStatsText()}
-      </BodySmall>
+      <div className="flex min-w-0 items-center gap-2">
+        <BodySmall color="muted" className="shrink-0">
+          {getStatsText()}
+        </BodySmall>
+        {extra}
+      </div>
 
       {/* Controls - right side */}
       <div className="flex items-center gap-2 sm:gap-6">

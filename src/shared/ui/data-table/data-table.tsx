@@ -10,10 +10,19 @@ import {
   type ColumnFiltersState,
   type PaginationState,
 } from '@tanstack/react-table'
-import { useMemo, useState, useRef, useEffect, type ReactNode } from 'react'
+import {
+  useCallback,
+  useMemo,
+  useState,
+  useRef,
+  useEffect,
+  type ReactNode,
+} from 'react'
 import { useTranslation } from 'react-i18next'
-import { AlertTriangle, Inbox, SearchX } from 'lucide-react'
-import { cn } from '@/shared/utils'
+import { AlertTriangle, Download, Inbox, SearchX } from 'lucide-react'
+import { toast } from 'sonner'
+import { cn, csvFilename, saveBlob, toCsv } from '@/shared/utils'
+import { Button } from '../button'
 import { Skeleton } from '../skeleton'
 import {
   Table,
@@ -36,6 +45,7 @@ import {
 import { TableViewMenu } from './table-view-menu'
 import { useTableView } from './use-table-view'
 import { useBreakpoints } from './use-breakpoints'
+import { ExportLoader, ExportRenderer, type ExportSource } from './table-export'
 
 /** Falls back to `row.id` when the page doesn't pass `getRowId`. */
 function defaultRowId(row: unknown): string | number | undefined {
@@ -77,7 +87,22 @@ type DataTableProps<TData, TValue> = {
   getRowName?: (row: TData) => string
   /** Accessible label for the table */
   'aria-label'?: string
+  /**
+   * Loads all filtered rows for "Export" (server-paginated tables; set by
+   * `useCrudPage`). Client-side tables export their rows without it; a
+   * server-paginated table without it has no export.
+   */
+  exportSource?: ExportSource<TData>
+  /** Base of the export filename. Default: `aria-label`, then the page title. */
+  exportName?: string
 }
+
+type ExportState<T> =
+  | { step: 'idle' }
+  | { step: 'loading' }
+  | { step: 'rendering'; rows: T[]; total: number }
+
+const EXPORT_TOAST = 'table-export'
 
 /**
  * True for a plain click on the row itself. Clicks on controls inside the row
@@ -122,6 +147,8 @@ export function DataTable<TData, TValue>({
   getRowId,
   getRowName,
   'aria-label': ariaLabel,
+  exportSource,
+  exportName,
 }: DataTableProps<TData, TValue>) {
   const { t } = useTranslation('common')
   const resolvedEmptyText = emptyText ?? t('table.noResults')
@@ -263,6 +290,65 @@ export function DataTable<TData, TValue>({
     />
   )
   const visibleColumnCount = table.getVisibleLeafColumns().length
+
+  // ── Export: every row matching the filters, as CSV ──
+  const [exportState, setExportState] = useState<ExportState<TData>>({
+    step: 'idle',
+  })
+  const canExport = !!exportSource || !manualPagination
+  const exporting = exportState.step !== 'idle'
+  const startExport = () => {
+    toast.loading(t('table.exporting'), { id: EXPORT_TOAST })
+    if (exportSource) {
+      setExportState({ step: 'loading' })
+    } else {
+      // Client-side: all rows, in the table's current sort order.
+      const rows = table.getPrePaginationRowModel().rows.map((r) => r.original)
+      setExportState({ step: 'rendering', rows, total: rows.length })
+    }
+  }
+  const onExportLoaded = useCallback(
+    (rows: TData[], totalCount: number | undefined) =>
+      setExportState({
+        step: 'rendering',
+        rows,
+        total: Math.max(totalCount ?? 0, rows.length),
+      }),
+    []
+  )
+  const onExportError = useCallback(() => {
+    toast.error(t('table.exportFailed'), { id: EXPORT_TOAST })
+    setExportState({ step: 'idle' })
+  }, [t])
+  const onExportRendered = (csvRows: string[][]) => {
+    if (exportState.step !== 'rendering') return
+    const blob = new Blob([toCsv(csvRows)], { type: 'text/csv;charset=utf-8' })
+    // Default name: the page title ("Ture | EU TMS" → "ture-2026-12-05.csv").
+    const name = exportName ?? ariaLabel ?? document.title.split(' | ')[0]
+    saveBlob(blob, csvFilename(name))
+    const count = exportState.rows.length
+    if (exportState.total > count) {
+      toast.warning(
+        t('table.exportTruncated', { count, total: exportState.total }),
+        { id: EXPORT_TOAST }
+      )
+    } else {
+      toast.success(t('table.exported', { count }), { id: EXPORT_TOAST })
+    }
+    setExportState({ step: 'idle' })
+  }
+  const exportButton = canExport ? (
+    <Button
+      variant="ghost"
+      size="sm"
+      className="text-muted-foreground"
+      onClick={startExport}
+      disabled={exporting || isTableLoading || displayData.length === 0}
+    >
+      <Download className="size-4" />
+      {t('table.export')}
+    </Button>
+  ) : null
 
   // Highlight row — from navigation or drawer close. Fades after 2s.
   const [activeHighlightId, setActiveHighlightId] = useState(highlightId)
@@ -491,11 +577,30 @@ export function DataTable<TData, TValue>({
         )}
       </div>
 
-      {pagination && (
+      {pagination ? (
         <DataTablePagination
           table={table}
           pageSizeOptions={pageSizeOptions}
           totalCount={totalCount}
+          extra={exportButton}
+        />
+      ) : (
+        exportButton && <div className="flex">{exportButton}</div>
+      )}
+
+      {exportState.step === 'loading' && exportSource && (
+        <ExportLoader
+          source={exportSource}
+          onLoaded={onExportLoaded}
+          onError={onExportError}
+        />
+      )}
+      {exportState.step === 'rendering' && (
+        <ExportRenderer
+          columns={columns}
+          columnVisibility={columnVisibility}
+          rows={exportState.rows}
+          onRendered={onExportRendered}
         />
       )}
     </div>

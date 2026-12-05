@@ -6,6 +6,10 @@ import {
   type TableQuery,
   type UrlTableStateOptions,
 } from './use-url-table-state'
+import {
+  EXPORT_LIMIT,
+  type ExportSource,
+} from '@/shared/ui/data-table/table-export'
 
 /** What a list page's data hook must return (see `toListResult`). */
 export type ListResult<T> = {
@@ -159,6 +163,15 @@ export function useCrudPage<T extends Identified, F extends FilterSchema>(
     loading: remove?.isPending ?? false,
   }
 
+  // "Export" loads every filtered row through the same list hook.
+  const exportSource = useMemo<ExportSource<T>>(
+    () => ({
+      useList,
+      query: { ...state.query, page: 0, size: EXPORT_LIMIT },
+    }),
+    [useList, state.query]
+  )
+
   const tableProps = {
     data: list.rows,
     isLoading: list.loading,
@@ -178,6 +191,7 @@ export function useCrudPage<T extends Identified, F extends FilterSchema>(
           pageIndex: state.pagination.pageIndex,
           pageSize: state.pagination.pageSize,
           onPaginationChange: state.onPaginationChange,
+          exportSource,
         }
       : {}),
     ...(sortable

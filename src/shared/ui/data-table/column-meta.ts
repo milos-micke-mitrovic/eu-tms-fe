@@ -20,6 +20,8 @@ declare module '@tanstack/react-table' {
     pin?: ColumnPin | false
     /** Name in the table's "Display" menu when the header isn't plain text. */
     label?: string
+    /** `false` leaves the column out of CSV exports (row selection and actions are always left out). */
+    export?: boolean
   }
 }
 

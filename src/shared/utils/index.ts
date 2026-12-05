@@ -22,4 +22,5 @@ export {
   formatAxisNumber,
 } from './format-number'
 export { downloadFile } from './download-file'
+export { toCsv, csvFilename, saveBlob } from './csv'
 export { downloadDocument } from './download-document'

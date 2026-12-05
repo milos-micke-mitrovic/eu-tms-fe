@@ -76,7 +76,12 @@
     "density": "Gustina redova",
     "densityNormal": "Normalno",
     "densityCompact": "Kompaktno",
-    "resetView": "Vrati podrazumevano"
+    "resetView": "Vrati podrazumevano",
+    "export": "Izvezi",
+    "exporting": "Pripremam izvoz…",
+    "exported": "Izvezeno redova: {{count}}. CSV fajl se otvara u Excelu.",
+    "exportTruncated": "Izvezeno prvih {{count}} od {{total}} redova. Suzite filtere za ostatak.",
+    "exportFailed": "Izvoz nije uspeo. Pokušajte ponovo."
   },
   "errors": {
     "generic": "Došlo je do greške. Pokušajte ponovo.",
