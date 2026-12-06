@@ -6,6 +6,20 @@ Frontend dashboard for European TMS (Transport Management System) targeting Serb
 
 Backend: Spring Boot at `../eu-tms-be/` (separate repo, owned by the BE team), runs on port 8080.
 
+## System map
+
+EU TMS is three repos with different owners:
+
+| Repo                                    | What                                                                     | Owner        |
+| --------------------------------------- | ------------------------------------------------------------------------ | ------------ |
+| `eu-tms-be`                             | Spring Boot API: REST under `/api`, GraphQL at `/graphql`, SSE, Web Push | Backend team |
+| `eu-tms-fe` (folder `eu-tms-dashboard`) | Dispatcher/accounting dashboard. Reads mostly over GraphQL               | Frontend     |
+| `eu-tms-pwa`                            | Driver app. REST only, plus SSE and Web Push                             | Frontend     |
+
+- **Contract:** GraphQL `../eu-tms-be/src/main/resources/graphql/schema.graphqls` (the dashboard generates its types from it). REST: `contracts/openapi.json` in the backend repo once it exists (requested); until then REST types are hand-written.
+- **Asking the backend for something:** a GitHub issue in `eu-tms-be` (label `from-frontend`) with what, where, why and how to verify. Never a chat message. Don't edit `eu-tms-be`; the backend team fixes it in a PR that closes the issue.
+- **Backend changes we must adopt** arrive as issues in this repo.
+
 ## Tech Stack
 
 - React 19, TypeScript (strict), Vite 7, Tailwind CSS 4
