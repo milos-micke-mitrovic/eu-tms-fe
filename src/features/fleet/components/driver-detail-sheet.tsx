@@ -171,6 +171,16 @@ export function DriverDetailSheet({
                   value={driver.licenseCategories}
                 />
                 <InfoRow
+                  label={t('drivers.tachoCard')}
+                  value={
+                    driver.tachoCardNumber ? (
+                      <span className="font-mono">
+                        {driver.tachoCardNumber}
+                      </span>
+                    ) : null
+                  }
+                />
+                <InfoRow
                   label={t('drivers.adr')}
                   value={
                     driver.adrCertificate ? t('common:yes') : t('common:no')

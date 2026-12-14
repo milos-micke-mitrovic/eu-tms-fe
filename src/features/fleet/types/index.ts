@@ -42,12 +42,7 @@ export type FuelType = 'DIESEL' | 'PETROL' | 'LPG' | 'CNG' | 'ELECTRIC'
 export type Ownership = 'OWNED' | 'LEASED' | 'RENTED'
 export type DriverStatus = 'ACTIVE' | 'ON_LEAVE' | 'INACTIVE'
 export type TrailerType =
-  | 'CURTAIN'
-  | 'BOX'
-  | 'REFRIGERATED'
-  | 'FLATBED'
-  | 'TANK'
-  | 'CONTAINER'
+  'CURTAIN' | 'BOX' | 'REFRIGERATED' | 'FLATBED' | 'TANK' | 'CONTAINER'
 export type TrailerStatus = 'ACTIVE' | 'IN_SERVICE' | 'INACTIVE'
 
 // ── Request types (REST-only, not in GraphQL schema) ─────────
@@ -82,6 +77,8 @@ export type DriverRequest = {
   employmentDate?: string | null
   companyId?: number | null
   vehicleId?: number | null
+  /** Omit to keep the current card; empty string removes it. */
+  tachoCardNumber?: string | null
 }
 
 export type TrailerRequest = {

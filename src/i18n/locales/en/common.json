@@ -94,6 +94,7 @@
     "DUPLICATE_RESOURCE": "A record with the same data already exists.",
     "NOT_FOUND": "The requested record was not found.",
     "INVALID_JMBG": "Invalid JMBG (checksum digit is incorrect).",
+    "INVALID_TACHO_CARD": "Invalid tachograph card number (must have 16 letters or digits).",
     "INVALID_PIB": "Invalid PIB (checksum digit is incorrect).",
     "INVALID_STATUS_TRANSITION": "Cannot change status to the selected value.",
     "ACCESS_DENIED": "You do not have access to this resource.",

@@ -4,6 +4,9 @@ import {
   driverSchema,
   trailerSchema,
   documentUploadSchema,
+  normalizeTachoCard,
+  isValidTachoCard,
+  tachoCardErrorKey,
 } from './schemas'
 
 describe('vehicleSchema', () => {
@@ -144,6 +147,64 @@ describe('driverSchema', () => {
 
   it('accepts empty email (optional)', () => {
     expect(driverSchema.safeParse({ ...valid, email: '' }).success).toBe(true)
+  })
+})
+
+describe('tachograph card', () => {
+  const driver = { firstName: 'Marko', lastName: 'Marković' }
+
+  it('accepts no card', () => {
+    expect(driverSchema.safeParse(driver).success).toBe(true)
+    expect(
+      driverSchema.safeParse({ ...driver, tachoCardNumber: '' }).success
+    ).toBe(true)
+    expect(
+      driverSchema.safeParse({ ...driver, tachoCardNumber: null }).success
+    ).toBe(true)
+  })
+
+  it('accepts 16 letters or digits, ignoring spaces and case', () => {
+    expect(isValidTachoCard('SRB0000000X00000')).toBe(true)
+    expect(isValidTachoCard('srb0000000x00000')).toBe(true)
+    expect(isValidTachoCard('SRB 0000000X 0000 0')).toBe(true)
+    expect(
+      driverSchema.safeParse({ ...driver, tachoCardNumber: 'SRB0000000X00000' })
+        .success
+    ).toBe(true)
+  })
+
+  it('rejects the wrong length or other characters', () => {
+    expect(isValidTachoCard('SRB0000000X0000')).toBe(false)
+    expect(isValidTachoCard('SRB0000000X000000')).toBe(false)
+    expect(isValidTachoCard('SRB-000000X00000')).toBe(false)
+    expect(
+      driverSchema.safeParse({ ...driver, tachoCardNumber: '123' }).success
+    ).toBe(false)
+  })
+
+  it('normalizes to what the backend stores', () => {
+    expect(normalizeTachoCard(' srb 0000000x 00000 ')).toBe('SRB0000000X00000')
+    expect(normalizeTachoCard(null)).toBe('')
+  })
+
+  it('recognizes the backend card errors', () => {
+    expect(tachoCardErrorKey({ errorCode: 'INVALID_TACHO_CARD' })).toBe(
+      'drivers.tachoCardInvalid'
+    )
+    expect(
+      tachoCardErrorKey({
+        errorCode: 'DUPLICATE_RESOURCE',
+        message:
+          "Driver with tachoCardNumber 'SRB0000000X00000' already exists",
+      })
+    ).toBe('drivers.tachoCardTaken')
+    expect(
+      tachoCardErrorKey({
+        errorCode: 'DUPLICATE_RESOURCE',
+        message: "Driver with jmbg '0101990710011' already exists",
+      })
+    ).toBeNull()
+    expect(tachoCardErrorKey(undefined)).toBeNull()
   })
 })
 

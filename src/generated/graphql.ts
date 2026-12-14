@@ -116,6 +116,7 @@ export type Driver = {
   licenseNumber?: Maybe<Scalars['String']['output']>
   phone?: Maybe<Scalars['String']['output']>
   status: Scalars['String']['output']
+  tachoCardNumber?: Maybe<Scalars['String']['output']>
   updatedAt?: Maybe<Scalars['DateTime']['output']>
   vehicleId?: Maybe<Scalars['ID']['output']>
   vehicleRegNumber?: Maybe<Scalars['String']['output']>
@@ -166,6 +167,33 @@ export type DriverProductivity = {
   routeCount: Scalars['Int']['output']
   totalProfit: Scalars['BigDecimal']['output']
   totalRevenue: Scalars['BigDecimal']['output']
+}
+
+export type DrivingStatus = {
+  cardInserted: Scalars['Boolean']['output']
+  cardNumber?: Maybe<Scalars['String']['output']>
+  crewSlot: Scalars['String']['output']
+  driverId?: Maybe<Scalars['ID']['output']>
+  driverName?: Maybe<Scalars['String']['output']>
+  drivingExtensionsMax?: Maybe<Scalars['Int']['output']>
+  drivingExtensionsUsed?: Maybe<Scalars['Int']['output']>
+  drivingNowSec?: Maybe<Scalars['Int']['output']>
+  nextDailyRestAt?: Maybe<Scalars['DateTime']['output']>
+  nextDailyRestSec?: Maybe<Scalars['Int']['output']>
+  nextWeeklyRestAt?: Maybe<Scalars['DateTime']['output']>
+  nextWeeklyRestSec?: Maybe<Scalars['Int']['output']>
+  observedAt: Scalars['DateTime']['output']
+  plate: Scalars['String']['output']
+  previousWeekSec?: Maybe<Scalars['Int']['output']>
+  reducedRestsMax?: Maybe<Scalars['Int']['output']>
+  reducedRestsUsed?: Maybe<Scalars['Int']['output']>
+  stale: Scalars['Boolean']['output']
+  state?: Maybe<Scalars['String']['output']>
+  todayCurrentSec?: Maybe<Scalars['Int']['output']>
+  todayRemainingSec?: Maybe<Scalars['Int']['output']>
+  untilRestSec?: Maybe<Scalars['Int']['output']>
+  weekCurrentSec?: Maybe<Scalars['Int']['output']>
+  weekRemainingSec?: Maybe<Scalars['Int']['output']>
 }
 
 export type ExchangeRate = {
@@ -465,10 +493,15 @@ export type Query = {
   tachographTopViolators: Array<TachographTopViolator>
   tachographViolations: Array<TachographViolation>
   tachographWeeklySummary: TachographWeeklySummary
+  telematicsVehicles: Array<TelematicsVehicle>
   topDebtors: Array<TopDebtor>
   topProfitableRoutes: Array<TopRoute>
   trailers: TrailerPage
+  /** Cards seen in trucks that no driver record carries yet. */
+  unlinkedTelematicsCards: Array<DrivingStatus>
   vehicle?: Maybe<Vehicle>
+  /** At most 31 days. */
+  vehiclePositions: Array<VehiclePosition>
   vehicleUtilization: Array<VehicleUtilization>
   vehicles: VehiclePage
 }
@@ -691,6 +724,12 @@ export type QueryVehicleArgs = {
   id: Scalars['ID']['input']
 }
 
+export type QueryVehiclePositionsArgs = {
+  from: Scalars['DateTime']['input']
+  to: Scalars['DateTime']['input']
+  vehicleId: Scalars['ID']['input']
+}
+
 export type QueryVehicleUtilizationArgs = {
   from: Scalars['Date']['input']
   to: Scalars['Date']['input']
@@ -893,6 +932,27 @@ export type TachographWeeklySummary = {
   worstSeverity?: Maybe<Scalars['String']['output']>
 }
 
+export type TelematicsVehicle = {
+  address?: Maybe<Scalars['String']['output']>
+  country?: Maybe<Scalars['String']['output']>
+  crew: Array<DrivingStatus>
+  /** GPS time reported by the device. */
+  fixAt?: Maybe<Scalars['DateTime']['output']>
+  hasTacho: Scalars['Boolean']['output']
+  heading?: Maybe<Scalars['Int']['output']>
+  id: Scalars['ID']['output']
+  /** Last time PratiMe answered for this vehicle. */
+  lastSuccessAt?: Maybe<Scalars['DateTime']['output']>
+  latitude?: Maybe<Scalars['BigDecimal']['output']>
+  longitude?: Maybe<Scalars['BigDecimal']['output']>
+  motionState: Scalars['String']['output']
+  plate: Scalars['String']['output']
+  speedKmh?: Maybe<Scalars['Int']['output']>
+  /** True when PratiMe has not reported this vehicle for 3 polls in a row. */
+  stale: Scalars['Boolean']['output']
+  vehicleId?: Maybe<Scalars['ID']['output']>
+}
+
 export type TopDebtor = {
   avgDaysOverdue: Scalars['Int']['output']
   invoiceCount: Scalars['Int']['output']
@@ -977,6 +1037,14 @@ export type VehiclePage = {
   size: Scalars['Int']['output']
   totalElements: Scalars['Int']['output']
   totalPages: Scalars['Int']['output']
+}
+
+export type VehiclePosition = {
+  fixAt: Scalars['DateTime']['output']
+  heading?: Maybe<Scalars['Int']['output']>
+  latitude: Scalars['BigDecimal']['output']
+  longitude: Scalars['BigDecimal']['output']
+  speedKmh?: Maybe<Scalars['Int']['output']>
 }
 
 export type VehicleProfitability = {
@@ -1302,6 +1370,7 @@ export type GetDriverQuery = {
     companyId?: string | null
     vehicleId?: string | null
     vehicleRegNumber?: string | null
+    tachoCardNumber?: string | null
     documents: Array<{
       id: string
       documentType: string

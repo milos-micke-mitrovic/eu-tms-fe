@@ -94,6 +94,7 @@
     "DUPLICATE_RESOURCE": "Zapis sa istim podatkom već postoji.",
     "NOT_FOUND": "Traženi zapis nije pronađen.",
     "INVALID_JMBG": "Neispravan JMBG (kontrolna cifra nije validna).",
+    "INVALID_TACHO_CARD": "Neispravan broj kartice za tahograf (mora imati 16 slova ili cifara).",
     "INVALID_PIB": "Neispravan PIB (kontrolna cifra nije validna).",
     "INVALID_STATUS_TRANSITION": "Nije moguća promena statusa na izabrani.",
     "ACCESS_DENIED": "Nemate pristup ovom resursu.",
