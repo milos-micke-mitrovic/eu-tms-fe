@@ -67,6 +67,7 @@ export const GET_DRIVER = gql`
       companyId
       vehicleId
       vehicleRegNumber
+      tachoCardNumber
       documents {
         id
         documentType

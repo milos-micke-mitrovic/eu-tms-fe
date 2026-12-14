@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import i18n from '@/i18n'
 // isValidJmbg removed — autofill between JMBG and birthDate replaces validation
 
 export const vehicleSchema = z.object({
@@ -21,6 +22,35 @@ export const vehicleSchema = z.object({
   currentDriverId: z.coerce.number<number>().positive().optional().nullable(),
 })
 
+/** Tachograph card number as the backend stores it: no spaces, upper case. */
+export function normalizeTachoCard(value: string | null | undefined): string {
+  return (value ?? '').replace(/\s/g, '').toUpperCase()
+}
+
+/** Empty (no card) or 16 letters/digits: 14 identify the holder, 2 are the replacement/renewal index. */
+export function isValidTachoCard(value: string | null | undefined): boolean {
+  const card = normalizeTachoCard(value)
+  return card === '' || /^[A-Z0-9]{16}$/.test(card)
+}
+
+/**
+ * The i18n key (`fleet` namespace) for a backend error about the tachograph
+ * card, or null when the error is about something else.
+ */
+export function tachoCardErrorKey(errorData: unknown): string | null {
+  const data = errorData as { errorCode?: string; message?: string } | null
+  if (data?.errorCode === 'INVALID_TACHO_CARD')
+    return 'drivers.tachoCardInvalid'
+  // DuplicateResourceException("Driver", "tachoCardNumber", card)
+  if (
+    data?.errorCode === 'DUPLICATE_RESOURCE' &&
+    data.message?.includes('tachoCardNumber')
+  ) {
+    return 'drivers.tachoCardTaken'
+  }
+  return null
+}
+
 export const driverSchema = z.object({
   firstName: z.string().min(1),
   lastName: z.string().min(1),
@@ -40,6 +70,13 @@ export const driverSchema = z.object({
   healthCheckExpiry: z.string().optional().nullable(),
   employmentDate: z.string().optional().nullable(),
   vehicleId: z.coerce.number<number>().positive().optional().nullable(),
+  tachoCardNumber: z
+    .string()
+    .optional()
+    .nullable()
+    .refine(isValidTachoCard, {
+      error: () => i18n.t('fleet:drivers.tachoCardInvalid'),
+    }),
 })
 
 export const trailerSchema = z.object({

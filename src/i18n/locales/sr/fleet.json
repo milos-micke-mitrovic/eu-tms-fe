@@ -59,6 +59,10 @@
     "healthCheckExpiry": "Pregled važi do",
     "employment": "Datum zaposlenja",
     "vehicle": "Vozilo",
+    "tachoCard": "Kartica za tahograf",
+    "tachoCardHint": "16 znakova sa kartice vozača. Povezuje vozača sa podacima iz vozila (PratiMe).",
+    "tachoCardInvalid": "Broj kartice mora imati tačno 16 slova ili cifara.",
+    "tachoCardTaken": "Ova kartica je već dodeljena drugom vozaču.",
     "status": "Status",
     "statuses": {
       "ACTIVE": "Aktivan",

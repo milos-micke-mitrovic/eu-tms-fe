@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslation } from 'react-i18next'
 import { setFormFieldErrors } from '@/shared/utils'
+import { HttpError } from '@/shared/api/http-client'
 import {
   Sheet,
   SheetContent,
@@ -18,6 +19,7 @@ import { DatePicker } from '@/shared/ui/date-time/date-picker'
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -26,7 +28,12 @@ import {
 import type { DriverDetail, DriverListItem, DriverRequest } from '../types'
 import { useDriver } from '../api/use-drivers'
 import { useCreateDriver, useUpdateDriver } from '../api/use-driver-mutations'
-import { driverSchema, type DriverFormData } from '../schemas'
+import {
+  driverSchema,
+  normalizeTachoCard,
+  tachoCardErrorKey,
+  type DriverFormData,
+} from '../schemas'
 
 type DriverFormProps = {
   open: boolean
@@ -48,6 +55,7 @@ const defaultValues: DriverFormData = {
   healthCheckExpiry: '',
   employmentDate: '',
   vehicleId: null,
+  tachoCardNumber: '',
 }
 
 export function DriverForm({ open, onClose, driver }: DriverFormProps) {
@@ -86,6 +94,7 @@ export function DriverForm({ open, onClose, driver }: DriverFormProps) {
         healthCheckExpiry: src.healthCheckExpiry ?? '',
         employmentDate: src.employmentDate ?? '',
         vehicleId: src.vehicleId ? Number(src.vehicleId) : null,
+        tachoCardNumber: src.tachoCardNumber ?? '',
       })
     } else if (!isEditing) {
       form.reset(defaultValues)
@@ -141,6 +150,12 @@ export function DriverForm({ open, onClose, driver }: DriverFormProps) {
       healthCheckExpiry: data.healthCheckExpiry || undefined,
       employmentDate: data.employmentDate || undefined,
       vehicleId: data.vehicleId ?? undefined,
+      // Sent only when changed: the BE keeps the card when the field is
+      // omitted, and an empty string removes it. That way saving before the
+      // detail query has loaded never wipes a card.
+      tachoCardNumber: form.formState.dirtyFields.tachoCardNumber
+        ? normalizeTachoCard(data.tachoCardNumber)
+        : undefined,
     }
 
     try {
@@ -151,7 +166,13 @@ export function DriverForm({ open, onClose, driver }: DriverFormProps) {
       }
       onClose()
     } catch (error) {
-      setFormFieldErrors(error, form.setError)
+      const cardError =
+        error instanceof HttpError ? tachoCardErrorKey(error.data) : null
+      if (cardError) {
+        form.setError('tachoCardNumber', { message: t(cardError) })
+      } else {
+        setFormFieldErrors(error, form.setError)
+      }
     }
   }
 
@@ -338,6 +359,31 @@ export function DriverForm({ open, onClose, driver }: DriverFormProps) {
                     searchable
                     placeholder={t('common:select.placeholder')}
                   />
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="tachoCardNumber"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('drivers.tachoCard')}</FormLabel>
+                  <FormControl>
+                    <Input
+                      placeholder="SRB0000000X00000"
+                      maxLength={30}
+                      autoComplete="off"
+                      spellCheck={false}
+                      className="font-mono uppercase"
+                      {...field}
+                      value={field.value ?? ''}
+                    />
+                  </FormControl>
+                  <FormDescription>
+                    {t('drivers.tachoCardHint')}
+                  </FormDescription>
                   <FormMessage />
                 </FormItem>
               )}

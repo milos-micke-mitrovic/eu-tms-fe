@@ -59,6 +59,10 @@
     "healthCheckExpiry": "Health Check Valid Until",
     "employment": "Employment Date",
     "vehicle": "Vehicle",
+    "tachoCard": "Tachograph card",
+    "tachoCardHint": "16 characters from the driver card. Links the driver to the data from the truck (PratiMe).",
+    "tachoCardInvalid": "The card number must have exactly 16 letters or digits.",
+    "tachoCardTaken": "This card is already assigned to another driver.",
     "status": "Status",
     "statuses": {
       "ACTIVE": "Active",

@@ -1,0 +1,17 @@
+# Store text with LF in git, whatever the OS or git settings of the person committing.
+* text=auto eol=lf
+
+# SVGs are kept byte-for-byte as committed (public/logo.svg is stored with CRLF).
+*.svg -text
+
+# Binary files: never touch.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.pdf binary
