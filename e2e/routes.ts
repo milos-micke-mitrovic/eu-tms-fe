@@ -14,6 +14,7 @@ export const SMOKE_ROUTES: { path: string; roles?: SmokeRole[] }[] = [
   { path: '/trailers' },
   { path: '/fuel' },
   { path: '/tachograph' },
+  { path: '/tracking', roles: ['ADMIN', 'SPEDITER'] },
   { path: '/invoices' },
   { path: '/expenses' },
   { path: '/exchange-rates' },

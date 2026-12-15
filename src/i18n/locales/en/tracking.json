@@ -1,0 +1,92 @@
+{
+  "title": "Vehicle tracking",
+  "map": {
+    "label": "Vehicle map"
+  },
+  "legend": {
+    "summary": "Driving: {{driving}} · Standing: {{stopped}} · No data: {{offline}}"
+  },
+  "markerStatus": {
+    "driving": "Driving",
+    "stopped": "Standing",
+    "offline": "No data"
+  },
+  "states": {
+    "DRIVING": "Driving",
+    "WORKING": "Work",
+    "AVAILABLE": "Available",
+    "REST": "Rest"
+  },
+  "crewSlots": {
+    "DRIVER": "Driver",
+    "CODRIVER": "Co-driver"
+  },
+  "unknownDriver": "Unknown driver",
+  "stale": "Stale",
+  "time": {
+    "passed": "Passed"
+  },
+  "popup": {
+    "speed": "{{speed}} km/h",
+    "lastFix": "GPS position {{time}}",
+    "noFix": "No GPS position",
+    "noCrew": "No card in the tachograph",
+    "notInFleet": "Plate not found among the vehicles"
+  },
+  "columns": {
+    "driver": "Driver",
+    "plate": "Vehicle",
+    "state": "Activity",
+    "break": "Until break",
+    "today": "Left today",
+    "week": "Left this week",
+    "dailyRest": "Until daily rest",
+    "weeklyRest": "Until weekly rest",
+    "updated": "Updated"
+  },
+  "table": {
+    "label": "Driving and rest times",
+    "empty": "No drivers in vehicles"
+  },
+  "filter": {
+    "label": "Show drivers",
+    "all": "All drivers",
+    "attention": "Need attention",
+    "driving": "Driving"
+  },
+  "empty": {
+    "title": "No vehicle data",
+    "description": "PratiMe is not connected or has not sent data yet. Data arrives every few minutes."
+  },
+  "details": {
+    "none": "Select a vehicle on the map or in the table.",
+    "lastUpdate": "updated {{time}}",
+    "extensions": "Extended driving (10 h): {{used}}/{{max}}",
+    "reducedRests": "reduced rests: {{used}}/{{max}}"
+  },
+  "history": {
+    "title": "Movement",
+    "range": "Movement period",
+    "ranges": {
+      "24h": "Last 24 hours",
+      "3d": "Last 3 days",
+      "7d": "Last 7 days"
+    },
+    "none": "No positions recorded in this period.",
+    "notInFleet": "This vehicle is not linked to the fleet (the plate doesn't match), so movement history is not available."
+  },
+  "unlinked": {
+    "title": "Unlinked cards",
+    "description": "Tachograph cards that no driver record has.",
+    "empty": "All cards are linked.",
+    "link": "Link",
+    "pending": "Linked, updates within a few minutes"
+  },
+  "link": {
+    "title": "Link card to driver",
+    "description": "Card {{card}} ({{name}}), vehicle {{plate}}.",
+    "driver": "Driver",
+    "submit": "Link",
+    "success": "The card is linked. Data updates within a few minutes."
+  }
+}

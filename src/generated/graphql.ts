@@ -2171,3 +2171,84 @@ export type GetTachographTopViolatorsQuery = {
     warnings: number
   }>
 }
+
+export type GetTelematicsVehiclesQueryVariables = Exact<{
+  [key: string]: never
+}>
+
+export type GetTelematicsVehiclesQuery = {
+  telematicsVehicles: Array<{
+    id: string
+    vehicleId?: string | null
+    plate: string
+    motionState: string
+    hasTacho: boolean
+    latitude?: number | null
+    longitude?: number | null
+    speedKmh?: number | null
+    heading?: number | null
+    fixAt?: string | null
+    country?: string | null
+    address?: string | null
+    lastSuccessAt?: string | null
+    stale: boolean
+    crew: Array<{
+      crewSlot: string
+      plate: string
+      driverId?: string | null
+      driverName?: string | null
+      cardNumber?: string | null
+      state?: string | null
+      cardInserted: boolean
+      drivingNowSec?: number | null
+      untilRestSec?: number | null
+      todayCurrentSec?: number | null
+      todayRemainingSec?: number | null
+      weekCurrentSec?: number | null
+      weekRemainingSec?: number | null
+      nextDailyRestAt?: string | null
+      nextDailyRestSec?: number | null
+      nextWeeklyRestAt?: string | null
+      nextWeeklyRestSec?: number | null
+      drivingExtensionsUsed?: number | null
+      drivingExtensionsMax?: number | null
+      reducedRestsUsed?: number | null
+      reducedRestsMax?: number | null
+      observedAt: string
+      stale: boolean
+    }>
+  }>
+}
+
+export type GetVehiclePositionsQueryVariables = Exact<{
+  vehicleId: Scalars['ID']['input']
+  from: Scalars['DateTime']['input']
+  to: Scalars['DateTime']['input']
+}>
+
+export type GetVehiclePositionsQuery = {
+  vehiclePositions: Array<{
+    latitude: number
+    longitude: number
+    speedKmh?: number | null
+    heading?: number | null
+    fixAt: string
+  }>
+}
+
+export type GetUnlinkedTelematicsCardsQueryVariables = Exact<{
+  [key: string]: never
+}>
+
+export type GetUnlinkedTelematicsCardsQuery = {
+  unlinkedTelematicsCards: Array<{
+    plate: string
+    crewSlot: string
+    cardNumber?: string | null
+    driverName?: string | null
+    state?: string | null
+    cardInserted: boolean
+    observedAt: string
+    stale: boolean
+  }>
+}

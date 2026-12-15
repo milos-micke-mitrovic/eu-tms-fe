@@ -18,6 +18,14 @@ export function notificationTarget(
       return '/vehicles'
     case 'DRIVER_DOCUMENT':
       return '/drivers'
+    // Telematics (PratiMe): a truck driving without a card selects that truck;
+    // stale or refused data concerns the whole feed.
+    case 'TELEMATICS_VEHICLE':
+      return n.entityId != null
+        ? `/tracking?vehicle=${n.entityId}`
+        : '/tracking'
+    case 'TELEMATICS':
+      return '/tracking'
     default:
       return null
   }

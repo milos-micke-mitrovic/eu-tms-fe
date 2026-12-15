@@ -3,9 +3,13 @@ export type User = {
   firstName: string
   lastName: string
   email: string
+  // The backend's roles are SUPER_ADMIN, ADMIN, SPEDITER, ACCOUNTING, READONLY
+  // and DRIVER; MANAGER, DISPATCHER and USER are older names kept for now.
   role:
     | 'SUPER_ADMIN'
     | 'ADMIN'
+    | 'SPEDITER'
+    | 'READONLY'
     | 'MANAGER'
     | 'DISPATCHER'
     | 'DRIVER'
