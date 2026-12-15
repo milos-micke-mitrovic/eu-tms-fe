@@ -1,0 +1,92 @@
+{
+  "title": "Praćenje vozila",
+  "map": {
+    "label": "Mapa vozila"
+  },
+  "legend": {
+    "summary": "U vožnji: {{driving}} · Stoji: {{stopped}} · Bez podataka: {{offline}}"
+  },
+  "markerStatus": {
+    "driving": "U vožnji",
+    "stopped": "Stoji",
+    "offline": "Bez podataka"
+  },
+  "states": {
+    "DRIVING": "Vožnja",
+    "WORKING": "Rad",
+    "AVAILABLE": "Raspoloživ",
+    "REST": "Odmor"
+  },
+  "crewSlots": {
+    "DRIVER": "Vozač",
+    "CODRIVER": "Suvozač"
+  },
+  "unknownDriver": "Nepoznat vozač",
+  "stale": "Zastarelo",
+  "time": {
+    "passed": "Isteklo"
+  },
+  "popup": {
+    "speed": "{{speed}} km/h",
+    "lastFix": "GPS pozicija {{time}}",
+    "noFix": "Nema GPS pozicije",
+    "noCrew": "Nema kartice u tahografu",
+    "notInFleet": "Tablica nije pronađena među vozilima"
+  },
+  "columns": {
+    "driver": "Vozač",
+    "plate": "Vozilo",
+    "state": "Aktivnost",
+    "break": "Do pauze",
+    "today": "Danas preostalo",
+    "week": "Nedelja preostalo",
+    "dailyRest": "Do dnevnog odmora",
+    "weeklyRest": "Do nedeljnog odmora",
+    "updated": "Ažurirano"
+  },
+  "table": {
+    "label": "Vreme vožnje i odmora",
+    "empty": "Nema vozača u vozilima"
+  },
+  "filter": {
+    "label": "Prikaz vozača",
+    "all": "Svi vozači",
+    "attention": "Potrebna pažnja",
+    "driving": "U vožnji"
+  },
+  "empty": {
+    "title": "Nema podataka o vozilima",
+    "description": "PratiMe nije povezan ili još nije poslao podatke. Podaci stižu na nekoliko minuta."
+  },
+  "details": {
+    "none": "Izaberite vozilo na mapi ili u tabeli.",
+    "lastUpdate": "ažurirano {{time}}",
+    "extensions": "Produžene vožnje (10 h): {{used}}/{{max}}",
+    "reducedRests": "skraćeni odmori: {{used}}/{{max}}"
+  },
+  "history": {
+    "title": "Kretanje",
+    "range": "Period kretanja",
+    "ranges": {
+      "24h": "Poslednja 24 sata",
+      "3d": "Poslednja 3 dana",
+      "7d": "Poslednjih 7 dana"
+    },
+    "none": "Nema zabeleženih pozicija u ovom periodu.",
+    "notInFleet": "Vozilo nije povezano sa voznim parkom (tablica se ne poklapa), pa istorija kretanja nije dostupna."
+  },
+  "unlinked": {
+    "title": "Nepovezane kartice",
+    "description": "Kartice iz tahografa koje nijedan vozač nema u evidenciji.",
+    "empty": "Sve kartice su povezane.",
+    "link": "Poveži",
+    "pending": "Povezano, ažurira se za nekoliko minuta"
+  },
+  "link": {
+    "title": "Poveži karticu sa vozačem",
+    "description": "Kartica {{card}} ({{name}}), vozilo {{plate}}.",
+    "driver": "Vozač",
+    "submit": "Poveži",
+    "success": "Kartica je povezana. Podaci se ažuriraju za nekoliko minuta."
+  }
+}

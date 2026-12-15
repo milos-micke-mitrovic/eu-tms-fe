@@ -40,7 +40,14 @@ describe('route manifest', () => {
         },
         {
           group: 'groups.fleet',
-          items: ['vehicles', 'drivers', 'trailers', 'fuel', 'tachograph'],
+          items: [
+            'vehicles',
+            'drivers',
+            'trailers',
+            'fuel',
+            'tachograph',
+            'tracking',
+          ],
         },
         {
           group: 'groups.finance',
@@ -49,6 +56,15 @@ describe('route manifest', () => {
         { group: 'groups.analytics', items: ['reports', 'statistics'] },
       ],
       bottom: [],
+    })
+  })
+
+  it('hides tracking from ACCOUNTING', () => {
+    const fleet = shape('ACCOUNTING').main.find(
+      (e) => typeof e === 'object' && e.group === 'groups.fleet'
+    )
+    expect(fleet).toMatchObject({
+      items: expect.not.arrayContaining(['tracking']),
     })
   })
 
@@ -73,6 +89,7 @@ describe('route manifest', () => {
       r.roles,
     ])
     expect(guarded).toEqual([
+      ['/tracking', ['ADMIN', 'SPEDITER']],
       ['/payroll', ['ADMIN', 'ACCOUNTING']],
       ['/codebooks', ['ADMIN']],
       ['/users', ['ADMIN']],

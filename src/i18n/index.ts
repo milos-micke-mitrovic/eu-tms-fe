@@ -21,6 +21,7 @@ export const namespaces = [
   'payroll',
   'collections',
   'codebooks',
+  'tracking',
 ] as const
 
 export const supportedLanguages = ['sr', 'en'] as const

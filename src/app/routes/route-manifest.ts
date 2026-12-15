@@ -19,6 +19,7 @@ import {
   Banknote,
   HandCoins,
   Library,
+  MapPinned,
   type LucideIcon,
 } from 'lucide-react'
 import type { User } from '@/features/auth/types'
@@ -165,6 +166,19 @@ export const APP_ROUTES: AppRoute[] = [
     page: lazyPage(
       () => import('@/features/tachograph/pages/tachograph-page'),
       'TachographPage'
+    ),
+  },
+  // Live positions + driving times from PratiMe. Same roles as the GraphQL
+  // queries behind it (ADMIN, SPEDITER).
+  {
+    path: '/tracking',
+    key: 'tracking',
+    icon: MapPinned,
+    nav: 'fleet',
+    roles: ['ADMIN', 'SPEDITER'],
+    page: lazyPage(
+      () => import('@/features/tracking/pages/tracking-page'),
+      'TrackingPage'
     ),
   },
   // ── Finance ──

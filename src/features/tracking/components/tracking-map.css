@@ -1,0 +1,50 @@
+/* Truck markers on the tracking map (Leaflet divIcon, so plain CSS). */
+.tracking-marker {
+  --marker-color: var(--muted-foreground);
+  position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: var(--marker-color);
+  border: 3px solid var(--background);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+
+.tracking-marker[data-status='driving'] {
+  --marker-color: var(--success);
+}
+
+.tracking-marker[data-status='stopped'] {
+  --marker-color: var(--warning);
+}
+
+.tracking-marker[data-selected='true'] {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Heading arrow, rotated by the truck's direction (0° = north). */
+.tracking-marker__arrow {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  margin-left: -6px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 9px solid var(--marker-color);
+  transform-origin: 6px 23px;
+  transform: rotate(var(--heading, 0deg));
+}
+
+.tracking-marker-icon {
+  background: none;
+  border: none;
+}
+
+/* Route history line (CSS beats Leaflet's stroke attribute). */
+.tracking-history {
+  stroke: var(--primary);
+  stroke-opacity: 0.8;
+}

@@ -21,6 +21,8 @@ export type SyncTarget = {
 export const RESOURCE_SYNC = {
   vehicles: { gql: ['GetVehicles', 'GetVehicle'] },
   drivers: { gql: ['GetDrivers', 'GetDriver'] },
+  /** Live tracking (PratiMe). A linked card shows up after the backend's next poll. */
+  telematics: { gql: ['GetTelematicsVehicles', 'GetUnlinkedTelematicsCards'] },
   trailers: { gql: ['GetTrailers'] },
   partners: { gql: ['GetPartners'] },
   routes: { gql: ['GetRoutes', 'GetRoute'] },

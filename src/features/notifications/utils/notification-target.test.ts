@@ -17,6 +17,15 @@ describe('notificationTarget', () => {
     ).toBe('/drivers')
   })
 
+  it('opens the tracking page for telematics notifications', () => {
+    expect(
+      notificationTarget({ entityType: 'TELEMATICS_VEHICLE', entityId: 12 })
+    ).toBe('/tracking?vehicle=12')
+    expect(notificationTarget({ entityType: 'TELEMATICS', entityId: 1 })).toBe(
+      '/tracking'
+    )
+  })
+
   it('returns null for anything else', () => {
     expect(notificationTarget({ entityType: 'SOMETHING', entityId: 1 })).toBe(
       null

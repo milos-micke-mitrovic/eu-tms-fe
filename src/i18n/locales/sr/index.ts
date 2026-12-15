@@ -16,6 +16,7 @@ import tachograph from './tachograph.json'
 import payroll from './payroll.json'
 import collections from './collections.json'
 import codebooks from './codebooks.json'
+import tracking from './tracking.json'
 
 export default {
   common,
@@ -35,4 +36,5 @@ export default {
   payroll,
   collections,
   codebooks,
+  tracking,
 }
